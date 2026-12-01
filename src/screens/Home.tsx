@@ -1,6 +1,7 @@
 import {useMemo} from 'react';
 import {optimise} from '../engine/optimizer';
 import {arrowBandDistance} from '../engine/scoring';
+import {ARROW_MINIMUM} from '../engine/arrowMinimum';
 import {optimiseTrophies,placedCharmLuck} from '../engine/trophies';
 import type {GearLoadoutResult} from '../engine/gearLoadouts';
 import type {CertificateQueue} from '../engine/certificateQueue';
@@ -17,7 +18,7 @@ export function Home({data,setData,best,view,queue,onOpen}: {
  const charmLuck=gavels?placedCharmLuck(gavels.trophies):0;
  const all=useMemo(()=>optimise(data.gear,data.settings,Math.max(1,data.gear.length**3)),[data.gear,data.settings]);
  const eligible=useMemo(()=>{const min=all.length?Math.min(...all.map(c=>arrowBandDistance(c.stats.arrowReduction,data.settings))):0;return all.filter(c=>Math.abs(arrowBandDistance(c.stats.arrowReduction,data.settings)-min)<1e-9);},[all,data.settings]);
- const bounds=useMemo(()=>({min:eligible.length?Math.min(...eligible.map(c=>c.stats.luck)):0,max:eligible.length?Math.max(...eligible.map(c=>c.stats.luck)):0,arrow:all.length?Math.max(...all.map(c=>c.stats.arrowReduction)):95}),[all,eligible]);
+ const bounds=useMemo(()=>({min:eligible.length?Math.min(...eligible.map(c=>c.stats.luck)):0,max:eligible.length?Math.max(...eligible.map(c=>c.stats.luck)):0,arrow:all.length?Math.max(...all.map(c=>c.stats.arrowReduction)):ARROW_MINIMUM}),[all,eligible]);
  const alternatives=useMemo(()=>{
    const seen=new Set<number>();const rows=[];
    for(const c of all){if(c.stats.arrowReduction===best?.stats.arrowReduction||seen.has(c.stats.arrowReduction))continue;seen.add(c.stats.arrowReduction);rows.push(c);if(rows.length===3)break;}
@@ -26,7 +27,7 @@ export function Home({data,setData,best,view,queue,onOpen}: {
  const target=data.settings.arrowTargetMin;
  const shownArrow=target;
  const luckTarget=data.settings.goalMode==='luck'?data.settings.luckTarget??best?.stats.luck??0:best?.stats.luck??0;
- const changeArrow=(v:number)=>setData({...data,settings:{...data.settings,goalMode:'arrow',arrowTargetMin:v,arrowTargetMax:v}});
+ const changeArrow=(v:number)=>{const min=Math.max(ARROW_MINIMUM,v);setData({...data,settings:{...data.settings,goalMode:'arrow',arrowTargetMin:min,arrowTargetMax:min}});};
  const changeLuck=(v:number)=>setData({...data,settings:{...data.settings,goalMode:'luck',luckTarget:v}});
  return <section aria-labelledby="home-heading" className="homeScreen">
   <div className="pageHeading"><div><span className="eyebrow">Auction setup</span><h1 id="home-heading">Make every bid count.</h1></div><span className="livePill">Your gear</span></div>
@@ -37,7 +38,7 @@ export function Home({data,setData,best,view,queue,onOpen}: {
   <article className="answerCard targetControls">
    <div className="sectionTitle"><strong>Find your balance</strong><span className="chip">{data.settings.goalMode==='luck'?'Explore Luck':'Max Luck'}</span></div>
    <label htmlFor="arrow-target">Arrow minimum <output>{num(shownArrow)}%</output></label>
-   <input id="arrow-target" type="range" min="0" max={Math.max(150,bounds.arrow,target)} step="1" value={shownArrow} disabled={!all.length} onChange={e=>changeArrow(Number(e.target.value))}/>
+   <input id="arrow-target" type="range" min={ARROW_MINIMUM} max={Math.max(180,bounds.arrow,target)} step="1" value={shownArrow} disabled={!all.length} onChange={e=>changeArrow(Number(e.target.value))}/>
    <label htmlFor="luck-target">Gear Luck <output>{num(Math.max(bounds.min,Math.min(bounds.max,luckTarget)))}%</output></label>
    <input id="luck-target" type="range" min={bounds.min} max={bounds.max} step="0.1" value={Math.max(bounds.min,Math.min(bounds.max,luckTarget))} disabled={bounds.min===bounds.max} onChange={e=>changeLuck(Number(e.target.value))}/>
    <div className="rangeEnds"><span>{num(bounds.min)}% min</span><span>{num(bounds.max)}% max</span></div>

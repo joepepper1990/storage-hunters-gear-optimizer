@@ -36,10 +36,10 @@ it('ranks the better resulting auction set ahead of assumed outcome probabilitie
 it('accepts Arrow rolls above the minimum without penalising overshoot',()=>{
  const d=makeEmptyData();d.gear=[gear('h','Head',{arrowReduction:70}),gear('b','Back',{luck:100}),gear('w','Wrist')];
  const t=analyseCertificate(d,{id:'wooden',type:'Wooden Certificate of Authenticity',quantity:1},undefined,'b').targets[0];
- expect(t.bestRoll?.effect).toBe('Bid Arrow Speed');expect(t.bestRoll?.loadout.arrow).toBeGreaterThanOrEqual(95);
+ expect(t.bestRoll?.effect).toBe('Bid Arrow Speed');expect(t.bestRoll?.loadout.arrow).toBeGreaterThanOrEqual(120);
 });
 it('prefers an improvement under selected bonuses before drink-based sensitivity',()=>{
- const d=makeEmptyData();d.gear=[gear('h','Head',{arrowReduction:100}),gear('b','Back'),gear('w','Wrist')];
+ const d=makeEmptyData();d.gear=[gear('h','Head',{arrowReduction:130}),gear('b','Back'),gear('w','Wrist')];
  const t=analyseCertificate(d,{id:'wooden',type:'Wooden Certificate of Authenticity',quantity:1},undefined,'h').targets[0];
  expect(t.bestRoll?.state).toBe('cautious');expect(t.bestRoll?.effect).toBe('Sunny');expect(t.bestRoll?.loadout.luck).toBe(100);
 });

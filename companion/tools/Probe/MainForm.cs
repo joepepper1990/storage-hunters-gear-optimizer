@@ -34,7 +34,7 @@ internal sealed class MainForm : Form
             "3. Open each of these once, pausing a second on each:\r\n" +
             "   • A certificate's detail panel\r\n" +
             "   • Authenticate an accessory, if you have one to do (its panel before and after)\r\n" +
-            "   • A Gavel's detail panel\r\n" +
+            "   • Your Gavels and charms: each Gavel's detail panel, and each charm's (on a Gavel or loose)\r\n" +
             "   • Item History (Settings → Item History): scroll a few pages\r\n" +
             "   • The trading / listings screen\r\n" +
             "   • An accessory you win or pick up: open its detail panel straight away\r\n" +

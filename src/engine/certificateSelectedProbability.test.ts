@@ -10,7 +10,7 @@ const gear=(id:string,slot:GearItem['slot'],stats:Partial<GearItem['stats']>={},
  authentication:authentication??{kind:'None',effect:'',value:0},favourite:false,createdAt:'',updatedAt:''
 });
 function fixture():AppData {
- const d=makeEmptyData();d.gear=[gear('h','Head',{arrowReduction:50}),gear('b','Back',{arrowReduction:45}),gear('w','Wrist')];return d;
+ const d=makeEmptyData();d.gear=[gear('h','Head',{arrowReduction:65}),gear('b','Back',{arrowReduction:55}),gear('w','Wrist')];return d;
 }
 const target=(d:AppData,id='w',cert=wooden)=>analyseCertificate(d,cert,undefined,id).targets[0];
 
@@ -70,7 +70,7 @@ describe('equal-mod probability of improving the current Neutral best set',()=>{
 
  it('re-optimises companion gear after replacing the Arrow bonus',()=>{
   const d=fixture();d.gear=[gear('h','Head',{luck:10},{kind:'Normal',effect:'Bid Arrow Speed',value:-40}),
-   gear('b','Back',{luck:100}),gear('backup','Back',{luck:90,arrowReduction:40}),gear('w','Wrist',{arrowReduction:55})];
+   gear('b','Back',{luck:100}),gear('backup','Back',{luck:90,arrowReduction:40}),gear('w','Wrist',{arrowReduction:80})];
   for(const g of d.gear)g.mutation='Void';
   const premium:OwnedCertificate={id:'premium',type:'Premium Certificate of Authenticity',quantity:1};
   expect(buildGearLoadouts(d.gear,d.settings).main?.back.id).toBe('b');
@@ -81,7 +81,7 @@ describe('equal-mod probability of improving the current Neutral best set',()=>{
  });
 
  it('can improve the best set by authenticating a backup that is not currently equipped',()=>{
-  const d=fixture();d.gear.push(gear('backup','Head',{luck:-20,arrowReduction:50}));
+  const d=fixture();d.gear.push(gear('backup','Head',{luck:-20,arrowReduction:65}));
   d.gear.find(g=>g.id==='backup')!.mutation='Void';
   expect(buildGearLoadouts(d.gear,d.settings).main?.head.id).toBe('h');
   const t=target(d,'backup',{id:'premium',type:'Premium Certificate of Authenticity',quantity:1});
@@ -91,9 +91,9 @@ describe('equal-mod probability of improving the current Neutral best set',()=>{
 
  it('excludes targets whose stats or current authentication still need verification',()=>{
   const d=fixture();d.gear[0].needsReview=true;d.gear[0].stats.arrowReduction=999;
-  d.gear[1].metadataUncertain=['authentication'];d.gear.push(gear('verified','Head',{arrowReduction:50}));
+  d.gear[1].metadataUncertain=['authentication'];d.gear.push(gear('verified','Head',{arrowReduction:65}));
   expect(analyseCertificate(d,wooden).targets.map(t=>t.item.id).sort()).toEqual(['verified','w']);
   // Observed stats remain valid companions when only the blue/native split is unknown.
-  expect(target(d).currentArrow).toBe(95);
+  expect(target(d).currentArrow).toBe(120);
  });
 });

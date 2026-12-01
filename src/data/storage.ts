@@ -2,6 +2,7 @@ import { reconcileCurrentGear, reconcileSevenAccessories } from './currentCollec
 import { validateStatDeltas } from './statDeltas';
 import { DEFAULT_TROPHY_SETTINGS, makeInitialData, LOCKED_DEFAULT_SETTINGS } from '../defaults';
 import { canonicalEffect, currentPool } from '../authentication';
+import { ARROW_MINIMUM } from '../engine/arrowMinimum';
 import type { AppData, CertificateRollLog, GavelTrophy, GearItem, TrophyOptimiserSettings } from '../types';
 import { generateGearName, generateTrophyName, inferBaseName } from '../naming';
 
@@ -571,7 +572,8 @@ function normalizeSettings(raw: Partial<AppData['settings']> | undefined,current
   // every load and restore, including same-version backups with hidden overrides.
   const clamp=(v:unknown,fallback:number,max:number)=>typeof v==='number'&&Number.isFinite(v)?Math.min(max,Math.max(0,v)):fallback;
   const minimumPolicy=raw?.arrowPolicy==='minimum';
-  const target=current&&minimumPolicy?clamp(raw?.arrowTargetMin,95,500):95;
+  // The Arrow minimum may be raised for exploration but never set below the owner's floor.
+  const target=Math.max(ARROW_MINIMUM,current&&minimumPolicy?clamp(raw?.arrowTargetMin,ARROW_MINIMUM,500):ARROW_MINIMUM);
   return {...LOCKED_DEFAULT_SETTINGS,arrowTargetMin:target,arrowTargetMax:target,
     goalMode:minimumPolicy&&raw?.goalMode==='luck'?'luck':'arrow',...(typeof raw?.luckTarget==='number'&&Number.isFinite(raw.luckTarget)?{luckTarget:raw.luckTarget}:{}),
     droughtbreakerStacks:0,goldenHourLuck:100,intermissionLuck:0};

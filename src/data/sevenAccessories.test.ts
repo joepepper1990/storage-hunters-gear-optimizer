@@ -36,8 +36,9 @@ describe('seven-accessory owner review', () => {
  });
  it('preserves the best set, the recorded discard decision and both uncertain Vest display candidates', () => {
   const d=makeInitialData(),best=buildGearLoadouts(d.gear,d.settings).main!;
-  expect([best.head.sourceImage,best.back.sourceImage,best.wrist.sourceImage]).toEqual(['IMG_8366.jpg','IMG_8403.jpg','IMG_8408.jpg']);
-  expect(best.stats).toMatchObject({arrowReduction:112,luck:264});
+  // 120% Arrow minimum: Luxury Backpack (Arrow certificate) replaces the 112%-Arrow Chrome Tactical Vest.
+  expect([best.head.sourceImage,best.back.sourceImage,best.wrist.sourceImage]).toEqual(['IMG_8366.jpg','IMG_8383.jpg','IMG_8408.jpg']);
+  expect(best.stats).toMatchObject({arrowReduction:133,luck:158});
   const c=classifyCollection(d.gear,new Set([best.head.id,best.back.id,best.wrist.id]),d.settings,{ready:true,certificateTargets:new Set()});
   expect(c.discard.some(r=>r.item.sourceImage==='IMG_8416.jpg')).toBe(true);
   expect(c.display.some(r=>r.item.sourceImage==='IMG_8401.jpg')).toBe(true);

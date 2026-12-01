@@ -137,7 +137,7 @@ Grading before and after was captured for one item and can be linked:
 
 Not captured yet (run 2):
 - certificate panels and authentication before/after;
-- Gavel panels;
+- Gavel and charm panels (both are synced automatically like accessories, owner decision 1 Dec 2026);
 - Item History;
 - trading/listings;
 - a won accessory's detail panel.

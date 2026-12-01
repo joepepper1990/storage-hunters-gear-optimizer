@@ -84,13 +84,15 @@ it('recalculates the reviewed 80-copy snapshot from current worn gear and retain
  const worn = new Set([best.head.id, best.back.id, best.wrist.id]);
  const result = classify(gear, worn);
  expect(gear).toHaveLength(80);
- expect([best.head.sourceImage, best.back.sourceImage, best.wrist.sourceImage]).toEqual(['IMG_8366.jpg', 'IMG_8403.jpg', 'IMG_8408.jpg']);
- expect(result.display).toHaveLength(54);
+ expect([best.head.sourceImage, best.back.sourceImage, best.wrist.sourceImage]).toEqual(['IMG_8366.jpg', 'IMG_8383.jpg', 'IMG_8408.jpg']);
+ expect(result.display).toHaveLength(53);
  expect(result.discard.map(r => r.item.sourceImage)).toEqual(['IMG_8376.jpg', 'IMG_8392.jpg', 'IMG_8379.jpg', 'IMG_8386.jpg', 'IMG_8416.jpg', 'IMG_8406.jpg', 'IMG_8369.jpg']);
- expect(result.storage).toHaveLength(16);
+ expect(result.storage).toHaveLength(17);
  expect(result.display.find(r => r.item.baseName === 'Steampunk Goggle')?.item.sourceImage).toBe('IMG_8375.jpg');
- expect(result.display.find(r => r.item.baseName === 'Tactical Vest')?.item.sourceImage).toBe('IMG_8405.jpg');
+ // The previously worn Chrome Tactical Vest is now the displayed Vest.
+ expect(result.display.find(r => r.item.baseName === 'Tactical Vest')?.item.sourceImage).toBe('IMG_8403.jpg');
  expect(result.missingDisplay).toContainEqual({ baseName: 'Jellyfish Wristband', slot: 'Wrist' });
+ expect(result.missingDisplay).toContainEqual({ baseName: 'Luxury Backpack', slot: 'Back' });
  const retained = new Set([...worn, ...result.display.map(r => r.item.id), ...result.storage.map(r => r.item.id)]);
  expect(result.discard.every(r => r.witnessId && retained.has(r.witnessId))).toBe(true);
  expect(result.display.length + result.storage.length + result.discard.length + worn.size).toBe(80);

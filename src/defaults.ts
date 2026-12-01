@@ -3,6 +3,7 @@ import { currentGavels, currentLooseCharms } from './data/currentGavels';
 import { makeCurrentGear } from './data/currentCollection';
 import { CERTIFICATE_CATALOGUE } from './authentication';
 import { authModelCertificateType } from './engine/authModel';
+import { ARROW_MINIMUM } from './engine/arrowMinimum';
 import type { AlgorithmSettings, AppData, AuthModelEntry, GearStats, TrophyOptimiserSettings } from './types';
 
 export const ZERO_STATS: GearStats = {
@@ -81,8 +82,8 @@ export const LOCKED_DEFAULT_SETTINGS: AlgorithmSettings = {
   luckWeight: 1,
   // Distance to the chosen exact Arrow target ranks first. Arrow adds no utility.
   arrowWeight: 0,
-  arrowTargetMin: 95,
-  arrowTargetMax: 95,
+  arrowTargetMin: ARROW_MINIMUM,
+  arrowTargetMax: ARROW_MINIMUM,
   npcWeight: 0,
   npcBreakpoint1: 20,
   npcBreakpoint2: 40,

@@ -263,7 +263,7 @@ describe('Certificates', () => {
 
 describe('Discard with a retained replacement', () => {
   const data = makeEmptyData();
-  data.settings = { ...data.settings, arrowPolicy: 'minimum', goalMode: 'arrow', arrowTargetMin: 95, arrowTargetMax: 95 };
+  data.settings = { ...data.settings, arrowPolicy: 'minimum', goalMode: 'arrow', arrowTargetMin: 120, arrowTargetMax: 120 };
   data.gear = [gear('weak', 'Head', { luck: 1 }), gear('fav', 'Head', { luck: 1 }), gear('strong', 'Head', { luck: 100, energy: 50, tip: 20, npc: 20 }), gear('back', 'Back'), gear('wrist', 'Wrist')];
   for (const item of data.gear) { item.gradeStars = 1; item.displayedValue = 10; }
   // These distinct owned rolls share one display type.
