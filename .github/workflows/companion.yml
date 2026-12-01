@@ -1,0 +1,66 @@
+name: Companion (Windows build and tests)
+
+on:
+  push:
+    branches: [main]
+    paths: ['companion/**', 'src/**', 'scripts/**', 'package.json', 'vite.core.config.mjs', '.github/workflows/companion.yml']
+  pull_request:
+    branches: [main]
+    paths: ['companion/**', 'src/**', 'scripts/**', 'package.json', 'vite.core.config.mjs', '.github/workflows/companion.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build the shared core
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build:core
+
+      - name: Shared core gives the website's results in the companion's engine
+        run: dotnet test companion/tests/Companion.Tests -c Release --logger "console;verbosity=normal"
+
+      - name: Publish the probe
+        run: dotnet publish companion/tools/Probe -c Release -o out
+
+      - name: Probe self-test (captures its own window and reads it back)
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath out/SH-Probe.exe -ArgumentList '--selftest','selftest.json' -Wait -PassThru
+          Write-Host "exit code $($p.ExitCode)"
+          if (Test-Path selftest.json) { Get-Content selftest.json } else { Write-Host 'No self-test output was written.'; exit 1 }
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: sh-probe
+          path: |
+            out/SH-Probe.exe
+            selftest.json
+
+      - name: Publish download (main only)
+        if: github.event_name != 'pull_request'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = 'probe-latest'
+          gh release delete $tag --yes --cleanup-tag 2>$null
+          gh release create $tag out/SH-Probe.exe --title 'Storage Hunters Probe (Phase 0 test tool)' --notes 'One-off diagnostic tool for the ROG Ally. Download SH-Probe.exe, run it, follow the on-screen steps, and send back the zip it leaves on your Desktop.' --prerelease
