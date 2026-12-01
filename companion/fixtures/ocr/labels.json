@@ -1,30 +1,283 @@
 {
-  "source": "Probe run 1 on the ROG Ally (1 Dec 2026), 1920x1080 at 150% scaling. Crops of game UI only; labelled by eye from the full-resolution frames.",
+  "source": "Probe runs 1 and 2 on the ROG Ally (1 Dec 2026), 1920x1080 at 150% scaling. Crops of game UI only (no player names); labelled by eye from the full-resolution frames. Run-2 crops are prefixed panel-, history- and auth-.",
   "rule": "A field counts as read when it appears exactly (after collapsing spaces) inside one OCR line.",
   "crops": {
-    "auction-won-f0351": ["Plastic Crate", "Winning bid", "-$95000.00"],
-    "grade-f0155": ["2 Star", "135% value!", "$1,407,000"],
-    "grade-f0277": ["1 Star", "105% value!", "$3,628.80", "+5.5% Tip Chance", "+18% Walkspeed"],
-    "hud-f0111": ["1,225%", "92"],
-    "luck-sources-f0267": ["Collection Book", "+454%", "Net Worth", "[$900,000,000]", "$950,000,000", "+345%", "Friends", "+0%", "Accessories", "+164%", "Golden Hour", "+20.3%", "Museum", "+44%", "Club", "+0%"],
-    "luck-total-f0266": ["1234%", "Overall Luck"],
-    "mutated-luck-f0213": ["Mutated Luck", "[Silver]: +5% Luck", "[Gold]: +10% Luck", "[Corrupted]: +15% Luck", "[Diamond]: +20% Luck", "[Gem]: +25% Luck", "[Chrome]: +30% Luck", "[Hologram]: +35% Luck", "[Void]: +40% Luck", "[Secret]: +45% Luck", "[Rainbow]: +60% Luck", "[Onyx]: +75% Luck"],
-    "sale-confirm-f0139": ["Confirm Sale", "Sell 1 item for $5,720.58?", "Cancel", "Sell"],
-    "sale-toast-f0140": ["Sold 1 item for $5,720.58"],
-    "sale-toast-f0244": ["Sold Kevlar Shield for", "$123,249.09 (+65%)!"],
-    "tooltip-f0086": ["Tactical Vest", "+110% Luck (+54% from Chrome)", "+8.2% Tip Chance", "+1.2%/min Golden Hour"],
-    "tooltip-f0092": ["Spec Ops Dominus", "+34% Bid Recovery", "-80% Bid Arrow Speed"],
-    "tooltip-f0097": ["Duck Valk", "+9.3% Bid Recovery", "+5.6% Tip Chance"],
-    "tooltip-f0098": ["Cow Dominus", "-32% Bid Arrow Speed", "+54% Luck"],
-    "tooltip-f0099": ["Toxic Bucket Hat", "+4.8% Tip Chance", "+16% Walkspeed"],
-    "tooltip-f0102": ["Elegant Business Backpack", "+103% Luck (was +80%) (+75% from Void)", "+11% Energy Drink Time", "Focused: +28% to Luck"],
-    "tooltip-f0103": ["Military Radio Backpack", "+47% Luck (+20% from Corrupted)", "-4% Bid Recovery"],
-    "tooltip-f0104": ["Medic Backpack", "+20% Energy Drink Time", "+41% Luck"],
-    "tooltip-f0107": ["Military Radio Backpack", "+10% NPC Offers Bonus", "+68% Luck"],
-    "tooltip-f0108": ["Tactical Vest", "+8.7% Bid Recovery", "+55% Luck (+20% from Corrupted)"],
-    "tooltip-f0111": ["Jellyfish Wristband", "-32% Bid Arrow Speed", "+54% Luck", "-1% Walkspeed", "+24% Energy Drink Time"],
-    "tooltip-f0112": ["Military Stopwatch Wristband", "+19% Walkspeed", "+54% Luck (+15% from Gold)", "-6% Energy Drink Time"],
-    "totals-f0098": ["TOTAL BONUSES", "-112% Bid Arrow Speed", "+24% Energy Drink Time", "+1.2% Golden Hour", "+164% Luck", "+34% Bid Recovery", "+8.2% Tip Chance", "-1% Walkspeed"],
-    "totals-f0111": ["TOTAL BONUSES", "-112% Bid Arrow Speed", "+24% Energy Drink Time", "+1.2% Golden Hour", "+164% Luck", "+34% Bid Recovery", "+8.2% Tip Chance", "-1% Walkspeed"]
+    "auction-won-f0351": [
+      "Plastic Crate",
+      "Winning bid",
+      "-$95000.00"
+    ],
+    "grade-f0155": [
+      "2 Star",
+      "135% value!",
+      "$1,407,000"
+    ],
+    "grade-f0277": [
+      "1 Star",
+      "105% value!",
+      "$3,628.80",
+      "+5.5% Tip Chance",
+      "+18% Walkspeed"
+    ],
+    "hud-f0111": [
+      "1,225%",
+      "92"
+    ],
+    "luck-sources-f0267": [
+      "Collection Book",
+      "+454%",
+      "Net Worth",
+      "[$900,000,000]",
+      "$950,000,000",
+      "+345%",
+      "Friends",
+      "+0%",
+      "Accessories",
+      "+164%",
+      "Golden Hour",
+      "+20.3%",
+      "Museum",
+      "+44%",
+      "Club",
+      "+0%"
+    ],
+    "luck-total-f0266": [
+      "1234%",
+      "Overall Luck"
+    ],
+    "mutated-luck-f0213": [
+      "Mutated Luck",
+      "[Silver]: +5% Luck",
+      "[Gold]: +10% Luck",
+      "[Corrupted]: +15% Luck",
+      "[Diamond]: +20% Luck",
+      "[Gem]: +25% Luck",
+      "[Chrome]: +30% Luck",
+      "[Hologram]: +35% Luck",
+      "[Void]: +40% Luck",
+      "[Secret]: +45% Luck",
+      "[Rainbow]: +60% Luck",
+      "[Onyx]: +75% Luck"
+    ],
+    "sale-confirm-f0139": [
+      "Confirm Sale",
+      "Sell 1 item for $5,720.58?",
+      "Cancel",
+      "Sell"
+    ],
+    "sale-toast-f0140": [
+      "Sold 1 item for $5,720.58"
+    ],
+    "sale-toast-f0244": [
+      "Sold Kevlar Shield for",
+      "$123,249.09 (+65%)!"
+    ],
+    "tooltip-f0086": [
+      "Tactical Vest",
+      "+110% Luck (+54% from Chrome)",
+      "+8.2% Tip Chance",
+      "+1.2%/min Golden Hour"
+    ],
+    "tooltip-f0092": [
+      "Spec Ops Dominus",
+      "+34% Bid Recovery",
+      "-80% Bid Arrow Speed"
+    ],
+    "tooltip-f0097": [
+      "Duck Valk",
+      "+9.3% Bid Recovery",
+      "+5.6% Tip Chance"
+    ],
+    "tooltip-f0098": [
+      "Cow Dominus",
+      "-32% Bid Arrow Speed",
+      "+54% Luck"
+    ],
+    "tooltip-f0099": [
+      "Toxic Bucket Hat",
+      "+4.8% Tip Chance",
+      "+16% Walkspeed"
+    ],
+    "tooltip-f0102": [
+      "Elegant Business Backpack",
+      "+103% Luck (was +80%) (+75% from Void)",
+      "+11% Energy Drink Time",
+      "Focused: +28% to Luck"
+    ],
+    "tooltip-f0103": [
+      "Military Radio Backpack",
+      "+47% Luck (+20% from Corrupted)",
+      "-4% Bid Recovery"
+    ],
+    "tooltip-f0104": [
+      "Medic Backpack",
+      "+20% Energy Drink Time",
+      "+41% Luck"
+    ],
+    "tooltip-f0107": [
+      "Military Radio Backpack",
+      "+10% NPC Offers Bonus",
+      "+68% Luck"
+    ],
+    "tooltip-f0108": [
+      "Tactical Vest",
+      "+8.7% Bid Recovery",
+      "+55% Luck (+20% from Corrupted)"
+    ],
+    "tooltip-f0111": [
+      "Jellyfish Wristband",
+      "-32% Bid Arrow Speed",
+      "+54% Luck",
+      "-1% Walkspeed",
+      "+24% Energy Drink Time"
+    ],
+    "tooltip-f0112": [
+      "Military Stopwatch Wristband",
+      "+19% Walkspeed",
+      "+54% Luck (+15% from Gold)",
+      "-6% Energy Drink Time"
+    ],
+    "totals-f0098": [
+      "TOTAL BONUSES",
+      "-112% Bid Arrow Speed",
+      "+24% Energy Drink Time",
+      "+1.2% Golden Hour",
+      "+164% Luck",
+      "+34% Bid Recovery",
+      "+8.2% Tip Chance",
+      "-1% Walkspeed"
+    ],
+    "totals-f0111": [
+      "TOTAL BONUSES",
+      "-112% Bid Arrow Speed",
+      "+24% Energy Drink Time",
+      "+1.2% Golden Hour",
+      "+164% Luck",
+      "+34% Bid Recovery",
+      "+8.2% Tip Chance",
+      "-1% Walkspeed"
+    ],
+    "panel-f0017": [
+      "Wooden Certificate Of Authenticity",
+      "Epic",
+      "$3,584",
+      "Condition: 74%"
+    ],
+    "panel-f0062": [
+      "[Secret +39%]",
+      "[Hologram +57%]",
+      "Gavel Trophy",
+      "Legendary",
+      "$45,360",
+      "Condition: 74%"
+    ],
+    "panel-f0066": [
+      "[Void +147%]",
+      "[Gold +146%]",
+      "Legendary",
+      "$8,505",
+      "Condition: 75%"
+    ],
+    "panel-f0068": [
+      "[Void +86%]",
+      "Gavel Trophy",
+      "Legendary",
+      "$1,521.45",
+      "Condition: 57%"
+    ],
+    "panel-f0070": [
+      "[Secret +73%]",
+      "Gavel Trophy",
+      "Legendary",
+      "$3,348",
+      "Condition: 98%"
+    ],
+    "auth-result-f0032": [
+      "17%",
+      "13%",
+      "60%",
+      "-17% Bid Arrow Speed"
+    ],
+    "history-f0096": [
+      "[Sapphire] Military Hovercraft",
+      "$4,089,275.26",
+      "Sold - Shelf Sale",
+      "Buyer: [Shopper]",
+      "Listed at $2,733,696",
+      "Final offer [+50%]",
+      "(1 Dec 2026, 20:13 UTC)",
+      "1 Star",
+      "76% condition",
+      "[Sapphire] [Pure] Military Hovercraft",
+      "$6,881,128.93",
+      "Buyer: [Celebrity]",
+      "Listed at $4,100,544",
+      "Final offer [+68%]",
+      "(1 Dec 2026, 19:57 UTC)",
+      "[Sandy] Nuke Bomb",
+      "$3,013,672.75",
+      "Listed at $1,754,156.25",
+      "Final offer [+72%]",
+      "(1 Dec 2026, 19:33 UTC)",
+      "2 Star",
+      "81% condition"
+    ],
+    "history-f0098": [
+      "[Secret] Anti Aircraft Turret",
+      "Listed",
+      "Listed on shelf",
+      "Your shop",
+      "(1 Dec 2026, 18:52 UTC)",
+      "51% condition",
+      "[Sapphire] Missile Turret",
+      "89% condition",
+      "[Sapphire] Military Hovercraft",
+      "76% condition"
+    ],
+    "history-f0100": [
+      "Harvest Brew",
+      "Returned",
+      "Unloaded to inventory",
+      "(1 Dec 2026, 18:47 UTC)",
+      "99% condition",
+      "Pumpkin Tart",
+      "Turkey Cookie"
+    ],
+    "history-f0124": [
+      "Wooden Certificate Of Authenticity",
+      "Moved",
+      "Moved to storage box",
+      "(30 Nov 2026, 22:08 UTC)",
+      "89% condition",
+      "Uranium Ore",
+      "3 copies",
+      "100% condition",
+      "Multi-Fin Tactical Missile",
+      "Returned from washing",
+      "(30 Nov 2026, 22:07 UTC)",
+      "97% condition",
+      "[Silver] [Dirty] Engine Order Telegraph",
+      "$1,038.67"
+    ],
+    "history-f0140": [
+      "Bazooka Toy Soldier",
+      "Unloaded to inventory",
+      "(30 Nov 2026, 21:35 UTC)",
+      "100% condition",
+      "[Dirty] Rifleman Toy Soldier",
+      "Handed in",
+      "Handed in for quest",
+      "(30 Nov 2026, 21:34 UTC)",
+      "64% condition",
+      "Cow Dominus",
+      "$107,011.17",
+      "Sold - Shelf Sale",
+      "Buyer: [Celebrity]",
+      "Listed at $60,900",
+      "Final offer [+76%]",
+      "53% condition",
+      "Acorn Lamps",
+      "$2,169.53"
+    ]
   }
 }
