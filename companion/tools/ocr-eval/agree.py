@@ -25,7 +25,10 @@ for crop, fields in labels['crops'].items():
         a, b = (candidates(l.get(crop, []), field) for l in lines)
         agreed = set(a) & set(b)
         if len(agreed) == 1 and len(set(a)) == 1 and len(set(b)) == 1:
-            if agreed.pop() == tuple(numbers(field)): committed_right += 1
+            line, want = agreed.pop(), tuple(numbers(field))
+            # A field can be part of a longer line ("Listed at $X • Final offer [+Y%]"):
+            # it is right when its numbers appear in the agreed line, in order and adjacent.
+            if any(line[i:i + len(want)] == want for i in range(len(line) - len(want) + 1)): committed_right += 1
             else: committed_wrong += 1; print('COMMITTED WRONG', crop, field, a, b)
         else:
             review += 1

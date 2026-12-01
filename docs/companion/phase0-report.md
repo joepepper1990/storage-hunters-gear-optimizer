@@ -142,7 +142,97 @@ Not captured yet (run 2):
 - trading/listings;
 - a won accessory's detail panel.
 
-## Next (Phase 0b)
+## Run 2 (probe v0.2, 1 December 2026)
+
+The second recording ran for 24 minutes and kept 386 frames. The zip is attached to the `probe-run-2` release.
+
+### Cost on the Ally
+
+| | Run 1 (v0.1) | Run 2 (v0.2) |
+|---|---|---|
+| Probe working set (median / max) | 368 MB / 1.7 GB | **265 MB / 269 MB** |
+| Private memory / managed heap | not recorded | 131 MB / 16 MB |
+| Probe CPU (average / p95) | 1.9% / 3.8% | 2.1% / 4.2% (below-normal priority) |
+| Roblox FPS, Ally overlay, standing still | not recorded | **65 probe off; 58–70 probe on** |
+
+At this precision the probe has no measurable FPS cost.
+
+### Distribution: Smart App Control
+
+Windows Smart App Control blocked the unsigned v0.2 exe. Run 1 got through, probably because Smart App Control was still in its evaluation mode. The companion will need to be **code-signed**, with Microsoft Artifact Signing or a CA certificate; the owner is deciding which. Until it is signed, the only alternative is to turn Smart App Control off.
+
+### Screens added in run 2
+
+- **Certificate detail panel:** name, stars, rarity, value and condition, plus found date and weight.
+- **Authentication:**
+  - the spin, then the result ("-17% Bid Arrow Speed") together with the **possible range bar (13%–60%)** and the rolled position;
+  - Reroll, Reroll Number and Claim. Paid rerolls stay excluded by policy.
+- **Gavel detail panels:** each mutation with its percentage ("[Secret +39%] [Hologram +57%]"), stars, rarity, value and condition. Charm effects appear as crate tooltips. Gavels and charms are synced automatically like accessories (owner decision, 1 December 2026).
+- **Item History, a complete change log:**
+  - the last **600 actions**, 25 per page over 24 pages;
+  - each entry has mutation and name, price, action, exact **UTC timestamp**, stars and condition;
+  - sales also show the buyer type, listed price and final offer %.
+  - Actions seen: Sold (Quick Sell, Shelf Sale), Returned, Moved (to the storage box or Lost & Found), Listed on shelf, Updated, Unloaded to inventory, Sent for / Returned from grading, Returned from washing, Opened safe, Used (authentication, mixing cauldron), Handed in for quest, Picked up from plot.
+  - On this account the 600 actions covered only about **24 hours** of play (30 Nov 20:40 to 1 Dec 20:46 UTC).
+- **Unload Vehicle:** bulk acquisition, for example "Unloaded 18 items to inventory".
+- **Also captured:** pickups, AUCTION WON, named sale toasts and fishing catches.
+- **Still not captured:**
+  - a trading/listings screen; only "Listed on shelf" entries appear in Item History;
+  - a won accessory's full detail panel straight after pickup.
+
+### OCR on run-2 screens
+
+The labelled set now has 35 crops and 207 fields (136 numeric). The 11 run-2 crops cover the certificate panel, Gavel panels, the authentication result and Item History rows. They contain no player names: the "Found by" lines and username toasts are excluded.
+
+| Engine (all 35 crops) | Scale | Fields exact | Ignoring spaces | Numbers exact | Wrong numbers |
+|---|---|---|---|---|---|
+| Windows OCR, crop only (CI) | 1× | 180 | 186 | 111/136 | 12 |
+| Windows OCR, crop only | 2× | 172 | 177 | 106/136 | 18 |
+| Windows OCR, crop only | 3× | 157 | 165 | 92/136 | 23 |
+| RapidOCR | 2× | 158 | 191 | 105/136 | 4 |
+| RapidOCR | 3× | 154 | 190 | 105/136 | 2 |
+| Tesseract 5 | 1× | 178 | 180 | 110/136 | 12 |
+| Tesseract 5 | 3× | 178 | 181 | 110/136 | 11 |
+
+**Two engines agreeing** (`agree.py`, Windows OCR 1× and RapidOCR 2× or 3×, all 35 crops):
+
+| | Result |
+|---|---|
+| Numbers committed correctly | 62 of 136 |
+| Numbers committed wrong | **0** |
+| Sent to review | 74 |
+
+Windows OCR still produces silently wrong numbers on its own, 12 at 1×. That is why no single-engine value is committed.
+
+The high review count comes from the metric, not from misreads. Item History crops hold several entries with the same wording ("76% condition", "1 Star"), and this test matches lines by wording only. The Phase 1 reader parses each Item History row on its fixed layout; its own accuracy is measured on these crops before it is used.
+
+**In-frame Windows OCR on the Ally:**
+- **Item History:** the main lines were correct. Timestamps had consistent character errors, such as "49s" read as "495", "UTC" as "LJTC" or "uTC", and "1h" as "lh". One "Listed at" amount was dropped.
+- **Authentication result:** the minus sign was lost on the one frame where the cursor overlapped it, and the next frame read it correctly. The range labels (13%, 60%) were never read, so they need a fixed region for that screen.
+- **Small-text re-reads:** at 2× some timestamps were fixed ("34m 49s"); at 3× others were corrupted ("19:57" read as "1987").
+
+RapidOCR splits Item History lines and drops spaces, which costs it many exact matches while its numbers stay reliable. Tesseract misreads the coloured mutation tags and timestamps.
+
+## Decision
+
+- **Capture:** Windows Graphics Capture on the Roblox window. Copy regions of interest only, at an adaptive rate.
+- **OCR:**
+  - Windows OCR at 1× on fixed regions for each screen, never on the full frame and never enlarged;
+  - RapidOCR at 2–3× on the numeric regions;
+  - commit a value only when both engines agree across several frames;
+  - read stars from pixels, and read signs and authentication lines from colour;
+  - send everything else to review.
+- **Primary sync source: Item History.**
+  - Read it at every companion start and on Reconcile.
+  - Deduplicate on (UTC time, name, mutation, action, price).
+  - The 600-action window holds about a day of heavy play, so the companion must catch up at least daily.
+  - If the oldest visible entry is newer than the last one synced, raise a gap review item.
+  - Live screens give immediate updates in between: pickups, unloads, sales, grading and authentication.
+- **Still open:**
+  - the iPhone ↔ Ally link test;
+  - the code-signing decision.
+
+## Phase 0b (done)
 
 1. Probe v0.2:
    - longer limits (45 min, 1,000 frames, 1.5 GB) and a beep 5 minutes before the limit;
