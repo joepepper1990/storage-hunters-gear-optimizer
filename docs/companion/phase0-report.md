@@ -43,10 +43,31 @@ The scorer is `companion/tools/ocr-eval/score.py`. A field counts as read only w
 | RapidOCR (PP-OCR, ONNX) | 1× | 74 | 95 | 55/78 | 1 |
 | RapidOCR | 2× | 91 | 100 | 70/78 | 1 |
 | RapidOCR | 3× | 92 | 103 | 70/78 | 1 |
+| Windows OCR, crop only (CI, en-US) | 1× | 95 | 100 | 66/78 | 4 |
+| Windows OCR, crop only | 2× | 88 | 93 | 60/78 | 7 |
+| Windows OCR, crop only | 3× | 76 | 83 | 49/78 | 15 |
 | Tesseract 5 (psm 6) | 1× | 90 | 90 | 63/78 | 9 |
 | Tesseract 5 | 3× | 94 | 94 | 66/78 | 7 |
 
-The Windows OCR 2× and 3× rows come from CI. The workflow step "Windows OCR on the labelled crops" runs it, and its output is in the build artifact.
+The Windows crop rows come from CI: the workflow step "Windows OCR on the labelled crops" runs it, and its output is in the build artifact. CI timings are about 20 ms per crop at 1× and 40 ms at 3×. RapidOCR timings here come from a Linux container, so they are not Ally figures.
+
+### Cropping helps Windows OCR; enlarging hurts it
+
+- **Cropping fixed the decimal point.** On the crop alone at 1×, Windows OCR reads "+8.2% Tip Chance" correctly. In the full frame it read "+82%" every time. So the fix is region-of-interest reading, not enlarging.
+- **Enlarging made Windows OCR worse.** At 2× and 3×, "%" turns into "96" or "0/0" ("+11296", "+410/0", "1350/0"), and wrong numbers rise from 4 to 15. Windows OCR should only ever read crops at 1×.
+- **Windows OCR 1× still misses some large or coloured text.** Examples: "$1,407,000", "1,225%" on the HUD, and the coloured mutation names.
+
+### Two engines agreeing
+
+The script is `companion/tools/ocr-eval/agree.py`. A number is committed only when Windows OCR (crop, 1×) and RapidOCR (3×) read a line of the same wording with the same numbers. Anything else goes to review.
+
+| | Result |
+|---|---|
+| Numbers committed correctly | 51 of 78 |
+| Numbers committed wrong | **0** |
+| Sent to review | 27 |
+
+Most of the 27 are bare values such as "+454%" or "+0%". This test can't tie those to their label, so they count as ambiguous. The real pipeline ties a value to its label by position, which is Phase 2 work.
 
 ### Windows OCR, run 1 in-frame (wrong numbers)
 
@@ -126,9 +147,14 @@ Not captured yet (run 2):
 1. Probe v0.2:
    - longer limits (45 min, 1,000 frames, 1.5 GB) and a beep 5 minutes before the limit;
    - reused buffers and below-normal priority;
-   - 2× and 3× re-reads of small-text regions;
+   - 2× and 3× re-reads of small-text regions (CI has since shown that enlarging hurts Windows OCR; run 2 confirms it on the Ally's en-GB engine);
    - Roblox FPS boxes for probe off and on;
    - the run-2 screen list.
 2. CI scores Windows OCR at 1×, 2× and 3× on the same crops.
 3. Run 2 on the Ally, and the iPhone ↔ Ally link test.
-4. Then choose the OCR stack. The leading option is Windows OCR for speed with RapidOCR on enlarged numeric regions, committing a value only when both engines agree. Everything else goes to review.
+4. Then choose the OCR stack. The leading option is:
+   - Windows OCR at 1× on cropped regions, never on the full frame and never enlarged;
+   - RapidOCR at 2–3× on the same regions;
+   - commit a value only when both agree, and send everything else to review.
+
+   This combination committed no wrong numbers on the run-1 set. RapidOCR's speed on the Ally still needs measuring; run 2 can't measure it, so the Phase 1 build must.
