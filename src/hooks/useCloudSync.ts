@@ -22,6 +22,8 @@ export interface CloudSync {
   syncNow(): void;
   useCloud(): void;
   keepDevice(): void;
+  /** The signed-in connection, for live features beside sync (the companion link). */
+  session?: { client: SupabaseClient; userId: string };
 }
 
 const errorText = (e: unknown) => {
@@ -104,6 +106,7 @@ export function useCloudSync(data: AppData | null, adopt: (next: AppData) => voi
   return {
     status, configured: Boolean(config), email: user?.email, lastSynced: config?.mark?.at, message,
     firstJoin: Boolean(conflict) && !config?.mark,
+    session: client && user ? { client, userId: user.id } : undefined,
     configure(url, anonKey) { const next = { url: url.trim(), anonKey: anonKey.trim() }; saveCloudConfig(next); setMessage(undefined); setConfig(next); },
     async disconnect() { try { await client?.auth.signOut(); } catch { /* already signed out */ } forgetCloudClients(); saveCloudConfig(undefined); setConflict(undefined); setConfig(undefined); },
     async signIn(email, password) {

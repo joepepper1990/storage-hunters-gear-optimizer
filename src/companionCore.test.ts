@@ -1,0 +1,54 @@
+import { describe, expect, it } from 'vitest';
+import { SHCore } from './companion-core';
+import { makeInitialData } from './defaults';
+import { PANEL_READS } from './test/panelReads';
+
+/**
+ * Parity cases for the Windows companion. Each case is a call to the shared core with JSON
+ * arguments and the JSON result the website's own code gives. The companion's test suite
+ * replays the same file through the published bundle in its JavaScript engine, so a
+ * difference between the two shows up as a failing test on one side or the other.
+ * Regenerate after an intended change with: UPDATE_CORE_FIXTURES=1 npx vitest run src/companionCore.test.ts
+ */
+const FILE = 'companion/fixtures/core-parity.json';
+// Node's file API, loaded without needing Node's type definitions in the website build.
+const fs = await import(/* @vite-ignore */ 'node:fs' as string) as {
+  existsSync(path: string): boolean; readFileSync(path: string, encoding: 'utf8'): string; writeFileSync(path: string, text: string): void };
+const update = Boolean((globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.UPDATE_CORE_FIXTURES);
+const NOW = '2026-12-01T00:00:00.000Z', ID = '11111111-1111-4111-8111-111111111111';
+
+/** The inventory is stored once; "$data" in a case's arguments stands for it, and a result that
+ * is a whole inventory is recorded as its fingerprint, which keeps the file small. */
+function cases(data: string) {
+  const out: Array<{ name: string; fn: string; args: string[]; expected: string; expectedIs: 'json' | 'fingerprint' }> = [];
+  const call = (name: string, fn: 'normalise' | 'parsePanel' | 'matchDraft' | 'applyDraft' | 'fingerprint', ...args: string[]) => {
+    const result = (SHCore[fn] as (...a: string[]) => string)(...args);
+    const whole = fn === 'normalise' || fn === 'applyDraft';
+    out.push({ name, fn, args: args.map(a => a === data ? '$data' : a), expected: whole ? SHCore.fingerprint(result) : result, expectedIs: whole ? 'fingerprint' : 'json' });
+    return result;
+  };
+  call('normalise seeded data', 'normalise', data);
+  call('fingerprint seeded data', 'fingerprint', data);
+  for (const { name, read } of PANEL_READS) {
+    const draft = call(`parse: ${name}`, 'parsePanel', JSON.stringify(read), data);
+    const match = call(`match: ${name}`, 'matchDraft', data, draft);
+    if ((JSON.parse(match) as { status: string }).status !== 'invalid') call(`apply: ${name}`, 'applyDraft', data, draft, NOW, ID);
+  }
+  return out;
+}
+
+describe('shared core for the companion', () => {
+  it('reports the website version and data schema', () => {
+    expect(SHCore.schemaVersion).toBe(makeInitialData().schemaVersion);
+    expect(JSON.parse(SHCore.certificateCatalogue()).length).toBeGreaterThan(30);
+  });
+  it('matches the recorded parity cases the companion replays', () => {
+    // The seeded inventory has ids generated per run, so the recorded copy is the fixed input.
+    const fresh = update || !fs.existsSync(FILE);
+    const data = fresh ? JSON.stringify(makeInitialData()) : (JSON.parse(fs.readFileSync(FILE, 'utf8')) as { data: string }).data;
+    const current = { schemaVersion: SHCore.schemaVersion, data, cases: cases(data) };
+    if (fresh) fs.writeFileSync(FILE, JSON.stringify(current, null, 1) + '\n');
+    expect(JSON.parse(fs.readFileSync(FILE, 'utf8'))).toEqual(current);
+    expect(current.cases.length).toBeGreaterThan(30);
+  });
+});
