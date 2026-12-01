@@ -1,6 +1,6 @@
 # Authoritative gear and collection rules
 
-Owner-confirmed on 21 November 2026. This document supersedes older policy descriptions in the repository, including the old Arrow band/closest-target rules. Version 3.3.1 implements these rules and the reviewed inventory through schema 23; destinations are recalculated after changes.
+Owner-confirmed on 21 November 2026; Arrow minimum raised to 120% by the owner on 1 December 2026. This document supersedes older policy descriptions in the repository, including the old Arrow band/closest-target rules and the earlier 95% minimum. Version 3.4.0 implements these rules and the reviewed inventory through schema 23; destinations are recalculated after changes.
 
 ## Complete inventory and evidence
 
@@ -15,7 +15,7 @@ Owner-confirmed on 21 November 2026. This document supersedes older policy descr
 ## Best worn setup: unchanged auction priorities
 
 1. Select one Head, one Back and one Wrist from confirmed accessory stats.
-2. Arrow reduction is a **minimum threshold**, default **95%**. It is not an exact target or a band.
+2. Arrow reduction is a **minimum threshold** of **120%**. It is not an exact target or a band. It is a floor: the Home slider may raise it to explore, but no setting, backup or restore can lower it below 120%.
 3. Below the minimum, minimise the Arrow shortfall before considering other stats.
 4. At or above the minimum, extra Arrow earns no reward and incurs no penalty. **Maximise Luck**.
 5. Equal Luck: maximise **Bid Zone Width**, followed by **Bid Recovery**, **Energy Drink Time**, **Tip Chance**, then **NPC Offers Bonus**.
@@ -81,9 +81,9 @@ The reviewed order is Tactical Mask$2,948.82; Green Ghillie Vest$3,601.80; Tacti
 - IMG_8407 is Witch Robe but shows the previous Tactical Vest tooltip. Do not transfer those stats to Witch Robe.
 - IMG_8420 is Safe Wristband$700.44 but shows the previous Pickle Wristband tooltip. Do not transfer those stats.
 - Keep both items; exclude their unconfirmed stats from any claim of a complete-inventory optimum. Missing condition digits alone do not erase otherwise readable stats.
-- Current plan: **3 worn, 56 display, 19 storage, 7 recommended disbands =85**. One display copy and one storage copy still require stat verification. The new Safe Wristband's unspecified mutation/value can also affect its eventual display tie-break.
-- Confirmed setup: Spec Ops Dominus(-80% Arrow,+34% Recovery), Chrome Tactical Vest(+110 Luck,Golden Hour), Diamond Jellyfish Wristband(-32% Arrow,+54 Luck).
-- Confirmed totals under routine assumptions: **112% Arrow reduction,264% gear Luck,0% Bid Zone**. The previously recorded four-gavel arrangement adds52 charm Luck, giving316 total; it was not re-verified in the78 photos.
+- Current plan at the 120% minimum: **3 worn, 55 display, 20 storage, 7 recommended disbands =85** (the same 7 disbands as at 95%; the Chrome Tactical Vest moves from worn to display). One display copy and one storage copy still require stat verification. The new Safe Wristband's unspecified mutation/value can also affect its eventual display tie-break.
+- Best setup at the 120% minimum: Spec Ops Dominus(-80% Arrow,+34% Recovery), Luxury Backpack(+104 Luck,+16% NPC, Arrow certificate -21%), Diamond Jellyfish Wristband(-32% Arrow,+54 Luck): **133% Arrow reduction,158% gear Luck,0% Bid Zone**. No owned set reaches 120% with more Luck.
+- Previously worn at the 95% minimum (and seen in game on 1 December 2026): Spec Ops Dominus, Chrome Tactical Vest(+110 Luck,Golden Hour), Diamond Jellyfish Wristband: **112% Arrow reduction,264% gear Luck** under routine assumptions. It does not meet 120%. The previously recorded four-gavel arrangement adds52 charm Luck, giving316 total; it was not re-verified in the78 photos.
 
 ## Certificates, gavels and recording policy carried forward
 

@@ -16,6 +16,7 @@ internal sealed class DuplicationCapture : ICapture
     private readonly IDXGIOutputDuplication _duplication;
     private ID3D11Texture2D? _staging;
     private int _arrived;
+    private readonly FrameBuffer _buffer = new();
 
     public string Name => "Desktop Duplication (monitor)";
 
@@ -66,7 +67,7 @@ internal sealed class DuplicationCapture : ICapture
             try
             {
                 int width = (int)description.Width, height = (int)description.Height;
-                var bytes = new byte[width * height * 4];
+                var bytes = _buffer.For(width * height * 4);
                 for (int y = 0; y < height; y++) Marshal.Copy(mapped.DataPointer + y * (int)mapped.RowPitch, bytes, y * width * 4, width * 4);
                 return new Frame(width, height, bytes);
             }

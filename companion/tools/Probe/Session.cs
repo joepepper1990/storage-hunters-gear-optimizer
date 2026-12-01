@@ -11,9 +11,10 @@ namespace Probe;
 /// </summary>
 internal sealed class Session(GameWindow window, string folder, Action<string> status)
 {
-    public const int MaxFrames = 500;
-    public const long MaxBytes = 700L * 1024 * 1024;
-    public static readonly TimeSpan MaxDuration = TimeSpan.FromMinutes(20);
+    public const int MaxFrames = 1000;
+    public const long MaxBytes = 1536L * 1024 * 1024;
+    public static readonly TimeSpan MaxDuration = TimeSpan.FromMinutes(45);
+    private static readonly TimeSpan WarnBefore = TimeSpan.FromMinutes(5);
 
     private static readonly JsonSerializerOptions Json = new() { WriteIndented = true };
     private readonly Dictionary<string, object?> _report = new();
@@ -22,6 +23,8 @@ internal sealed class Session(GameWindow window, string folder, Action<string> s
     private readonly Process _self = Process.GetCurrentProcess();
 
     public int SavedFrames { get; private set; }
+    /// <summary>Frame rates Joe reads from Roblox's own counter (Shift+F5), typed into the probe window.</summary>
+    public volatile string? FpsProbeOff, FpsProbeOn;
     public string? ZipPath { get; private set; }
 
     private void Log(string message) { lock (_log) _log.Add($"{DateTime.Now:HH:mm:ss.fff} {message}"); }
@@ -34,6 +37,9 @@ internal sealed class Session(GameWindow window, string folder, Action<string> s
         _report["os"] = Environment.OSVersion.VersionString;
         _report["machine"] = new { processors = Environment.ProcessorCount, is64Bit = Environment.Is64BitOperatingSystem };
         _report["window"] = window.Describe();
+        // The probe must never compete with the game for the CPU.
+        try { _self.PriorityClass = ProcessPriorityClass.BelowNormal; } catch (Exception e) { Log("Priority not changed: " + e.Message); }
+        _report["probePriority"] = SafePriority();
 
         var ocr = WindowsOcr.TryCreate();
         _report["windowsOcrLanguage"] = ocr?.Language ?? "not available";
@@ -76,6 +82,7 @@ internal sealed class Session(GameWindow window, string folder, Action<string> s
         _report["finished"] = DateTimeOffset.Now.ToString("o");
         _report["savedFrames"] = SavedFrames;
         _report["samples"] = _samples;
+        _report["robloxFps"] = new { probeOff = FpsProbeOff, probeOn = FpsProbeOn, source = "typed by the player from Roblox's Shift+F5 counter" };
         File.WriteAllText(Path.Combine(folder, "report.json"), JsonSerializer.Serialize(_report, Json));
         lock (_log) File.WriteAllLines(Path.Combine(folder, "log.txt"), _log);
 
@@ -85,6 +92,8 @@ internal sealed class Session(GameWindow window, string folder, Action<string> s
         ZipFile.CreateFromDirectory(folder, ZipPath, CompressionLevel.Fastest, includeBaseDirectory: false);
         Directory.Delete(folder, recursive: true);
     }
+
+    private string SafePriority() { try { _self.Refresh(); return _self.PriorityClass.ToString(); } catch { return "unknown"; } }
 
     private double CpuPercent(TimeSpan cpuBefore, TimeSpan elapsed)
     {
@@ -147,8 +156,14 @@ internal sealed class Session(GameWindow window, string folder, Action<string> s
         _self.Refresh(); var cpu0 = _self.TotalProcessorTime; var sampleClock = Stopwatch.StartNew();
         capture.TakeArrivedCount();
 
+        bool warned = false;
         while (!stop.IsCancellationRequested && clock.Elapsed < MaxDuration && SavedFrames < MaxFrames && bytes < MaxBytes)
         {
+            if (!warned && (clock.Elapsed > MaxDuration - WarnBefore || SavedFrames > MaxFrames - 50 || bytes > MaxBytes * 9 / 10))
+            {
+                warned = true; System.Media.SystemSounds.Exclamation.Play();
+                Log("Warned: about five minutes (or 10% of the space) left.");
+            }
             if (window.IsMinimised) { Thread.Sleep(500); continue; }
             var t = Stopwatch.StartNew();
             Frame? frame = null;
@@ -172,16 +187,18 @@ internal sealed class Session(GameWindow window, string folder, Action<string> s
                         bytes += new FileInfo(path).Length;
                         OcrResult? read = null;
                         if (ocr is not null) { try { read = ocr.Read(frame); } catch (Exception e) { Log("OCR failed: " + e.Message); } }
+                        var small = read is null || ocr is null ? null : ReadSmallText(frame, read, ocr);
                         index.WriteLine(JsonSerializer.Serialize(new
                         {
                             file = name, seconds = Math.Round(clock.Elapsed.TotalSeconds, 2), frame.Width, frame.Height,
                             changedFromLastKept = Math.Round(sinceSaved, 3), grabMs = Math.Round(t.Elapsed.TotalMilliseconds - saveMs, 1),
                             ocrMs = read is null ? (double?)null : Math.Round(read.Milliseconds, 1),
-                            lines = read?.Lines.Select(l => new { l.Text, l.X, l.Y, l.Width, l.Height })
+                            lines = read?.Lines.Select(l => new { l.Text, l.X, l.Y, l.Width, l.Height }),
+                            small
                         }));
                         index.Flush();
                         lastSaved = thumb; SavedFrames++;
-                        status($"Recording: {SavedFrames} screens kept · {clock.Elapsed:mm\\:ss} · open each screen on the list");
+                        status($"Recording: {SavedFrames} screens kept · {clock.Elapsed:mm\\:ss} of {MaxDuration:mm\\:ss}");
                     }
                     else skippedUnsettled++;
                 }
@@ -194,6 +211,8 @@ internal sealed class Session(GameWindow window, string folder, Action<string> s
                     seconds = Math.Round(clock.Elapsed.TotalSeconds),
                     probeCpuPercent = Math.Round(CpuPercent(cpu0, sampleClock.Elapsed), 2),
                     probeMemoryMb = _self.WorkingSet64 / 1048576,
+                    probePrivateMb = _self.PrivateMemorySize64 / 1048576,
+                    managedHeapMb = GC.GetTotalMemory(false) / 1048576,
                     gameFramesPerSecond = arrived < 0 ? -1 : Math.Round(arrived / sampleClock.Elapsed.TotalSeconds, 1),
                     gameInForeground = window.IsForeground, grabs, keptFrames = SavedFrames, skippedUnsettled
                 });
@@ -204,5 +223,26 @@ internal sealed class Session(GameWindow window, string folder, Action<string> s
         _report["recordingSeconds"] = Math.Round(clock.Elapsed.TotalSeconds);
         _report["recordingStoppedBecause"] = stop.IsCancellationRequested ? "stopped by user" : SavedFrames >= MaxFrames ? "frame limit" : bytes >= MaxBytes ? "size limit" : "time limit";
         _report["recordingBytes"] = bytes;
+        System.Media.SystemSounds.Asterisk.Play();
+    }
+
+    /// <summary>Re-reads the small-text regions enlarged 2x and 3x, to compare with the 1x read.</summary>
+    private object? ReadSmallText(Frame frame, OcrResult read, WindowsOcr ocr)
+    {
+        try
+        {
+            return SmallText.Regions(read.Lines).Select(r =>
+            {
+                var x2 = ocr.ReadRegion(frame, r, 2);
+                var x3 = ocr.ReadRegion(frame, r, 3);
+                return new
+                {
+                    r.X, r.Y, r.Width, r.Height,
+                    x2Ms = Math.Round(x2.Milliseconds, 1), x2 = x2.Lines.Select(l => new { l.Text, l.X, l.Y, l.Height }),
+                    x3Ms = Math.Round(x3.Milliseconds, 1), x3 = x3.Lines.Select(l => new { l.Text, l.X, l.Y, l.Height })
+                };
+            }).ToList();
+        }
+        catch (Exception e) { Log("Small-text read failed: " + e.Message); return null; }
     }
 }

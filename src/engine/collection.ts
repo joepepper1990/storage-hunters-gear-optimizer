@@ -2,6 +2,7 @@ import type { AlgorithmSettings, GearItem, GearStats, ItemAnalysis, Slot } from 
 import { hasUnknownEffect } from './effects';
 import { effectiveItemStats } from './scoring';
 import { algorithmIssues } from './settingsValidation';
+import { ARROW_MINIMUM } from './arrowMinimum';
 
 export interface CollectionRow { item: GearItem; reason: string; provisional?: boolean; witnessId?: string }
 export interface MissingDisplay { baseName: string; slot: Slot }
@@ -59,7 +60,7 @@ function authIdentity(item: GearItem): string {
   return JSON.stringify([a.kind, a.effect.trim(), a.value, a.secondaryValue ?? null]);
 }
 function safePolicy(settings: AlgorithmSettings): boolean {
-  return algorithmIssues(settings).length === 0 && settings.arrowPolicy === 'minimum' && settings.arrowTargetMin >= 95 && settings.goalMode !== 'luck';
+  return algorithmIssues(settings).length === 0 && settings.arrowPolicy === 'minimum' && settings.arrowTargetMin >= ARROW_MINIMUM && settings.goalMode !== 'luck';
 }
 /** A direct proof against a replacement that the caller will retain. */
 export function retainedReplacement(target: GearItem, retained: GearItem[], settings: AlgorithmSettings): GearItem | undefined {

@@ -52,6 +52,17 @@ internal sealed class Frame(int width, int height, byte[] bgra)
     }
 }
 
+/// <summary>
+/// One reusable pixel buffer per capture method. A 1080p frame is 8 MB; allocating a new one
+/// per grab filled the large-object heap (run 1 peaked at 1.7 GB). Each grab overwrites the
+/// previous frame's pixels, so a Frame is only valid until the next Grab on the same capture.
+/// </summary>
+internal sealed class FrameBuffer
+{
+    private byte[]? _bytes;
+    public byte[] For(int length) => _bytes is { } b && b.Length == length ? b : _bytes = new byte[length];
+}
+
 /// <summary>A way of capturing the game window. Each is measured the same way.</summary>
 internal interface ICapture : IDisposable
 {

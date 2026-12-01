@@ -9,6 +9,7 @@ internal static class Program
     {
         ApplicationConfiguration.Initialize();
         if (args.Length >= 1 && args[0] == "--selftest") return SelfTest(args.Length > 1 ? args[1] : "selftest.json");
+        if (args.Length >= 3 && args[0] == "--ocr-images") return ReadImages(args[1], args[2]);
         string? process = args.Length >= 2 && args[0] == "--process" ? args[1] : null;
         Application.Run(new MainForm(process));
         return 0;
@@ -47,6 +48,37 @@ internal static class Program
         }
         var json = JsonSerializer.Serialize(new { ocrLanguage = ocr?.Language, results }, new JsonSerializerOptions { WriteIndented = true });
         File.WriteAllText(output, json);
+        return 0;
+    }
+
+    /// <summary>
+    /// Reads every PNG in a folder with Windows OCR at 1x, 2x and 3x. Used by the build to
+    /// score Windows OCR on labelled crops from a real recording (companion/fixtures/ocr).
+    /// </summary>
+    private static int ReadImages(string folder, string output)
+    {
+        var ocr = WindowsOcr.TryCreate();
+        if (ocr is null) { File.WriteAllText(output, "{\"error\":\"Windows OCR not available\"}"); return 1; }
+        var results = new List<object>();
+        foreach (var path in Directory.GetFiles(folder, "*.png").Order())
+        {
+            using var image = new Bitmap(path);
+            using var bgra = image.Clone(new Rectangle(0, 0, image.Width, image.Height), System.Drawing.Imaging.PixelFormat.Format32bppRgb);
+            var data = bgra.LockBits(new Rectangle(0, 0, bgra.Width, bgra.Height), System.Drawing.Imaging.ImageLockMode.ReadOnly, System.Drawing.Imaging.PixelFormat.Format32bppRgb);
+            var pixels = new byte[bgra.Width * bgra.Height * 4];
+            try { for (int y = 0; y < bgra.Height; y++) System.Runtime.InteropServices.Marshal.Copy(data.Scan0 + y * data.Stride, pixels, y * bgra.Width * 4, bgra.Width * 4); }
+            finally { bgra.UnlockBits(data); }
+            var frame = new Frame(bgra.Width, bgra.Height, pixels);
+            var whole = new Rectangle(0, 0, frame.Width, frame.Height);
+            var scales = new Dictionary<string, object>();
+            foreach (int scale in new[] { 1, 2, 3 })
+            {
+                var read = ocr.ReadRegion(frame, whole, scale);
+                scales[$"x{scale}"] = new { ms = Math.Round(read.Milliseconds, 1), lines = read.Lines.Select(l => new { l.Text, l.X, l.Y, l.Width, l.Height }) };
+            }
+            results.Add(new { file = Path.GetFileName(path), scales });
+        }
+        File.WriteAllText(output, JsonSerializer.Serialize(new { engine = "Windows.Media.Ocr", language = ocr.Language, results }, new JsonSerializerOptions { WriteIndented = true }));
         return 0;
     }
 }

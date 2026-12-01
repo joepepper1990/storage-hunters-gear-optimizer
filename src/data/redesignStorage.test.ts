@@ -35,7 +35,7 @@ describe('settings policy 2.3',()=>{
     expect({...reloaded,settings:d.settings}).toEqual(d);
   });
   it('has no specialist sets and uses the Arrow minimum and Energy policy',()=>{
-    expect(LOCKED_DEFAULT_SETTINGS).toMatchObject({version:'2.3',arrowPolicy:'minimum',arrowTargetMin:95,arrowTargetMax:95,energyWeight:0,zoneWeight:0,drinkPriority:0,gradingPriority:0,shopPriority:0});
+    expect(LOCKED_DEFAULT_SETTINGS).toMatchObject({version:'2.3',arrowPolicy:'minimum',arrowTargetMin:120,arrowTargetMax:120,energyWeight:0,zoneWeight:0,drinkPriority:0,gradingPriority:0,shopPriority:0});
   });
 });
 

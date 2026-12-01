@@ -47,6 +47,14 @@ jobs:
           Write-Host "exit code $($p.ExitCode)"
           if (Test-Path selftest.json) { Get-Content selftest.json } else { Write-Host 'No self-test output was written.'; exit 1 }
 
+      - name: Windows OCR on the labelled crops from probe run 1 (1x, 2x, 3x)
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath out/SH-Probe.exe -ArgumentList '--ocr-images','companion/fixtures/ocr/images','windows-ocr.json' -Wait -PassThru
+          Write-Host "exit code $($p.ExitCode)"
+          if (-not (Test-Path windows-ocr.json)) { Write-Host 'No OCR output was written.'; exit 1 }
+          python companion/tools/ocr-eval/score.py companion/fixtures/ocr/labels.json windows-ocr.json
+
       - name: Upload build
         uses: actions/upload-artifact@v4
         with:
@@ -54,6 +62,8 @@ jobs:
           path: |
             out/SH-Probe.exe
             selftest.json
+            windows-ocr.json
+            ocr-score.json
 
       - name: Publish download (main only)
         if: github.event_name != 'pull_request'
@@ -63,4 +73,4 @@ jobs:
         run: |
           $tag = 'probe-latest'
           gh release delete $tag --yes --cleanup-tag 2>$null
-          gh release create $tag out/SH-Probe.exe --title 'Storage Hunters Probe (Phase 0 test tool)' --notes 'One-off diagnostic tool for the ROG Ally. Download SH-Probe.exe, run it, follow the on-screen steps, and send back the zip it leaves on your Desktop.' --prerelease
+          gh release create $tag out/SH-Probe.exe --title 'Storage Hunters Probe v0.2 (Phase 0 test tool, run 2)' --notes 'One-off diagnostic tool for the ROG Ally. Download SH-Probe.exe, run it, follow the on-screen steps (run 2 covers only the screens run 1 missed), and attach the zip it leaves on your Desktop to a new release in this repository (releases accept files up to 2 GB).' --prerelease

@@ -15,7 +15,7 @@ The current records contain **85 accessories** (40 Head, 29 Back, 16 Wrist). The
 - [Current collection assessment](docs/audits/2026-11-21-collection.md)
 - [85-item spreadsheet](docs/audits/2026-11-21-collection.csv)
 
-The current rule is **95% minimum Arrow reduction → maximum Luck → Bid Zone**, with no overshoot penalty. Wear the best setup first; display a separate remaining copy based on combined mutation value; retain useful future copies; disband only proven surplus, lowest displayed value first. Current destinations: **3 worn, 56 display, 19 chest, 7 discard recommendations**.
+The current rule is **120% minimum Arrow reduction → maximum Luck → Bid Zone**, with no overshoot penalty. Wear the best setup first; display a separate remaining copy based on combined mutation value; retain useful future copies; disband only proven surplus, lowest displayed value first. Current destinations: **3 worn, 55 display, 20 chest, 7 discard recommendations**.
 
 Version 3.3.1 appends the five additions once through schema 23, preserving saved edits and matching manually entered copies. Witch Robe and one photographed Safe Wristband still have unconfirmed stats and remain protected. Earlier version descriptions below are historical.
 
@@ -72,7 +72,7 @@ Historical algorithm tests use explicit pre-November fixtures; current requireme
 
 ### 3.2.1: Arrow minimum
 
-Arrow is now a minimum threshold, default 95%. Below the minimum, the smallest shortfall wins. At or above it, maximise Luck, then Bid Zone and other auction tie-breaks. Extra Arrow receives no reward or penalty. The Luck slider explores only sets with the best attainable Arrow shortfall. Older closest-target preferences migrate once to the 95% minimum; inventory and history are preserved.
+Arrow is a minimum threshold of 120% (raised from 95% on 1 December 2026); it can be raised on Home but never set lower. Below the minimum, the smallest shortfall wins. At or above it, maximise Luck, then Bid Zone and other auction tie-breaks. Extra Arrow receives no reward or penalty. The Luck slider explores only sets with the best attainable Arrow shortfall. Older closest-target preferences and saved minimums below 120% are raised to 120%; inventory and history are preserved.
 
 
 ### 3.2.2: mobile dialog actions
