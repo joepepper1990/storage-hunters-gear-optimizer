@@ -6,6 +6,7 @@ namespace Probe;
 /// <summary>The oldest method: copy the window's area from the screen. A fallback and a baseline to compare against.</summary>
 internal sealed class GdiCapture(IntPtr hwnd) : ICapture
 {
+    private readonly FrameBuffer _buffer = new();
     public string Name => "Screen copy (GDI BitBlt)";
     public int TakeArrivedCount() => -1;
 
@@ -25,7 +26,7 @@ internal sealed class GdiCapture(IntPtr hwnd) : ICapture
         var data = bitmap.LockBits(new Rectangle(0, 0, rect.Width, rect.Height), ImageLockMode.ReadOnly, PixelFormat.Format32bppRgb);
         try
         {
-            var bytes = new byte[rect.Width * rect.Height * 4];
+            var bytes = _buffer.For(rect.Width * rect.Height * 4);
             for (int y = 0; y < rect.Height; y++) Marshal.Copy(data.Scan0 + y * data.Stride, bytes, y * rect.Width * 4, rect.Width * 4);
             return new Frame(rect.Width, rect.Height, bytes);
         }

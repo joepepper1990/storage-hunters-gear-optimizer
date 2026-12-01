@@ -37,6 +37,7 @@ internal sealed class WgcCapture : ICapture
     private readonly object _gate = new();
     private Direct3D11CaptureFrame? _latest;
     private int _arrived;
+    private readonly FrameBuffer _buffer = new();
 
     public string Name { get; }
     public string Notes { get; private set; } = "";
@@ -102,7 +103,7 @@ internal sealed class WgcCapture : ICapture
         using (frame)
         {
             using var bitmap = SoftwareBitmap.CreateCopyFromSurfaceAsync(frame.Surface, BitmapAlphaMode.Ignore).AsTask().GetAwaiter().GetResult();
-            var bytes = new byte[bitmap.PixelWidth * bitmap.PixelHeight * 4];
+            var bytes = _buffer.For(bitmap.PixelWidth * bitmap.PixelHeight * 4);
             bitmap.CopyToBuffer(bytes.AsBuffer());
             return new Frame(bitmap.PixelWidth, bitmap.PixelHeight, bytes);
         }
