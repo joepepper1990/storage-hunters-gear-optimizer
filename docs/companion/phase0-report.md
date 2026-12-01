@@ -186,12 +186,25 @@ The labelled set now has 35 crops and 207 fields (136 numeric). The 11 run-2 cro
 
 | Engine (all 35 crops) | Scale | Fields exact | Ignoring spaces | Numbers exact | Wrong numbers |
 |---|---|---|---|---|---|
+| Windows OCR, crop only (CI) | 1× | 180 | 186 | 111/136 | 12 |
+| Windows OCR, crop only | 2× | 172 | 177 | 106/136 | 18 |
+| Windows OCR, crop only | 3× | 157 | 165 | 92/136 | 23 |
 | RapidOCR | 2× | 158 | 191 | 105/136 | 4 |
 | RapidOCR | 3× | 154 | 190 | 105/136 | 2 |
 | Tesseract 5 | 1× | 178 | 180 | 110/136 | 12 |
 | Tesseract 5 | 3× | 178 | 181 | 110/136 | 11 |
 
-Windows OCR results on the 35 crops are in the CI artifact; see the next section.
+**Two engines agreeing** (`agree.py`, Windows OCR 1× and RapidOCR 2× or 3×, all 35 crops):
+
+| | Result |
+|---|---|
+| Numbers committed correctly | 62 of 136 |
+| Numbers committed wrong | **0** |
+| Sent to review | 74 |
+
+Windows OCR still produces silently wrong numbers on its own, 12 at 1×. That is why no single-engine value is committed.
+
+The high review count comes from the metric, not from misreads. Item History crops hold several entries with the same wording ("76% condition", "1 Star"), and this test matches lines by wording only. The Phase 1 reader parses each Item History row on its fixed layout; its own accuracy is measured on these crops before it is used.
 
 **In-frame Windows OCR on the Ally:**
 - **Item History:** the main lines were correct. Timestamps had consistent character errors, such as "49s" read as "495", "UTC" as "LJTC" or "uTC", and "1h" as "lh". One "Listed at" amount was dropped.
