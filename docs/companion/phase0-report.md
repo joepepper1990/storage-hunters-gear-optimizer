@@ -228,9 +228,29 @@ RapidOCR splits Item History lines and drops spaces, which costs it many exact m
   - The 600-action window holds about a day of heavy play, so the companion must catch up at least daily.
   - If the oldest visible entry is newer than the last one synced, raise a gap review item.
   - Live screens give immediate updates in between: pickups, unloads, sales, grading and authentication.
-- **Still open:**
-  - the iPhone ↔ Ally link test;
-  - the code-signing decision.
+- **iPhone ↔ Ally link test:** passed on 1 December 2026; each device saw the other over Supabase Realtime.
+- **Code signing:** not needed. The owner keeps Smart App Control off on the Ally (decision of 1 December 2026), and Microsoft Defender stays on.
+
+## Phase 1, step 1: Item History reader
+
+`src/companion/itemHistory.ts` is exported to the companion as `SHCore.readItemHistory`:
+- **`readItemHistory`** turns the OCR lines of one Item History screen into entries:
+  - time (UTC minute, plus the age in seconds when it is readable);
+  - mutations, name and action;
+  - channel, buyer, price, listed price and final offer;
+  - copies, stars and condition.
+- **`mergeReading`** adds a reading to the log without double counting.
+- **`historyGap`** flags lost actions.
+
+What it does with doubtful input:
+- Rows cut off at the list edge are skipped.
+- A field that does not parse cleanly is left out and named in `issues`, never guessed. For example, "100%" read as "00%" gives "condition unreadable".
+- Only complete entries are merged; incomplete ones go to review.
+
+Tested on all 60 Item History frames from run 2 (`src/test/itemHistoryReads.json`):
+- 176 rows read, 165 of them complete.
+- Every field on the five hand-labelled pages matches the game, and the relative ages agree with the timestamps.
+- The .NET companion replays six of these pages through the shared bundle with identical results.
 
 ## Phase 0b (done)
 

@@ -5,6 +5,7 @@ import { importJson } from './data/storage';
 import { fingerprint } from './data/sync';
 import { makeEmptyData } from './defaults';
 import { CERTIFICATE_CATALOGUE } from './authentication';
+import { readItemHistory, type OcrLine } from './companion/itemHistory';
 import type { AppData } from './types';
 
 /**
@@ -30,7 +31,9 @@ export const SHCore = {
   applyDraft: (dataJson: string, draftJson: string, now: string, id: string): string =>
     JSON.stringify(applyDraft(data(dataJson), JSON.parse(draftJson) as PanelScan, now, id)),
   fingerprint: (dataJson: string): string => fingerprint(data(dataJson)),
-  certificateCatalogue: (): string => JSON.stringify(CERTIFICATE_CATALOGUE)
+  certificateCatalogue: (): string => JSON.stringify(CERTIFICATE_CATALOGUE),
+  /** OCR lines of one Item History screen → page info and entries (see src/companion/itemHistory.ts). */
+  readItemHistory: (linesJson: string): string => JSON.stringify(readItemHistory(JSON.parse(linesJson) as OcrLine[]))
 };
 
 (globalThis as { SHCore?: typeof SHCore }).SHCore = SHCore;

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { SHCore } from './companion-core';
 import { makeInitialData } from './defaults';
 import { PANEL_READS } from './test/panelReads';
+import historyReads from './test/itemHistoryReads.json';
 
 /**
  * Parity cases for the Windows companion. Each case is a call to the shared core with JSON
@@ -21,7 +22,7 @@ const NOW = '2026-12-01T00:00:00.000Z', ID = '11111111-1111-4111-8111-1111111111
  * is a whole inventory is recorded as its fingerprint, which keeps the file small. */
 function cases(data: string) {
   const out: Array<{ name: string; fn: string; args: string[]; expected: string; expectedIs: 'json' | 'fingerprint' }> = [];
-  const call = (name: string, fn: 'normalise' | 'parsePanel' | 'matchDraft' | 'applyDraft' | 'fingerprint', ...args: string[]) => {
+  const call = (name: string, fn: 'normalise' | 'parsePanel' | 'matchDraft' | 'applyDraft' | 'fingerprint' | 'readItemHistory', ...args: string[]) => {
     const result = (SHCore[fn] as (...a: string[]) => string)(...args);
     const whole = fn === 'normalise' || fn === 'applyDraft';
     out.push({ name, fn, args: args.map(a => a === data ? '$data' : a), expected: whole ? SHCore.fingerprint(result) : result, expectedIs: whole ? 'fingerprint' : 'json' });
@@ -34,6 +35,8 @@ function cases(data: string) {
     const match = call(`match: ${name}`, 'matchDraft', data, draft);
     if ((JSON.parse(match) as { status: string }).status !== 'invalid') call(`apply: ${name}`, 'applyDraft', data, draft, NOW, ID);
   }
+  for (const frame of ['f0096', 'f0098', 'f0100', 'f0118', 'f0124', 'f0140'])
+    call(`item history: ${frame}`, 'readItemHistory', JSON.stringify(historyReads.frames.find(f => f.frame === frame)!.lines));
   return out;
 }
 

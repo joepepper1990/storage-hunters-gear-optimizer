@@ -1,0 +1,12324 @@
+{
+"source": "Windows OCR lines from probe run 2 on the ROG Ally (1 Dec 2026), Item History panel region only.",
+"frames": [
+{
+"frame": "f0094",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "[Void]",
+"X": 621,
+"Y": 448,
+"Width": 85,
+"Height": 29
+},
+{
+"Text": "Gavel Trophy",
+"X": 718,
+"Y": 449,
+"Width": 200,
+"Height": 28
+},
+{
+"Text": "Returned from storage box",
+"X": 621,
+"Y": 491,
+"Width": 242,
+"Height": 18
+},
+{
+"Text": "1m 455 ago (1 Dec 2026, 20:46 LJTC)",
+"X": 619,
+"Y": 523,
+"Width": 273,
+"Height": 14
+},
+{
+"Text": "[Secret] Gavel Trophy",
+"X": 622,
+"Y": 579,
+"Width": 336,
+"Height": 29
+},
+{
+"Text": "Returned from storage box",
+"X": 621,
+"Y": 623,
+"Width": 242,
+"Height": 18
+},
+{
+"Text": "1m 475 ago (1 Dec 2026, 20:46 LJTC)",
+"X": 619,
+"Y": 655,
+"Width": 273,
+"Height": 14
+},
+{
+"Text": "[Void] [Gold]",
+"X": 621,
+"Y": 711,
+"Width": 187,
+"Height": 29
+},
+{
+"Text": "Gavel Trophy",
+"X": 819,
+"Y": 712,
+"Width": 200,
+"Height": 28
+},
+{
+"Text": "Returned from storage box",
+"X": 621,
+"Y": 755,
+"Width": 242,
+"Height": 18
+},
+{
+"Text": "1m 495 ago (1 Dec 2026, 20:46 LJTC)",
+"X": 619,
+"Y": 787,
+"Width": 274,
+"Height": 14
+},
+{
+"Text": "[Hologram] [Chrome] Gavel Trophy",
+"X": 621,
+"Y": 845,
+"Width": 446,
+"Height": 24
+},
+{
+"Text": "600 actions",
+"X": 1085,
+"Y": 384,
+"Width": 81,
+"Height": 11
+},
+{
+"Text": "1 Star",
+"X": 1129,
+"Y": 523,
+"Width": 41,
+"Height": 11
+},
+{
+"Text": "2 Star",
+"X": 1126,
+"Y": 655,
+"Width": 43,
+"Height": 11
+},
+{
+"Text": "2 Star",
+"X": 1128,
+"Y": 787,
+"Width": 43,
+"Height": 11
+},
+{
+"Text": "Qetllrned from storaae boy",
+"X": 621,
+"Y": 887,
+"Width": 241,
+"Height": 12
+},
+{
+"Text": "< Previous",
+"X": 639,
+"Y": 927,
+"Width": 122,
+"Height": 19
+},
+{
+"Text": "Page 1 of 24",
+"X": 896,
+"Y": 928,
+"Width": 130,
+"Height": 21
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "sold",
+"X": 1187,
+"Y": 384,
+"Width": 29,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 452,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "57% condition",
+"X": 1190,
+"Y": 523,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 584,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "98% condition",
+"X": 1190,
+"Y": 655,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 716,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "75% condition",
+"X": 1192,
+"Y": 787,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 848,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+}
+]
+},
+{
+"frame": "f0095",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Returned from storage box",
+"X": 621,
+"Y": 443,
+"Width": 242,
+"Height": 18
+},
+{
+"Text": "2m Is ago (1 Dec 2026, 20:46 LJTC)",
+"X": 620,
+"Y": 474,
+"Width": 262,
+"Height": 14
+},
+{
+"Text": "[Secret] [Hologram] Gavel Trophy",
+"X": 621,
+"Y": 533,
+"Width": 455,
+"Height": 24
+},
+{
+"Text": "Returned from storage box",
+"X": 621,
+"Y": 575,
+"Width": 242,
+"Height": 18
+},
+{
+"Text": "2m 6s ago (1 Dec 2026, 20:46 LJTC)",
+"X": 620,
+"Y": 606,
+"Width": 266,
+"Height": 14
+},
+{
+"Text": "[Hologram] [Chrome] [Diamond] Gavel Trophy",
+"X": 620,
+"Y": 667,
+"Width": 435,
+"Height": 18
+},
+{
+"Text": "Returned from storage box",
+"X": 621,
+"Y": 707,
+"Width": 242,
+"Height": 18
+},
+{
+"Text": "2m 8s ago (1 Dec 2026, 20:46 LJTC)",
+"X": 620,
+"Y": 738,
+"Width": 266,
+"Height": 14
+},
+{
+"Text": "Wooden Certificate Of Authenticity",
+"X": 619,
+"Y": 796,
+"Width": 458,
+"Height": 25
+},
+{
+"Text": "600 actions",
+"X": 1085,
+"Y": 384,
+"Width": 81,
+"Height": 11
+},
+{
+"Text": "2 Star",
+"X": 1126,
+"Y": 474,
+"Width": 43,
+"Height": 11
+},
+{
+"Text": "2 Star",
+"X": 1128,
+"Y": 606,
+"Width": 43,
+"Height": 11
+},
+{
+"Text": "2 Star",
+"X": 1128,
+"Y": 738,
+"Width": 43,
+"Height": 11
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "sold",
+"X": 1187,
+"Y": 384,
+"Width": 29,
+"Height": 11
+},
+{
+"Text": "70% condition",
+"X": 1190,
+"Y": 474,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 535,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "74% condition",
+"X": 1192,
+"Y": 606,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 667,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "74% condition",
+"X": 1192,
+"Y": 738,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "Used",
+"X": 1206,
+"Y": 799,
+"Width": 44,
+"Height": 14
+},
+{
+"Text": "Used for authentication \u2022 Used to authenticate Military Bullet Wristband",
+"X": 621,
+"Y": 838,
+"Width": 657,
+"Height": 18
+},
+{
+"Text": "3m 395 ago (1 Dec 2026, 20:44 uTC)",
+"X": 619,
+"Y": 870,
+"Width": 276,
+"Height": 14
+},
+{
+"Text": "< Previous",
+"X": 639,
+"Y": 927,
+"Width": 122,
+"Height": 19
+},
+{
+"Text": "3 Star 74% condition",
+"X": 1127,
+"Y": 870,
+"Width": 173,
+"Height": 11
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Page 1 of 24",
+"X": 896,
+"Y": 928,
+"Width": 130,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0096",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "[Sapphire] Military Hovercraft",
+"X": 621,
+"Y": 428,
+"Width": 452,
+"Height": 29
+},
+{
+"Text": "Sold - Shelf Sale \u2022 Buyer: [Shopper]",
+"X": 620,
+"Y": 473,
+"Width": 336,
+"Height": 18
+},
+{
+"Text": "Listed at $2,733,696 \u2022 Final offer [+50%]",
+"X": 621,
+"Y": 500,
+"Width": 372,
+"Height": 20
+},
+{
+"Text": "34m 495 ago (1 Dec 2026, 20:13 uTC)",
+"X": 619,
+"Y": 533,
+"Width": 282,
+"Height": 14
+},
+{
+"Text": "[Sapphire] [Pure] Military Hovercraft",
+"X": 621,
+"Y": 591,
+"Width": 448,
+"Height": 24
+},
+{
+"Text": "Sold - Shelf Sale \u2022 Buyer: [Celebrity]",
+"X": 620,
+"Y": 634,
+"Width": 340,
+"Height": 18
+},
+{
+"Text": "Listed at $4,100,544 \u2022 Final offer [+68%]",
+"X": 621,
+"Y": 661,
+"Width": 374,
+"Height": 20
+},
+{
+"Text": "51m 125 ago (1 Dec 2026, 19:57 LJTC)",
+"X": 619,
+"Y": 694,
+"Width": 273,
+"Height": 14
+},
+{
+"Text": "[Sandy] Nuke Bomb",
+"X": 622,
+"Y": 750,
+"Width": 314,
+"Height": 29
+},
+{
+"Text": "Sold - Shelf Sale \u2022 Buyer: [Celebrity]",
+"X": 620,
+"Y": 794,
+"Width": 340,
+"Height": 18
+},
+{
+"Text": "Listed at \u2022 Final offer [+72%]",
+"X": 621,
+"Y": 823,
+"Width": 368,
+"Height": 18
+},
+{
+"Text": "lh 15m Ils ago (1 Dec 2026, 19:33 uTC)",
+"X": 619,
+"Y": 854,
+"Width": 291,
+"Height": 14
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "$4,089,275.26",
+"X": 1110,
+"Y": 427,
+"Width": 191,
+"Height": 27
+},
+{
+"Text": "1 Star 76% condition",
+"X": 1129,
+"Y": 533,
+"Width": 170,
+"Height": 11
+},
+{
+"Text": "$6,881,128.93",
+"X": 1101,
+"Y": 586,
+"Width": 199,
+"Height": 31
+},
+{
+"Text": "1 Star 76% condition",
+"X": 1129,
+"Y": 694,
+"Width": 170,
+"Height": 11
+},
+{
+"Text": "$3,013,672.75",
+"X": 1100,
+"Y": 747,
+"Width": 200,
+"Height": 31
+},
+{
+"Text": "< Previous",
+"X": 639,
+"Y": 927,
+"Width": 122,
+"Height": 19
+},
+{
+"Text": "Page 1 of 24",
+"X": 896,
+"Y": 928,
+"Width": 130,
+"Height": 21
+},
+{
+"Text": "2 Star",
+"X": 1130,
+"Y": 854,
+"Width": 43,
+"Height": 11
+},
+{
+"Text": "81% condition",
+"X": 1194,
+"Y": 854,
+"Width": 106,
+"Height": 11
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+}
+]
+},
+{
+"frame": "f0097",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Listed at \u2022 Final offer [+72%]",
+"X": 621,
+"Y": 423,
+"Width": 368,
+"Height": 18
+},
+{
+"Text": "lh 15m 135 ago (1 Dec 2026, 19:33 LJTC)",
+"X": 619,
+"Y": 454,
+"Width": 294,
+"Height": 14
+},
+{
+"Text": "Engine Order Telegraph",
+"X": 621,
+"Y": 511,
+"Width": 367,
+"Height": 29
+},
+{
+"Text": "Sold - Shelf Sale \u2022 Buyer: [Shopper]",
+"X": 620,
+"Y": 555,
+"Width": 336,
+"Height": 18
+},
+{
+"Text": "Listed at $790 \u2022 Final offer [+52%]",
+"X": 621,
+"Y": 582,
+"Width": 318,
+"Height": 20
+},
+{
+"Text": "lh 16m SSS ago (1 Dec 2026, 19:31 LJTC)",
+"X": 619,
+"Y": 615,
+"Width": 295,
+"Height": 14
+},
+{
+"Text": "[Silver] [Ruby]",
+"X": 621,
+"Y": 673,
+"Width": 182,
+"Height": 25
+},
+{
+"Text": "Sniper Watch Tower",
+"X": 812,
+"Y": 673,
+"Width": 268,
+"Height": 25
+},
+{
+"Text": "Sold - Shelf Sale \u2022 Buyer: [Celebrity]",
+"X": 620,
+"Y": 716,
+"Width": 340,
+"Height": 18
+},
+{
+"Text": "Listed at $4,804,800 \u2022 Final offer [+65%]",
+"X": 621,
+"Y": 743,
+"Width": 380,
+"Height": 20
+},
+{
+"Text": "lh 26m 3s ago (1 Dec 2026, 19:22 LJTC)",
+"X": 619,
+"Y": 776,
+"Width": 292,
+"Height": 14
+},
+{
+"Text": "[Sapphire] Tesla Ground Drone",
+"X": 621,
+"Y": 832,
+"Width": 461,
+"Height": 29
+},
+{
+"Text": "Sold - Shelf Sale \u2022 Buyer: [Celebrity]",
+"X": 620,
+"Y": 877,
+"Width": 340,
+"Height": 18
+},
+{
+"Text": "< Previous",
+"X": 639,
+"Y": 927,
+"Width": 122,
+"Height": 19
+},
+{
+"Text": "Page 1 of 24",
+"X": 896,
+"Y": 928,
+"Width": 130,
+"Height": 21
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "2 Star condition",
+"X": 1130,
+"Y": 454,
+"Width": 170,
+"Height": 11
+},
+{
+"Text": "$1,204.13",
+"X": 1156,
+"Y": 506,
+"Width": 144,
+"Height": 33
+},
+{
+"Text": "00% condition",
+"X": 1186,
+"Y": 614,
+"Width": 115,
+"Height": 13
+},
+{
+"Text": "$7,938,564.12",
+"X": 1108,
+"Y": 669,
+"Width": 192,
+"Height": 30
+},
+{
+"Text": "1 Star 58% condition",
+"X": 1129,
+"Y": 776,
+"Width": 171,
+"Height": 11
+},
+{
+"Text": "$2,015,970.90",
+"X": 1105,
+"Y": 830,
+"Width": 194,
+"Height": 30
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+}
+]
+},
+{
+"frame": "f0098",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "lh 56m 295 ago (1 Dec 2026, 18:52 LJTC)",
+"X": 619,
+"Y": 441,
+"Width": 302,
+"Height": 14
+},
+{
+"Text": "[Secret] Anti Aircraft Turret",
+"X": 622,
+"Y": 496,
+"Width": 429,
+"Height": 30
+},
+{
+"Text": "Listed on shelf \u2022 Your shop",
+"X": 621,
+"Y": 541,
+"Width": 244,
+"Height": 18
+},
+{
+"Text": "lh 56m 325 ago (1 Dec 2026, 18:52 uTC)",
+"X": 619,
+"Y": 573,
+"Width": 301,
+"Height": 14
+},
+{
+"Text": "[Sapphire] Missile Turret",
+"X": 621,
+"Y": 629,
+"Width": 374,
+"Height": 29
+},
+{
+"Text": "Listed on shelf \u2022 Your shop",
+"X": 621,
+"Y": 673,
+"Width": 244,
+"Height": 18
+},
+{
+"Text": "lh 56m 345 ago (1 Dec 2026, 18:52 LJTC)",
+"X": 619,
+"Y": 704,
+"Width": 302,
+"Height": 14
+},
+{
+"Text": "[Sapphire] Military Hovercraft",
+"X": 621,
+"Y": 761,
+"Width": 452,
+"Height": 29
+},
+{
+"Text": "Listed on shelf \u2022 Your shop",
+"X": 621,
+"Y": 805,
+"Width": 244,
+"Height": 18
+},
+{
+"Text": "lh 56m 365 ago (1 Dec 2026, 18:52 LJTC)",
+"X": 619,
+"Y": 836,
+"Width": 302,
+"Height": 14
+},
+{
+"Text": "< Previous",
+"X": 639,
+"Y": 927,
+"Width": 122,
+"Height": 19
+},
+{
+"Text": "Page 1 of 24",
+"X": 896,
+"Y": 928,
+"Width": 130,
+"Height": 21
+},
+{
+"Text": "600 actions",
+"X": 1085,
+"Y": 384,
+"Width": 81,
+"Height": 11
+},
+{
+"Text": "2 Star",
+"X": 1130,
+"Y": 441,
+"Width": 43,
+"Height": 11
+},
+{
+"Text": "2 Star",
+"X": 1130,
+"Y": 573,
+"Width": 43,
+"Height": 11
+},
+{
+"Text": "2 Star",
+"X": 1126,
+"Y": 704,
+"Width": 43,
+"Height": 11
+},
+{
+"Text": "1 Star",
+"X": 1129,
+"Y": 836,
+"Width": 41,
+"Height": 11
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "sold",
+"X": 1187,
+"Y": 384,
+"Width": 29,
+"Height": 11
+},
+{
+"Text": "81% condition",
+"X": 1194,
+"Y": 441,
+"Width": 106,
+"Height": 11
+},
+{
+"Text": "Listed",
+"X": 1202,
+"Y": 502,
+"Width": 52,
+"Height": 14
+},
+{
+"Text": "51% condition",
+"X": 1193,
+"Y": 573,
+"Width": 106,
+"Height": 11
+},
+{
+"Text": "Listed",
+"X": 1202,
+"Y": 634,
+"Width": 52,
+"Height": 14
+},
+{
+"Text": "89% condition",
+"X": 1190,
+"Y": 704,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Listed",
+"X": 1202,
+"Y": 765,
+"Width": 52,
+"Height": 14
+},
+{
+"Text": "76% condition",
+"X": 1191,
+"Y": 836,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+}
+]
+},
+{
+"frame": "f0099",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "[Silver] [Sapphire] Infantry Truck",
+"X": 621,
+"Y": 447,
+"Width": 461,
+"Height": 27
+},
+{
+"Text": "Listed on shelf \u2022 Your shop",
+"X": 621,
+"Y": 491,
+"Width": 244,
+"Height": 18
+},
+{
+"Text": "lh 56m 455 ago (1 Dec 2026, 18:51 uTC)",
+"X": 619,
+"Y": 523,
+"Width": 299,
+"Height": 14
+},
+{
+"Text": "Diamond Vault",
+"X": 622,
+"Y": 578,
+"Width": 237,
+"Height": 24
+},
+{
+"Text": "Opened safe",
+"X": 620,
+"Y": 624,
+"Width": 121,
+"Height": 18
+},
+{
+"Text": "lh 57m 21s ago (1 Dec 2026, 18:51 LJTC)",
+"X": 619,
+"Y": 655,
+"Width": 294,
+"Height": 14
+},
+{
+"Text": "Military Mech Suit",
+"X": 621,
+"Y": 711,
+"Width": 276,
+"Height": 29
+},
+{
+"Text": "Sent for grading \u2022 Slot 1",
+"X": 620,
+"Y": 756,
+"Width": 229,
+"Height": 18
+},
+{
+"Text": "lh 57m ago (1 Dec 2026, 18:51 uTC)",
+"X": 619,
+"Y": 787,
+"Width": 297,
+"Height": 14
+},
+{
+"Text": "Diamond Vault",
+"X": 622,
+"Y": 842,
+"Width": 237,
+"Height": 24
+},
+{
+"Text": "Qetl Irned from",
+"X": 621,
+"Y": 887,
+"Width": 141,
+"Height": 12
+},
+{
+"Text": "aradi no",
+"X": 770,
+"Y": 887,
+"Width": 73,
+"Height": 12
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 2 of 24",
+"X": 893,
+"Y": 928,
+"Width": 135,
+"Height": 21
+},
+{
+"Text": "600 actions",
+"X": 1085,
+"Y": 384,
+"Width": 81,
+"Height": 11
+},
+{
+"Text": "2 Star",
+"X": 1126,
+"Y": 523,
+"Width": 43,
+"Height": 11
+},
+{
+"Text": "2 Star",
+"X": 1126,
+"Y": 655,
+"Width": 43,
+"Height": 11
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "sold",
+"X": 1187,
+"Y": 384,
+"Width": 29,
+"Height": 11
+},
+{
+"Text": "Listed",
+"X": 1202,
+"Y": 452,
+"Width": 52,
+"Height": 14
+},
+{
+"Text": "79% condition",
+"X": 1190,
+"Y": 523,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Used",
+"X": 1206,
+"Y": 584,
+"Width": 44,
+"Height": 14
+},
+{
+"Text": "86% condition",
+"X": 1190,
+"Y": 655,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Moved",
+"X": 1199,
+"Y": 716,
+"Width": 58,
+"Height": 14
+},
+{
+"Text": "99% condition",
+"X": 1190,
+"Y": 787,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 848,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+}
+]
+},
+{
+"frame": "f0100",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "unloaaea to Inventory",
+"X": 621,
+"Y": 417,
+"Width": 212,
+"Height": 15
+},
+{
+"Text": "2h 1m 30s ago (1 Dec 2026, 18:47 uTC)",
+"X": 620,
+"Y": 445,
+"Width": 292,
+"Height": 14
+},
+{
+"Text": "Harvest Brew",
+"X": 622,
+"Y": 502,
+"Width": 213,
+"Height": 22
+},
+{
+"Text": "Unloaded to inventory",
+"X": 621,
+"Y": 546,
+"Width": 212,
+"Height": 18
+},
+{
+"Text": "2h 1m 30s ago (1 Dec 2026, 18:47 LJTC)",
+"X": 620,
+"Y": 577,
+"Width": 292,
+"Height": 14
+},
+{
+"Text": "Pumpkin Tart",
+"X": 621,
+"Y": 634,
+"Width": 208,
+"Height": 29
+},
+{
+"Text": "Unloaded to inventory",
+"X": 621,
+"Y": 678,
+"Width": 212,
+"Height": 18
+},
+{
+"Text": "2h 1m 30s ago (1 Dec 2026, 18:47 uTC)",
+"X": 620,
+"Y": 709,
+"Width": 292,
+"Height": 14
+},
+{
+"Text": "Turkey Cookie",
+"X": 620,
+"Y": 764,
+"Width": 226,
+"Height": 30
+},
+{
+"Text": "Unloaded to inventory",
+"X": 621,
+"Y": 810,
+"Width": 212,
+"Height": 18
+},
+{
+"Text": "2h 1m 30s ago (1 Dec 2026, 18:47 LJTC)",
+"X": 620,
+"Y": 841,
+"Width": 292,
+"Height": 14
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 2 of 24",
+"X": 893,
+"Y": 928,
+"Width": 135,
+"Height": 21
+},
+{
+"Text": "600 actions",
+"X": 1085,
+"Y": 384,
+"Width": 81,
+"Height": 11
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "sold",
+"X": 1187,
+"Y": 384,
+"Width": 29,
+"Height": 11
+},
+{
+"Text": "99% condition",
+"X": 1190,
+"Y": 445,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 506,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "99% condition",
+"X": 1190,
+"Y": 577,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 638,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "99% condition",
+"X": 1190,
+"Y": 709,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 770,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "99% condition",
+"X": 1190,
+"Y": 841,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+}
+]
+},
+{
+"frame": "f0101",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "600 actions",
+"X": 1085,
+"Y": 384,
+"Width": 81,
+"Height": 11
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "sold",
+"X": 1187,
+"Y": 384,
+"Width": 29,
+"Height": 11
+},
+{
+"Text": "75% condition",
+"X": 1192,
+"Y": 484,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "oun xacK",
+"X": 620,
+"Y": 417,
+"Width": 152,
+"Height": 14
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 453,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2h 1m 435 ago (1 Dec 2026, 18:47 LJTC)",
+"X": 620,
+"Y": 484,
+"Width": 292,
+"Height": 14
+},
+{
+"Text": "[Swampy] Tunnel Vent Fan",
+"X": 622,
+"Y": 540,
+"Width": 422,
+"Height": 29
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 585,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2h 1m 435 ago (1 Dec 2026, 18:47 LJTC)",
+"X": 620,
+"Y": 616,
+"Width": 292,
+"Height": 14
+},
+{
+"Text": "Turkey Bean Bag",
+"X": 620,
+"Y": 673,
+"Width": 260,
+"Height": 28
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 716,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2h 1m 435 ago (1 Dec 2026, 18:47 LJTC)",
+"X": 620,
+"Y": 747,
+"Width": 292,
+"Height": 14
+},
+{
+"Text": "Military Camo Case",
+"X": 622,
+"Y": 802,
+"Width": 304,
+"Height": 30
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 848,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2h 1m 435 ago (1 Dec 2026, 18:47 LJTC)",
+"X": 620,
+"Y": 879,
+"Width": 292,
+"Height": 14
+},
+{
+"Text": "$5,120.28",
+"X": 1153,
+"Y": 536,
+"Width": 147,
+"Height": 33
+},
+{
+"Text": "72% condition",
+"X": 1192,
+"Y": 616,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "$1,064.44",
+"X": 1144,
+"Y": 668,
+"Width": 157,
+"Height": 33
+},
+{
+"Text": "86% condition",
+"X": 1190,
+"Y": 747,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$633.43",
+"X": 1175,
+"Y": 799,
+"Width": 125,
+"Height": 32
+},
+{
+"Text": "54% condition",
+"X": 1189,
+"Y": 879,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 3 of 24",
+"X": 893,
+"Y": 928,
+"Width": 135,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0102",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "2h 1m 475 ago (1 Dec 2026, 18:47 LJTC)",
+"X": 620,
+"Y": 423,
+"Width": 292,
+"Height": 14
+},
+{
+"Text": "Rifleman Toy Soldier",
+"X": 622,
+"Y": 478,
+"Width": 321,
+"Height": 30
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 524,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2h 1m 475 ago (1 Dec 2026, 18:47 LJTC)",
+"X": 620,
+"Y": 555,
+"Width": 292,
+"Height": 14
+},
+{
+"Text": "Military Camo Case",
+"X": 622,
+"Y": 610,
+"Width": 304,
+"Height": 30
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 656,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2h 1m 475 ago (1 Dec 2026, 18:47 uTC)",
+"X": 620,
+"Y": 687,
+"Width": 292,
+"Height": 14
+},
+{
+"Text": "Gun Rack",
+"X": 620,
+"Y": 743,
+"Width": 152,
+"Height": 23
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 787,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2h 1m 475 ago (1 Dec 2026, 18:47 LJTC)",
+"X": 620,
+"Y": 818,
+"Width": 292,
+"Height": 14
+},
+{
+"Text": "Salt Shaker",
+"X": 620,
+"Y": 876,
+"Width": 174,
+"Height": 22
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 3 of 24",
+"X": 893,
+"Y": 928,
+"Width": 135,
+"Height": 21
+},
+{
+"Text": "600 actions",
+"X": 1085,
+"Y": 384,
+"Width": 81,
+"Height": 11
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "sold",
+"X": 1187,
+"Y": 384,
+"Width": 29,
+"Height": 11
+},
+{
+"Text": "69% condition",
+"X": 1190,
+"Y": 423,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$631.49",
+"X": 1180,
+"Y": 475,
+"Width": 120,
+"Height": 32
+},
+{
+"Text": "90% condition",
+"X": 1190,
+"Y": 555,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$706.28",
+"X": 1171,
+"Y": 607,
+"Width": 129,
+"Height": 32
+},
+{
+"Text": "73% condition",
+"X": 1192,
+"Y": 687,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "$625.76",
+"X": 1177,
+"Y": 739,
+"Width": 123,
+"Height": 32
+},
+{
+"Text": "52% condition",
+"X": 1191,
+"Y": 818,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$12.97",
+"X": 1202,
+"Y": 870,
+"Width": 98,
+"Height": 29
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+}
+]
+},
+{
+"frame": "f0103",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "600 actions",
+"X": 1085,
+"Y": 384,
+"Width": 81,
+"Height": 11
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 443,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2h 1m 475 ago (1 Dec 2026, 18:47 LJTC)",
+"X": 620,
+"Y": 474,
+"Width": 292,
+"Height": 14
+},
+{
+"Text": "Salt Shaker",
+"X": 620,
+"Y": 532,
+"Width": 174,
+"Height": 22
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 575,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2h 1m 475 ago (1 Dec 2026, 18:47 uTC)",
+"X": 620,
+"Y": 606,
+"Width": 292,
+"Height": 14
+},
+{
+"Text": "Infantry Truck",
+"X": 622,
+"Y": 662,
+"Width": 223,
+"Height": 29
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 707,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2h 1m 475 ago (1 Dec 2026, 18:47 LJTC)",
+"X": 620,
+"Y": 738,
+"Width": 292,
+"Height": 14
+},
+{
+"Text": "[Corrupted] Engine Order Telegraph",
+"X": 621,
+"Y": 796,
+"Width": 445,
+"Height": 24
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 839,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2h 1m 475 ago (1 Dec 2026, 18:47 uTC)",
+"X": 620,
+"Y": 870,
+"Width": 292,
+"Height": 14
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "sold",
+"X": 1187,
+"Y": 384,
+"Width": 29,
+"Height": 11
+},
+{
+"Text": "52% condition",
+"X": 1191,
+"Y": 474,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$12.97",
+"X": 1202,
+"Y": 526,
+"Width": 98,
+"Height": 32
+},
+{
+"Text": "79% condition",
+"X": 1190,
+"Y": 606,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 3 of 24",
+"X": 893,
+"Y": 928,
+"Width": 135,
+"Height": 21
+},
+{
+"Text": "$39,218.81",
+"X": 1138,
+"Y": 658,
+"Width": 160,
+"Height": 33
+},
+{
+"Text": "94% condition",
+"X": 1190,
+"Y": 738,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$4,450.74",
+"X": 1140,
+"Y": 790,
+"Width": 161,
+"Height": 33
+},
+{
+"Text": "79% condition",
+"X": 1190,
+"Y": 870,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+}
+]
+},
+{
+"frame": "f0104",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "600 actions",
+"X": 1085,
+"Y": 384,
+"Width": 81,
+"Height": 11
+},
+{
+"Text": "sola - QLIICK sell",
+"X": 620,
+"Y": 417,
+"Width": 153,
+"Height": 14
+},
+{
+"Text": "2h 1m ago (1 Dec 2026, 18:47 uTC)",
+"X": 620,
+"Y": 445,
+"Width": 291,
+"Height": 14
+},
+{
+"Text": "Compact Missile",
+"X": 620,
+"Y": 500,
+"Width": 260,
+"Height": 30
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 546,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2h 1m ago (1 Dec 2026, 18:47 LJTC)",
+"X": 620,
+"Y": 577,
+"Width": 291,
+"Height": 14
+},
+{
+"Text": "Sniper Watch Tower",
+"X": 620,
+"Y": 632,
+"Width": 319,
+"Height": 30
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 678,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2h 1m ago (1 Dec 2026, 18:47 uTC)",
+"X": 620,
+"Y": 709,
+"Width": 291,
+"Height": 14
+},
+{
+"Text": "Sniper Watch Tower",
+"X": 620,
+"Y": 763,
+"Width": 319,
+"Height": 30
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 809,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2h 1m ago (1 Dec 2026, 18:47 LJTC)",
+"X": 620,
+"Y": 840,
+"Width": 291,
+"Height": 14
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "sold",
+"X": 1187,
+"Y": 384,
+"Width": 29,
+"Height": 11
+},
+{
+"Text": "66% condition",
+"X": 1190,
+"Y": 445,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$816.12",
+"X": 1187,
+"Y": 497,
+"Width": 113,
+"Height": 32
+},
+{
+"Text": "86% condition",
+"X": 1190,
+"Y": 577,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$23,986.91",
+"X": 1133,
+"Y": 629,
+"Width": 165,
+"Height": 33
+},
+{
+"Text": "84% condition",
+"X": 1190,
+"Y": 709,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$20,911.67",
+"X": 1140,
+"Y": 760,
+"Width": 160,
+"Height": 33
+},
+{
+"Text": "54% condition",
+"X": 1189,
+"Y": 840,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 3 of 24",
+"X": 893,
+"Y": 928,
+"Width": 135,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0111",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "[Silver] Sail Fish",
+"X": 622,
+"Y": 446,
+"Width": 243,
+"Height": 30
+},
+{
+"Text": "Unloaded to inventory",
+"X": 621,
+"Y": 492,
+"Width": 212,
+"Height": 18
+},
+{
+"Text": "2h 3m 195 ago (1 Dec 2026, 18:46 LJTC)",
+"X": 620,
+"Y": 523,
+"Width": 293,
+"Height": 14
+},
+{
+"Text": "[Broken] Fireman Hat",
+"X": 621,
+"Y": 579,
+"Width": 331,
+"Height": 29
+},
+{
+"Text": "Unloaded to inventory",
+"X": 621,
+"Y": 624,
+"Width": 212,
+"Height": 18
+},
+{
+"Text": "2h 3m 195 ago (1 Dec 2026, 18:46 LJTC)",
+"X": 620,
+"Y": 655,
+"Width": 293,
+"Height": 14
+},
+{
+"Text": "[Broken] Sail Fish",
+"X": 621,
+"Y": 711,
+"Width": 265,
+"Height": 29
+},
+{
+"Text": "Unloaded to inventory",
+"X": 621,
+"Y": 756,
+"Width": 212,
+"Height": 18
+},
+{
+"Text": "2h 3m 195 ago (1 Dec 2026, 18:46 LJTC)",
+"X": 620,
+"Y": 787,
+"Width": 293,
+"Height": 14
+},
+{
+"Text": "[Swampy] Tunnel Vent Fan",
+"X": 622,
+"Y": 843,
+"Width": 422,
+"Height": 29
+},
+{
+"Text": "I Inloaded to invent-on,'",
+"X": 621,
+"Y": 887,
+"Width": 212,
+"Height": 12
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 5 of 24",
+"X": 893,
+"Y": 928,
+"Width": 135,
+"Height": 21
+},
+{
+"Text": "600 actions",
+"X": 1085,
+"Y": 384,
+"Width": 81,
+"Height": 11
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "sold",
+"X": 1187,
+"Y": 384,
+"Width": 29,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 452,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "94% condition",
+"X": 1190,
+"Y": 523,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 584,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "24% condition",
+"X": 1190,
+"Y": 655,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 716,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "29% condition",
+"X": 1190,
+"Y": 787,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 848,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+}
+]
+},
+{
+"frame": "f0112",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "600 actions",
+"X": 1085,
+"Y": 384,
+"Width": 81,
+"Height": 11
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "sold",
+"X": 1187,
+"Y": 384,
+"Width": 29,
+"Height": 11
+},
+{
+"Text": "Moved",
+"X": 1199,
+"Y": 428,
+"Width": 58,
+"Height": 14
+},
+{
+"Text": "Silo Hatch",
+"X": 620,
+"Y": 422,
+"Width": 159,
+"Height": 24
+},
+{
+"Text": "Moved to Lost & Found Available at the Lost & Found box in Thanksgiving",
+"X": 621,
+"Y": 470,
+"Width": 616,
+"Height": 15
+},
+{
+"Text": "2h 10m 475 ago (1 Dec 2026, 18:38 LJTC)",
+"X": 620,
+"Y": 499,
+"Width": 302,
+"Height": 14
+},
+{
+"Text": "Salt Shaker",
+"X": 620,
+"Y": 557,
+"Width": 174,
+"Height": 22
+},
+{
+"Text": "62% condition",
+"X": 1190,
+"Y": 499,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Moved",
+"X": 1199,
+"Y": 560,
+"Width": 58,
+"Height": 14
+},
+{
+"Text": "Moved to Lost & Found Available at the Lost & Found box in Thanksgiving",
+"X": 621,
+"Y": 602,
+"Width": 616,
+"Height": 15
+},
+{
+"Text": "2h 10m 475 ago (1 Dec 2026, 18:38 LJTC)",
+"X": 620,
+"Y": 631,
+"Width": 302,
+"Height": 14
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 5 of 24",
+"X": 893,
+"Y": 928,
+"Width": 135,
+"Height": 21
+},
+{
+"Text": "86% condition",
+"X": 1190,
+"Y": 631,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+}
+]
+},
+{
+"frame": "f0113",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Moved to Lost & Found Available at the Lost & Found boxin Thanksgiving",
+"X": 621,
+"Y": 423,
+"Width": 616,
+"Height": 15
+},
+{
+"Text": "2h 10m 485 ago (1 Dec 2026, 18:38 uTC)",
+"X": 620,
+"Y": 453,
+"Width": 303,
+"Height": 14
+},
+{
+"Text": "[Dirty]",
+"X": 621,
+"Y": 509,
+"Width": 92,
+"Height": 29
+},
+{
+"Text": "Engine Order Telegraph",
+"X": 726,
+"Y": 509,
+"Width": 354,
+"Height": 29
+},
+{
+"Text": "94% condition",
+"X": 1190,
+"Y": 453,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Moved",
+"X": 1199,
+"Y": 514,
+"Width": 58,
+"Height": 14
+},
+{
+"Text": "Moved to Lost & Found Available at the Lost & Found box in Thanksgiving",
+"X": 621,
+"Y": 555,
+"Width": 616,
+"Height": 15
+},
+{
+"Text": "2h 10m 485 ago (1 Dec 2026, 18:38 uTC)",
+"X": 620,
+"Y": 585,
+"Width": 303,
+"Height": 14
+},
+{
+"Text": "Silo Hatch",
+"X": 620,
+"Y": 640,
+"Width": 159,
+"Height": 24
+},
+{
+"Text": "82% condition",
+"X": 1190,
+"Y": 585,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Moved",
+"X": 1199,
+"Y": 646,
+"Width": 58,
+"Height": 14
+},
+{
+"Text": "Moved to Lost & Found Available at the Lost & Found box in Thanksgiving",
+"X": 621,
+"Y": 687,
+"Width": 616,
+"Height": 15
+},
+{
+"Text": "2h 10m 485 ago (1 Dec 2026, 18:38 uTC)",
+"X": 620,
+"Y": 717,
+"Width": 303,
+"Height": 14
+},
+{
+"Text": "Salt Shaker",
+"X": 620,
+"Y": 774,
+"Width": 174,
+"Height": 22
+},
+{
+"Text": "62% condition",
+"X": 1190,
+"Y": 717,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Moved",
+"X": 1199,
+"Y": 777,
+"Width": 58,
+"Height": 14
+},
+{
+"Text": "Moved to Lost & Found Available at the Lost & Found box in Thanksgiving",
+"X": 621,
+"Y": 819,
+"Width": 616,
+"Height": 15
+},
+{
+"Text": "2h 10m 485 ago (1 Dec 2026, 18:38 uTC)",
+"X": 620,
+"Y": 848,
+"Width": 303,
+"Height": 14
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 5 of 24",
+"X": 893,
+"Y": 928,
+"Width": 135,
+"Height": 21
+},
+{
+"Text": "86% condition",
+"X": 1190,
+"Y": 848,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+}
+]
+},
+{
+"frame": "f0114",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "[Firefly]",
+"X": 621,
+"Y": 449,
+"Width": 96,
+"Height": 25
+},
+{
+"Text": "[Spotless] Medic Backpack",
+"X": 727,
+"Y": 449,
+"Width": 344,
+"Height": 25
+},
+{
+"Text": "Picked up from plot",
+"X": 621,
+"Y": 491,
+"Width": 177,
+"Height": 18
+},
+{
+"Text": "2h 23m SSS ago (1 Dec 2026, 18:25 uTC)",
+"X": 620,
+"Y": 523,
+"Width": 303,
+"Height": 14
+},
+{
+"Text": "Military Radio Backpack",
+"X": 621,
+"Y": 579,
+"Width": 370,
+"Height": 29
+},
+{
+"Text": "Picked up from plot",
+"X": 621,
+"Y": 623,
+"Width": 177,
+"Height": 18
+},
+{
+"Text": "2h 23m 575 ago (1 Dec 2026, 18:25 LJTC)",
+"X": 620,
+"Y": 655,
+"Width": 302,
+"Height": 14
+},
+{
+"Text": "Roasted Turkey Storage Box",
+"X": 621,
+"Y": 712,
+"Width": 433,
+"Height": 28
+},
+{
+"Text": "Returned from storage box",
+"X": 621,
+"Y": 755,
+"Width": 242,
+"Height": 18
+},
+{
+"Text": "2h 27m 375 ago (1 Dec 2026, 18:22 LJTC)",
+"X": 620,
+"Y": 787,
+"Width": 302,
+"Height": 14
+},
+{
+"Text": "Fighter Jet",
+"X": 622,
+"Y": 842,
+"Width": 169,
+"Height": 30
+},
+{
+"Text": "Sold - Shelf Sale \u2022 RI Iver: [Celebritvl",
+"X": 620,
+"Y": 887,
+"Width": 340,
+"Height": 12
+},
+{
+"Text": "600 actions",
+"X": 1085,
+"Y": 384,
+"Width": 81,
+"Height": 11
+},
+{
+"Text": "1 Star",
+"X": 1129,
+"Y": 523,
+"Width": 41,
+"Height": 11
+},
+{
+"Text": "3 Star",
+"X": 1125,
+"Y": 655,
+"Width": 44,
+"Height": 11
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "sold",
+"X": 1187,
+"Y": 384,
+"Width": 29,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 452,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "73% condition",
+"X": 1191,
+"Y": 523,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 584,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "64% condition",
+"X": 1190,
+"Y": 655,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 716,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 7 of 24",
+"X": 893,
+"Y": 928,
+"Width": 135,
+"Height": 21
+},
+{
+"Text": "2 Star 73% condition",
+"X": 1128,
+"Y": 787,
+"Width": 172,
+"Height": 11
+},
+{
+"Text": "$294,460.82",
+"X": 1100,
+"Y": 839,
+"Width": 200,
+"Height": 33
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+}
+]
+},
+{
+"frame": "f0115",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Fighter Jet",
+"X": 622,
+"Y": 440,
+"Width": 169,
+"Height": 30
+},
+{
+"Text": "Sold - Shelf Sale \u2022 Buyer: [Celebrity]",
+"X": 620,
+"Y": 486,
+"Width": 340,
+"Height": 18
+},
+{
+"Text": "Listed at $177,408 \u2022 Final offer [+66%]",
+"X": 621,
+"Y": 513,
+"Width": 353,
+"Height": 20
+},
+{
+"Text": "2h 29m SSS ago (1 Dec 2026, 18:19 LJTC)",
+"X": 620,
+"Y": 546,
+"Width": 301,
+"Height": 14
+},
+{
+"Text": "Military Desert Cruiser",
+"X": 732,
+"Y": 603,
+"Width": 325,
+"Height": 27
+},
+{
+"Text": "[G raw]",
+"X": 621,
+"Y": 604,
+"Width": 99,
+"Height": 26
+},
+{
+"Text": "Sold - Shelf Sale \u2022 Buyer: [Pilgrim]",
+"X": 620,
+"Y": 647,
+"Width": 323,
+"Height": 18
+},
+{
+"Text": "Listed at \u2022 Final offer [+53%]",
+"X": 621,
+"Y": 675,
+"Width": 371,
+"Height": 18
+},
+{
+"Text": "2h 30m 295 ago (1 Dec 2026, 18:19 LJTC)",
+"X": 620,
+"Y": 707,
+"Width": 302,
+"Height": 14
+},
+{
+"Text": "Bazooka Toy Soldier",
+"X": 621,
+"Y": 763,
+"Width": 307,
+"Height": 29
+},
+{
+"Text": "Sold - Shelf Sale \u2022 Buyer: [Celebrity]",
+"X": 620,
+"Y": 808,
+"Width": 340,
+"Height": 18
+},
+{
+"Text": "Listed at $670 \u2022 Final offer [+89%]",
+"X": 621,
+"Y": 835,
+"Width": 320,
+"Height": 20
+},
+{
+"Text": "22h 32m 445 ago (30 Nov 2026, 22:16 LJTC)",
+"X": 620,
+"Y": 868,
+"Width": 326,
+"Height": 14
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "$294,460.82",
+"X": 1100,
+"Y": 437,
+"Width": 200,
+"Height": 33
+},
+{
+"Text": "74% condition",
+"X": 1192,
+"Y": 546,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "$2,791,956.98",
+"X": 1106,
+"Y": 600,
+"Width": 194,
+"Height": 30
+},
+{
+"Text": "2 Star 90% condition",
+"X": 1126,
+"Y": 707,
+"Width": 174,
+"Height": 11
+},
+{
+"Text": "$1,264.37",
+"X": 1150,
+"Y": 759,
+"Width": 150,
+"Height": 33
+},
+{
+"Text": "00% condition",
+"X": 1186,
+"Y": 866,
+"Width": 115,
+"Height": 13
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 7 of 24",
+"X": 893,
+"Y": 928,
+"Width": 135,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0116",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Sold - Shelf Sale \u2022 Buyer: [Celebrity]",
+"X": 620,
+"Y": 433,
+"Width": 340,
+"Height": 18
+},
+{
+"Text": "Listed at $670 \u2022 Final offer [+89%]",
+"X": 621,
+"Y": 460,
+"Width": 320,
+"Height": 20
+},
+{
+"Text": "22h 32m 455 ago (30 Nov 2026, 22:16 LJTC)",
+"X": 620,
+"Y": 493,
+"Width": 325,
+"Height": 14
+},
+{
+"Text": "[Sandy] Nuke Bomb",
+"X": 622,
+"Y": 549,
+"Width": 314,
+"Height": 29
+},
+{
+"Text": "Sent for grading \u2022 Slot 3",
+"X": 620,
+"Y": 594,
+"Width": 233,
+"Height": 18
+},
+{
+"Text": "22h 32m SSS ago (30 Nov 2026, 22:16 LJTC)",
+"X": 620,
+"Y": 625,
+"Width": 325,
+"Height": 14
+},
+{
+"Text": "Unlimited Xray Alien Potion",
+"X": 621,
+"Y": 680,
+"Width": 435,
+"Height": 30
+},
+{
+"Text": "Returned from grading",
+"X": 621,
+"Y": 726,
+"Width": 222,
+"Height": 18
+},
+{
+"Text": "22h 32m 575 ago (30 Nov 2026, 22:16 LJTC)",
+"X": 620,
+"Y": 757,
+"Width": 324,
+"Height": 14
+},
+{
+"Text": "[Secret] Anti Aircraft Turret",
+"X": 622,
+"Y": 812,
+"Width": 429,
+"Height": 30
+},
+{
+"Text": "Sent for grading \u2022 Slot 2",
+"X": 620,
+"Y": 858,
+"Width": 233,
+"Height": 18
+},
+{
+"Text": "\"h 33m os Nov IJTCI",
+"X": 620,
+"Y": 889,
+"Width": 316,
+"Height": 10
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "00% condition",
+"X": 1186,
+"Y": 492,
+"Width": 115,
+"Height": 13
+},
+{
+"Text": "Moved",
+"X": 1199,
+"Y": 554,
+"Width": 58,
+"Height": 14
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 7 of 24",
+"X": 893,
+"Y": 928,
+"Width": 135,
+"Height": 21
+},
+{
+"Text": "3 Star",
+"X": 1125,
+"Y": 757,
+"Width": 44,
+"Height": 11
+},
+{
+"Text": "81% condition",
+"X": 1194,
+"Y": 625,
+"Width": 106,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 686,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "84% condition",
+"X": 1190,
+"Y": 757,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Moved",
+"X": 1199,
+"Y": 818,
+"Width": 58,
+"Height": 14
+},
+{
+"Text": "51% condition",
+"X": 1193,
+"Y": 889,
+"Width": 106,
+"Height": 10
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+}
+]
+},
+{
+"frame": "f0117",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Unlimited Xray Alien Potion",
+"X": 621,
+"Y": 445,
+"Width": 435,
+"Height": 30
+},
+{
+"Text": "Returned from grading",
+"X": 621,
+"Y": 490,
+"Width": 222,
+"Height": 18
+},
+{
+"Text": "22h 33m 125 ago (30 Nov 2026, 22:16 LJTC)",
+"X": 620,
+"Y": 521,
+"Width": 321,
+"Height": 14
+},
+{
+"Text": "Unlimited Xray Alien Potion",
+"X": 621,
+"Y": 576,
+"Width": 435,
+"Height": 30
+},
+{
+"Text": "Sent for grading \u2022 Slot 3",
+"X": 620,
+"Y": 622,
+"Width": 233,
+"Height": 18
+},
+{
+"Text": "22h 33m 335 ago (30 Nov 2026, 22:16 LJTC)",
+"X": 620,
+"Y": 653,
+"Width": 324,
+"Height": 14
+},
+{
+"Text": "Unlimited Xray Alien Potion",
+"X": 621,
+"Y": 708,
+"Width": 435,
+"Height": 30
+},
+{
+"Text": "Returned from grading",
+"X": 621,
+"Y": 754,
+"Width": 222,
+"Height": 18
+},
+{
+"Text": "22h 33m ago (30 Nov 2026, 22:16 LJTC)",
+"X": 620,
+"Y": 785,
+"Width": 324,
+"Height": 14
+},
+{
+"Text": "Unlimited Xray Alien Potion",
+"X": 621,
+"Y": 840,
+"Width": 435,
+"Height": 30
+},
+{
+"Text": "600 actions",
+"X": 1085,
+"Y": 384,
+"Width": 81,
+"Height": 11
+},
+{
+"Text": "2 Star",
+"X": 1126,
+"Y": 521,
+"Width": 43,
+"Height": 11
+},
+{
+"Text": "2 Star",
+"X": 1128,
+"Y": 785,
+"Width": 43,
+"Height": 11
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "sold",
+"X": 1187,
+"Y": 384,
+"Width": 29,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 451,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "88% condition",
+"X": 1190,
+"Y": 521,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Moved",
+"X": 1199,
+"Y": 582,
+"Width": 58,
+"Height": 14
+},
+{
+"Text": "84% condition",
+"X": 1190,
+"Y": 653,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 714,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "56% condition",
+"X": 1191,
+"Y": 785,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Moved",
+"X": 1199,
+"Y": 846,
+"Width": 58,
+"Height": 14
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Sent for aradina Slot 2",
+"X": 620,
+"Y": 886,
+"Width": 233,
+"Height": 13
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 7 of 24",
+"X": 893,
+"Y": 928,
+"Width": 135,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0118",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "22h 33m 345 ago (30 Nov 2026, 22:16 LJTC)",
+"X": 620,
+"Y": 433,
+"Width": 325,
+"Height": 14
+},
+{
+"Text": "Unlimited Xray Alien Potion",
+"X": 621,
+"Y": 488,
+"Width": 435,
+"Height": 30
+},
+{
+"Text": "Returned from grading",
+"X": 621,
+"Y": 534,
+"Width": 222,
+"Height": 18
+},
+{
+"Text": "22h 33m 365 ago (30 Nov 2026, 22:16 LJTC)",
+"X": 620,
+"Y": 565,
+"Width": 325,
+"Height": 14
+},
+{
+"Text": "Unlimited Xray Alien Potion",
+"X": 621,
+"Y": 620,
+"Width": 435,
+"Height": 30
+},
+{
+"Text": "Sent for grading \u2022 Slot 2",
+"X": 620,
+"Y": 666,
+"Width": 233,
+"Height": 18
+},
+{
+"Text": "22h 33m 375 ago (30 Nov 2026, 22:16 LJTC)",
+"X": 620,
+"Y": 697,
+"Width": 324,
+"Height": 14
+},
+{
+"Text": "Auction Rush Potion",
+"X": 619,
+"Y": 752,
+"Width": 326,
+"Height": 24
+},
+{
+"Text": "Returned from grading",
+"X": 621,
+"Y": 798,
+"Width": 222,
+"Height": 18
+},
+{
+"Text": "22h 33m 40s ago (30 Nov 2026, 22:16 LJTC)",
+"X": 620,
+"Y": 829,
+"Width": 326,
+"Height": 14
+},
+{
+"Text": "600 actions",
+"X": 1085,
+"Y": 384,
+"Width": 81,
+"Height": 11
+},
+{
+"Text": "2 Star",
+"X": 1128,
+"Y": 565,
+"Width": 43,
+"Height": 11
+},
+{
+"Text": "3 Star",
+"X": 1125,
+"Y": 829,
+"Width": 44,
+"Height": 11
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "sold",
+"X": 1187,
+"Y": 384,
+"Width": 29,
+"Height": 11
+},
+{
+"Text": "84% condition",
+"X": 1190,
+"Y": 433,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 494,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "56% condition",
+"X": 1191,
+"Y": 565,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Moved",
+"X": 1199,
+"Y": 626,
+"Width": 58,
+"Height": 14
+},
+{
+"Text": "85% condition",
+"X": 1190,
+"Y": 697,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 758,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "85% condition",
+"X": 1190,
+"Y": 829,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 7 of 24",
+"X": 893,
+"Y": 928,
+"Width": 135,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0119",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Unlimited Xray Alien Potion",
+"X": 621,
+"Y": 454,
+"Width": 435,
+"Height": 30
+},
+{
+"Text": "Sent for grading \u2022 Slot 1",
+"X": 620,
+"Y": 500,
+"Width": 229,
+"Height": 18
+},
+{
+"Text": "22h 33m 425 ago (30 Nov 2026, 22:16 LJTC)",
+"X": 620,
+"Y": 531,
+"Width": 325,
+"Height": 14
+},
+{
+"Text": "Auction Rush Potion",
+"X": 619,
+"Y": 586,
+"Width": 326,
+"Height": 24
+},
+{
+"Text": "Returned from grading",
+"X": 621,
+"Y": 632,
+"Width": 222,
+"Height": 18
+},
+{
+"Text": "22h 33m 465 ago (30 Nov 2026, 22:16 LJTC)",
+"X": 620,
+"Y": 663,
+"Width": 326,
+"Height": 14
+},
+{
+"Text": "Unlimited Xray Alien Potion",
+"X": 621,
+"Y": 718,
+"Width": 435,
+"Height": 30
+},
+{
+"Text": "Sent for grading \u2022 Slot 3",
+"X": 620,
+"Y": 764,
+"Width": 233,
+"Height": 18
+},
+{
+"Text": "22h 34m Ils ago (30 Nov 2026, 22:15 LJTC)",
+"X": 620,
+"Y": 795,
+"Width": 318,
+"Height": 14
+},
+{
+"Text": "Auction Rush Potion",
+"X": 619,
+"Y": 850,
+"Width": 326,
+"Height": 24
+},
+{
+"Text": "600 actions",
+"X": 1085,
+"Y": 384,
+"Width": 81,
+"Height": 11
+},
+{
+"Text": "1 Star",
+"X": 1129,
+"Y": 663,
+"Width": 41,
+"Height": 11
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "sold",
+"X": 1187,
+"Y": 384,
+"Width": 29,
+"Height": 11
+},
+{
+"Text": "Moved",
+"X": 1199,
+"Y": 460,
+"Width": 58,
+"Height": 14
+},
+{
+"Text": "88% condition",
+"X": 1190,
+"Y": 531,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 592,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "78% condition",
+"X": 1191,
+"Y": 663,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Moved",
+"X": 1199,
+"Y": 724,
+"Width": 58,
+"Height": 14
+},
+{
+"Text": "56% condition",
+"X": 1191,
+"Y": 795,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Moved",
+"X": 1199,
+"Y": 856,
+"Width": 58,
+"Height": 14
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 7 of 24",
+"X": 893,
+"Y": 928,
+"Width": 135,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0120",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Returnea Trom graang",
+"X": 621,
+"Y": 417,
+"Width": 222,
+"Height": 14
+},
+{
+"Text": "22h 34m 265 ago (30 Nov 2026, 22:15 LJTC)",
+"X": 620,
+"Y": 444,
+"Width": 325,
+"Height": 14
+},
+{
+"Text": "[Sapphire] Missile Turret",
+"X": 621,
+"Y": 500,
+"Width": 374,
+"Height": 29
+},
+{
+"Text": "Returned from grading",
+"X": 621,
+"Y": 545,
+"Width": 222,
+"Height": 18
+},
+{
+"Text": "22h 34m 275 ago (30 Nov 2026, 22:15 LJTC)",
+"X": 620,
+"Y": 576,
+"Width": 324,
+"Height": 14
+},
+{
+"Text": "[Sapphire] Military Hovercraft",
+"X": 621,
+"Y": 632,
+"Width": 452,
+"Height": 29
+},
+{
+"Text": "600 actions",
+"X": 1085,
+"Y": 384,
+"Width": 81,
+"Height": 11
+},
+{
+"Text": "2 Star",
+"X": 1126,
+"Y": 444,
+"Width": 43,
+"Height": 11
+},
+{
+"Text": "2 Star",
+"X": 1126,
+"Y": 576,
+"Width": 43,
+"Height": 11
+},
+{
+"Text": "1 Star",
+"X": 1129,
+"Y": 708,
+"Width": 41,
+"Height": 11
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "sold",
+"X": 1187,
+"Y": 384,
+"Width": 29,
+"Height": 11
+},
+{
+"Text": "79% condition",
+"X": 1190,
+"Y": 444,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 505,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "89% condition",
+"X": 1190,
+"Y": 576,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 637,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "76% condition",
+"X": 1191,
+"Y": 708,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "$13.35",
+"X": 1203,
+"Y": 759,
+"Width": 97,
+"Height": 32
+},
+{
+"Text": "75% condition",
+"X": 1192,
+"Y": 839,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Returned from grading",
+"X": 621,
+"Y": 677,
+"Width": 222,
+"Height": 18
+},
+{
+"Text": "22h 34m 295 ago (30 Nov 2026, 22:15 LJTC)",
+"X": 620,
+"Y": 708,
+"Width": 325,
+"Height": 14
+},
+{
+"Text": "Orange",
+"X": 620,
+"Y": 766,
+"Width": 114,
+"Height": 27
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 808,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "22h 35m 465 ago (30 Nov 2026, 22:14 LJTC)",
+"X": 620,
+"Y": 839,
+"Width": 326,
+"Height": 14
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 7 of 24",
+"X": 893,
+"Y": 928,
+"Width": 135,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0121",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Multi-Fin Tactical Missile",
+"X": 621,
+"Y": 448,
+"Width": 377,
+"Height": 23
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 492,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "22h 38m 225 ago (30 Nov 2026, 22:11 LJTC)",
+"X": 620,
+"Y": 523,
+"Width": 321,
+"Height": 14
+},
+{
+"Text": "Military Stopwatch Wristband",
+"X": 703,
+"Y": 581,
+"Width": 370,
+"Height": 24
+},
+{
+"Text": "[Gold]",
+"X": 621,
+"Y": 582,
+"Width": 71,
+"Height": 23
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "$2,945.60",
+"X": 1144,
+"Y": 443,
+"Width": 155,
+"Height": 33
+},
+{
+"Text": "97% condition",
+"X": 1192,
+"Y": 523,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "$33,747.84",
+"X": 1127,
+"Y": 575,
+"Width": 174,
+"Height": 33
+},
+{
+"Text": "68% condition",
+"X": 1190,
+"Y": 655,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$10,139.23",
+"X": 1141,
+"Y": 707,
+"Width": 159,
+"Height": 33
+},
+{
+"Text": "88% condition",
+"X": 1190,
+"Y": 787,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$9,371.20",
+"X": 1151,
+"Y": 839,
+"Width": 148,
+"Height": 33
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 624,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "22h 38m 225 ago (30 Nov 2026, 22:11 LJTC)",
+"X": 620,
+"Y": 655,
+"Width": 321,
+"Height": 14
+},
+{
+"Text": "Tactical Vest",
+"X": 620,
+"Y": 710,
+"Width": 200,
+"Height": 24
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 756,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "22h 38m 225 ago (30 Nov 2026, 22:11 LJTC)",
+"X": 620,
+"Y": 787,
+"Width": 321,
+"Height": 14
+},
+{
+"Text": "Kevlar Shield",
+"X": 622,
+"Y": 842,
+"Width": 202,
+"Height": 24
+},
+{
+"Text": "Sold - 01 lick Sell",
+"X": 620,
+"Y": 887,
+"Width": 153,
+"Height": 12
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 10 of 24",
+"X": 888,
+"Y": 928,
+"Width": 145,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0122",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 431,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "22h 38m 24s ago (30 Nov 2026, 22:11 LJTC)",
+"X": 620,
+"Y": 462,
+"Width": 322,
+"Height": 14
+},
+{
+"Text": "Medic Backpack",
+"X": 622,
+"Y": 517,
+"Width": 260,
+"Height": 30
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 563,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "22h 38m 24s ago (30 Nov 2026, 22:11 LJTC)",
+"X": 620,
+"Y": 594,
+"Width": 322,
+"Height": 14
+},
+{
+"Text": "[Silver] Military Stopwatch Wristband",
+"X": 621,
+"Y": 653,
+"Width": 430,
+"Height": 21
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 695,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "22h 38m 24s ago (30 Nov 2026, 22:11 LJTC)",
+"X": 620,
+"Y": 726,
+"Width": 322,
+"Height": 14
+},
+{
+"Text": "[Secret] [Corrupted] Infantry Truck",
+"X": 621,
+"Y": 785,
+"Width": 459,
+"Height": 24
+},
+{
+"Text": "Sold - Shelf Sale \u2022 Buyer: [Celebrity]",
+"X": 620,
+"Y": 827,
+"Width": 340,
+"Height": 18
+},
+{
+"Text": "Listed at \u2022 Final offer [+67%]",
+"X": 621,
+"Y": 855,
+"Width": 362,
+"Height": 18
+},
+{
+"Text": "22h 38m 485 (30 Nov 2026. 22:11 UTC)",
+"X": 620,
+"Y": 887,
+"Width": 323,
+"Height": 12
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "60% condition",
+"X": 1190,
+"Y": 462,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$6,545.08",
+"X": 1142,
+"Y": 514,
+"Width": 158,
+"Height": 33
+},
+{
+"Text": "52% condition",
+"X": 1191,
+"Y": 594,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$16,796.52",
+"X": 1133,
+"Y": 646,
+"Width": 167,
+"Height": 33
+},
+{
+"Text": "67% condition",
+"X": 1192,
+"Y": 726,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "$24,715,885.37",
+"X": 1100,
+"Y": 781,
+"Width": 200,
+"Height": 27
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 10 of 24",
+"X": 888,
+"Y": 928,
+"Width": 145,
+"Height": 21
+},
+{
+"Text": "2 Star",
+"X": 1126,
+"Y": 887,
+"Width": 43,
+"Height": 11
+},
+{
+"Text": "83% condition",
+"X": 1190,
+"Y": 887,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+}
+]
+},
+{
+"frame": "f0123",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "vave\u2022",
+"X": 889,
+"Y": 417,
+"Width": 79,
+"Height": 10
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Moved to storage box",
+"X": 621,
+"Y": 449,
+"Width": 203,
+"Height": 18
+},
+{
+"Text": "22h 40m SsS ago (30 Nov 2026, 22:09 LJTC)",
+"X": 620,
+"Y": 480,
+"Width": 331,
+"Height": 14
+},
+{
+"Text": "[Silver] [Whipped Cream] Missile Launcher",
+"X": 621,
+"Y": 540,
+"Width": 437,
+"Height": 20
+},
+{
+"Text": "Moved to storage box",
+"X": 621,
+"Y": 581,
+"Width": 203,
+"Height": 18
+},
+{
+"Text": "22h 41m 4s ago (30 Nov 2026, 22:09 LJTC)",
+"X": 620,
+"Y": 612,
+"Width": 318,
+"Height": 14
+},
+{
+"Text": "[Radioactive] Railgun",
+"X": 622,
+"Y": 667,
+"Width": 335,
+"Height": 30
+},
+{
+"Text": "Moved to storage box",
+"X": 621,
+"Y": 713,
+"Width": 203,
+"Height": 18
+},
+{
+"Text": "22h 41m 185 ago (30 Nov 2026, 22:08 LJTC)",
+"X": 620,
+"Y": 744,
+"Width": 324,
+"Height": 14
+},
+{
+"Text": "600 actions",
+"X": 1085,
+"Y": 384,
+"Width": 81,
+"Height": 11
+},
+{
+"Text": "3 Star",
+"X": 1125,
+"Y": 480,
+"Width": 44,
+"Height": 11
+},
+{
+"Text": "2 Star",
+"X": 1126,
+"Y": 612,
+"Width": 43,
+"Height": 11
+},
+{
+"Text": "1 Star",
+"X": 1127,
+"Y": 744,
+"Width": 41,
+"Height": 11
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "sold",
+"X": 1187,
+"Y": 384,
+"Width": 29,
+"Height": 11
+},
+{
+"Text": "84% condition",
+"X": 1190,
+"Y": 480,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Moved",
+"X": 1199,
+"Y": 541,
+"Width": 58,
+"Height": 14
+},
+{
+"Text": "54% condition",
+"X": 1189,
+"Y": 612,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Moved",
+"X": 1199,
+"Y": 673,
+"Width": 58,
+"Height": 14
+},
+{
+"Text": "89% condition",
+"X": 1189,
+"Y": 744,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 10 of 24",
+"X": 888,
+"Y": 928,
+"Width": 145,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0124",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Wooden Certificate Of Authenticity",
+"X": 619,
+"Y": 444,
+"Width": 458,
+"Height": 25
+},
+{
+"Text": "Moved to storage box",
+"X": 621,
+"Y": 487,
+"Width": 203,
+"Height": 18
+},
+{
+"Text": "22h 41m SSS ago (30 Nov 2026, 22:08 uTC)",
+"X": 620,
+"Y": 518,
+"Width": 327,
+"Height": 14
+},
+{
+"Text": "Uranium Ore",
+"X": 621,
+"Y": 573,
+"Width": 203,
+"Height": 24
+},
+{
+"Text": "Moved to storage box \u2022 3 copies",
+"X": 621,
+"Y": 619,
+"Width": 306,
+"Height": 18
+},
+{
+"Text": "22h 42m 9s ago (30 Nov 2026, 22:08 LJTC)",
+"X": 620,
+"Y": 650,
+"Width": 321,
+"Height": 14
+},
+{
+"Text": "Multi-Fin Tactical Missile",
+"X": 621,
+"Y": 707,
+"Width": 377,
+"Height": 23
+},
+{
+"Text": "Returned from washing",
+"X": 621,
+"Y": 751,
+"Width": 228,
+"Height": 18
+},
+{
+"Text": "22h 42m 495 ago (30 Nov 2026, 22:07 LJTC)",
+"X": 620,
+"Y": 782,
+"Width": 330,
+"Height": 14
+},
+{
+"Text": "[Si Iver]",
+"X": 621,
+"Y": 841,
+"Width": 77,
+"Height": 21
+},
+{
+"Text": "[Dirty]",
+"X": 707,
+"Y": 841,
+"Width": 69,
+"Height": 21
+},
+{
+"Text": "Engine Order Telegraph",
+"X": 786,
+"Y": 841,
+"Width": 274,
+"Height": 21
+},
+{
+"Text": "600 actions",
+"X": 1085,
+"Y": 384,
+"Width": 81,
+"Height": 11
+},
+{
+"Text": "2 Star",
+"X": 1126,
+"Y": 518,
+"Width": 43,
+"Height": 11
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "sold",
+"X": 1187,
+"Y": 384,
+"Width": 29,
+"Height": 11
+},
+{
+"Text": "Moved",
+"X": 1199,
+"Y": 447,
+"Width": 58,
+"Height": 14
+},
+{
+"Text": "89% condition",
+"X": 1190,
+"Y": 518,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Moved",
+"X": 1199,
+"Y": 579,
+"Width": 58,
+"Height": 14
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 883,
+"Width": 153,
+"Height": 16
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 11 of 24",
+"X": 892,
+"Y": 928,
+"Width": 138,
+"Height": 21
+},
+{
+"Text": "00% condition",
+"X": 1186,
+"Y": 649,
+"Width": 115,
+"Height": 13
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 711,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "97% condition",
+"X": 1192,
+"Y": 782,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "$1,038.67",
+"X": 1152,
+"Y": 834,
+"Width": 148,
+"Height": 33
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+}
+]
+},
+{
+"frame": "f0125",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "600 actions",
+"X": 1085,
+"Y": 384,
+"Width": 81,
+"Height": 11
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "sold",
+"X": 1187,
+"Y": 384,
+"Width": 29,
+"Height": 11
+},
+{
+"Text": "97% condition",
+"X": 1192,
+"Y": 442,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "22h 42m SOS ago (30 Nov 2026, 22:07 LJTC)",
+"X": 620,
+"Y": 442,
+"Width": 329,
+"Height": 14
+},
+{
+"Text": "[Si Iver]",
+"X": 621,
+"Y": 501,
+"Width": 77,
+"Height": 21
+},
+{
+"Text": "[Dirty]",
+"X": 707,
+"Y": 501,
+"Width": 69,
+"Height": 21
+},
+{
+"Text": "Engine Order Telegraph",
+"X": 786,
+"Y": 501,
+"Width": 274,
+"Height": 21
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 543,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "22h 43m 495 ago (30 Nov 2026, 22:06 LJTC)",
+"X": 620,
+"Y": 574,
+"Width": 331,
+"Height": 14
+},
+{
+"Text": "[Dirty]",
+"X": 622,
+"Y": 629,
+"Width": 96,
+"Height": 30
+},
+{
+"Text": "Gun Rack",
+"X": 730,
+"Y": 630,
+"Width": 152,
+"Height": 23
+},
+{
+"Text": "$1,038.67",
+"X": 1152,
+"Y": 494,
+"Width": 148,
+"Height": 33
+},
+{
+"Text": "74% condition",
+"X": 1192,
+"Y": 574,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "$548.96",
+"X": 1172,
+"Y": 626,
+"Width": 128,
+"Height": 32
+},
+{
+"Text": "90% condition",
+"X": 1190,
+"Y": 706,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$731.14",
+"X": 1187,
+"Y": 758,
+"Width": 114,
+"Height": 32
+},
+{
+"Text": "94% condition",
+"X": 1190,
+"Y": 837,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 675,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "22h 43m 495 ago (30 Nov 2026, 22:06 LJTC)",
+"X": 620,
+"Y": 706,
+"Width": 331,
+"Height": 14
+},
+{
+"Text": "Military Shell",
+"X": 622,
+"Y": 761,
+"Width": 201,
+"Height": 30
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 806,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "22h 43m 495 ago (30 Nov 2026, 22:06 LJTC)",
+"X": 620,
+"Y": 837,
+"Width": 331,
+"Height": 14
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 11 of 24",
+"X": 892,
+"Y": 928,
+"Width": 138,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0126",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Pilgrim Bear",
+"X": 622,
+"Y": 435,
+"Width": 194,
+"Height": 30
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 481,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "22h 43m 525 ago (30 Nov 2026, 22:06 LJTC)",
+"X": 620,
+"Y": 512,
+"Width": 329,
+"Height": 14
+},
+{
+"Text": "Compact Missile",
+"X": 620,
+"Y": 567,
+"Width": 260,
+"Height": 30
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 613,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "22h 43m 525 ago (30 Nov 2026, 22:06 LJTC)",
+"X": 620,
+"Y": 644,
+"Width": 329,
+"Height": 14
+},
+{
+"Text": "Compact Missile",
+"X": 620,
+"Y": 699,
+"Width": 260,
+"Height": 30
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 745,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "22h 43m 525 ago (30 Nov 2026, 22:06 LJTC)",
+"X": 620,
+"Y": 776,
+"Width": 329,
+"Height": 14
+},
+{
+"Text": "Roasted Turkey Storage Box",
+"X": 621,
+"Y": 833,
+"Width": 433,
+"Height": 28
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "$889.23",
+"X": 1173,
+"Y": 432,
+"Width": 127,
+"Height": 32
+},
+{
+"Text": "52% condition",
+"X": 1191,
+"Y": 512,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$620.81",
+"X": 1179,
+"Y": 564,
+"Width": 119,
+"Height": 32
+},
+{
+"Text": "55% condition",
+"X": 1191,
+"Y": 644,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$666.67",
+"X": 1173,
+"Y": 696,
+"Width": 127,
+"Height": 32
+},
+{
+"Text": "68% condition",
+"X": 1190,
+"Y": 776,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$130.55",
+"X": 1183,
+"Y": 828,
+"Width": 117,
+"Height": 32
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 877,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 11 of 24",
+"X": 892,
+"Y": 928,
+"Width": 138,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0127",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "22h 43m ago (30 Nov 2026, 22:06 LJTC)",
+"X": 620,
+"Y": 432,
+"Width": 330,
+"Height": 14
+},
+{
+"Text": "Roasted Turkey Storage Box",
+"X": 621,
+"Y": 489,
+"Width": 433,
+"Height": 28
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 533,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "22h 43m 545 ago (30 Nov 2026, 22:06 LJTC)",
+"X": 620,
+"Y": 564,
+"Width": 330,
+"Height": 14
+},
+{
+"Text": "[Dirty]",
+"X": 622,
+"Y": 619,
+"Width": 96,
+"Height": 30
+},
+{
+"Text": "Missile Launcher",
+"X": 732,
+"Y": 619,
+"Width": 262,
+"Height": 24
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 665,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "22h 43m ago (30 Nov 2026, 22:06 LJTC)",
+"X": 620,
+"Y": 696,
+"Width": 330,
+"Height": 14
+},
+{
+"Text": "[Dirty]",
+"X": 621,
+"Y": 752,
+"Width": 95,
+"Height": 29
+},
+{
+"Text": "Military Camo Case",
+"X": 728,
+"Y": 752,
+"Width": 295,
+"Height": 29
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 797,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "22h 43m 545 ago (30 Nov 2026, 22:06 LJTC)",
+"X": 620,
+"Y": 828,
+"Width": 330,
+"Height": 14
+},
+{
+"Text": "Militaru",
+"X": 622,
+"Y": 882,
+"Width": 117,
+"Height": 17
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "68% condition",
+"X": 1190,
+"Y": 432,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$130.55",
+"X": 1183,
+"Y": 484,
+"Width": 117,
+"Height": 32
+},
+{
+"Text": "1 Star 78% condition",
+"X": 1129,
+"Y": 564,
+"Width": 171,
+"Height": 11
+},
+{
+"Text": "$2,542.67",
+"X": 1147,
+"Y": 616,
+"Width": 153,
+"Height": 33
+},
+{
+"Text": "78% condition",
+"X": 1190,
+"Y": 696,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$463.14",
+"X": 1177,
+"Y": 748,
+"Width": 124,
+"Height": 32
+},
+{
+"Text": "62% condition",
+"X": 1190,
+"Y": 828,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 11 of 24",
+"X": 892,
+"Y": 928,
+"Width": 138,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0128",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Crossbow Turret",
+"X": 620,
+"Y": 425,
+"Width": 260,
+"Height": 23
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 470,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "22h 43m 575 ago (30 Nov 2026, 22:06 LJTC)",
+"X": 620,
+"Y": 501,
+"Width": 329,
+"Height": 14
+},
+{
+"Text": "Sailor Bear Plushy",
+"X": 620,
+"Y": 556,
+"Width": 287,
+"Height": 30
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 602,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "22h 43m 575 ago (30 Nov 2026, 22:06 LJTC)",
+"X": 620,
+"Y": 633,
+"Width": 329,
+"Height": 14
+},
+{
+"Text": "Military Desert Cruiser",
+"X": 621,
+"Y": 689,
+"Width": 346,
+"Height": 29
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 734,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "22h 43m 575 ago (30 Nov 2026, 22:06 LJTC)",
+"X": 620,
+"Y": 765,
+"Width": 329,
+"Height": 14
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "$3,649.19",
+"X": 1152,
+"Y": 421,
+"Width": 148,
+"Height": 33
+},
+{
+"Text": "80% condition",
+"X": 1190,
+"Y": 501,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$562.25",
+"X": 1177,
+"Y": 553,
+"Width": 123,
+"Height": 32
+},
+{
+"Text": "92% condition",
+"X": 1190,
+"Y": 633,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$38,017.94",
+"X": 1131,
+"Y": 685,
+"Width": 170,
+"Height": 33
+},
+{
+"Text": "85% condition",
+"X": 1190,
+"Y": 765,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$645.62",
+"X": 1174,
+"Y": 817,
+"Width": 126,
+"Height": 32
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Gun Rack",
+"X": 620,
+"Y": 821,
+"Width": 152,
+"Height": 23
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 866,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 12 of 24",
+"X": 889,
+"Y": 928,
+"Width": 143,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0129",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "22h 47m IOS ago (30 Nov 2026, 22:03 LJTC)",
+"X": 620,
+"Y": 419,
+"Width": 326,
+"Height": 14
+},
+{
+"Text": "Roasted Turkey Safe",
+"X": 622,
+"Y": 475,
+"Width": 322,
+"Height": 29
+},
+{
+"Text": "Opened safe",
+"X": 620,
+"Y": 520,
+"Width": 121,
+"Height": 18
+},
+{
+"Text": "22h 47m 255 ago (30 Nov 2026, 22:03 LJTC)",
+"X": 620,
+"Y": 551,
+"Width": 328,
+"Height": 14
+},
+{
+"Text": "Missile Turret",
+"X": 622,
+"Y": 606,
+"Width": 210,
+"Height": 24
+},
+{
+"Text": "Unloaded to inventory",
+"X": 621,
+"Y": 652,
+"Width": 212,
+"Height": 18
+},
+{
+"Text": "22h 48m 235 ago (30 Nov 2026, 22:02 LJTC)",
+"X": 620,
+"Y": 683,
+"Width": 329,
+"Height": 14
+},
+{
+"Text": "Kevlar Shield",
+"X": 622,
+"Y": 738,
+"Width": 202,
+"Height": 24
+},
+{
+"Text": "Unloaded to inventory",
+"X": 621,
+"Y": 784,
+"Width": 212,
+"Height": 18
+},
+{
+"Text": "22h 48m 235 ago (30 Nov 2026, 22:02 LJTC)",
+"X": 620,
+"Y": 815,
+"Width": 329,
+"Height": 14
+},
+{
+"Text": "Military Desert Cruiser",
+"X": 621,
+"Y": 871,
+"Width": 346,
+"Height": 28
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "94% condition",
+"X": 1190,
+"Y": 419,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Used",
+"X": 1206,
+"Y": 480,
+"Width": 44,
+"Height": 14
+},
+{
+"Text": "57% condition",
+"X": 1191,
+"Y": 551,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 612,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "86% condition",
+"X": 1190,
+"Y": 683,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 744,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "84% condition",
+"X": 1190,
+"Y": 815,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 876,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 12 of 24",
+"X": 889,
+"Y": 928,
+"Width": 143,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0130",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "600 actions",
+"X": 1085,
+"Y": 384,
+"Width": 81,
+"Height": 11
+},
+{
+"Text": "Sent for washing \u2022 Slot 1",
+"X": 620,
+"Y": 437,
+"Width": 235,
+"Height": 18
+},
+{
+"Text": "22h 50m ss ago (30 Nov 2026, 22:00 LJTC)",
+"X": 620,
+"Y": 468,
+"Width": 320,
+"Height": 14
+},
+{
+"Text": "Farm Turkey",
+"X": 621,
+"Y": 525,
+"Width": 192,
+"Height": 28
+},
+{
+"Text": "Returned from washing",
+"X": 621,
+"Y": 569,
+"Width": 228,
+"Height": 18
+},
+{
+"Text": "22h 50m IOS ago (30 Nov 2026, 22:00 LJTC)",
+"X": 620,
+"Y": 600,
+"Width": 327,
+"Height": 14
+},
+{
+"Text": "Roasted Turkey Safe",
+"X": 622,
+"Y": 656,
+"Width": 322,
+"Height": 29
+},
+{
+"Text": "Returned from washing",
+"X": 621,
+"Y": 700,
+"Width": 228,
+"Height": 18
+},
+{
+"Text": "22h 50m 125 ago (30 Nov 2026, 22:00 LJTC)",
+"X": 620,
+"Y": 731,
+"Width": 326,
+"Height": 14
+},
+{
+"Text": "Missile Turret",
+"X": 622,
+"Y": 786,
+"Width": 210,
+"Height": 24
+},
+{
+"Text": "Sold - Shelf Sale \u2022 Buyer: [Shopper]",
+"X": 620,
+"Y": 832,
+"Width": 336,
+"Height": 18
+},
+{
+"Text": "Listed at $32,300 \u2022 Final offer [+53%]",
+"X": 621,
+"Y": 859,
+"Width": 345,
+"Height": 20
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "sold",
+"X": 1187,
+"Y": 384,
+"Width": 29,
+"Height": 11
+},
+{
+"Text": "85% condition",
+"X": 1190,
+"Y": 468,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 529,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "72% condition",
+"X": 1192,
+"Y": 600,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 661,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "93% condition",
+"X": 1192,
+"Y": 731,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "$49,380.29",
+"X": 1121,
+"Y": 783,
+"Width": 179,
+"Height": 33
+},
+{
+"Text": "1 nno,'_",
+"X": 1179,
+"Y": 892,
+"Width": 40,
+"Height": 7
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 13 of 24",
+"X": 889,
+"Y": 928,
+"Width": 143,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0131",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "[Dirty]",
+"X": 621,
+"Y": 449,
+"Width": 95,
+"Height": 29
+},
+{
+"Text": "Military Camo Case",
+"X": 728,
+"Y": 449,
+"Width": 295,
+"Height": 29
+},
+{
+"Text": "Collected Lost & Found item into vehicle Collected from",
+"X": 620,
+"Y": 494,
+"Width": 420,
+"Height": 11
+},
+{
+"Text": "22h 56m 235 ago (30 Nov 2026, 21:54 LJTC)",
+"X": 620,
+"Y": 524,
+"Width": 325,
+"Height": 14
+},
+{
+"Text": "Sailor Bear Plushy",
+"X": 620,
+"Y": 579,
+"Width": 287,
+"Height": 30
+},
+{
+"Text": "Collected Lost & Found item into vehicle Collected from",
+"X": 620,
+"Y": 626,
+"Width": 420,
+"Height": 11
+},
+{
+"Text": "22h 56m 24s ago (30 Nov 2026, 21:54 LJTC)",
+"X": 620,
+"Y": 656,
+"Width": 326,
+"Height": 14
+},
+{
+"Text": "Engine Order Telegraph",
+"X": 621,
+"Y": 712,
+"Width": 367,
+"Height": 29
+},
+{
+"Text": "Collected Lost & Found item into vehicle Collected from",
+"X": 620,
+"Y": 758,
+"Width": 420,
+"Height": 11
+},
+{
+"Text": "22h 56m 255 ago (30 Nov 2026, 21:54 LJTC)",
+"X": 620,
+"Y": 788,
+"Width": 325,
+"Height": 14
+},
+{
+"Text": "Acorn Decoration Lamp",
+"X": 619,
+"Y": 844,
+"Width": 363,
+"Height": 29
+},
+{
+"Text": "anllprtpd I nct R item into uphirlp . roller-ted from",
+"X": 620,
+"Y": 890,
+"Width": 420,
+"Height": 9
+},
+{
+"Text": "Lost & Found",
+"X": 1048,
+"Y": 494,
+"Width": 91,
+"Height": 11
+},
+{
+"Text": "Lost & Found",
+"X": 1048,
+"Y": 626,
+"Width": 91,
+"Height": 11
+},
+{
+"Text": "Lost & Found",
+"X": 1048,
+"Y": 758,
+"Width": 91,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 453,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "into your vehicle",
+"X": 1147,
+"Y": 494,
+"Width": 118,
+"Height": 14
+},
+{
+"Text": "62% condition",
+"X": 1190,
+"Y": 524,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 585,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "into your vehicle",
+"X": 1147,
+"Y": 626,
+"Width": 118,
+"Height": 14
+},
+{
+"Text": "92% condition",
+"X": 1190,
+"Y": 656,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 717,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "into your vehicle",
+"X": 1147,
+"Y": 758,
+"Width": 118,
+"Height": 14
+},
+{
+"Text": "75% condition",
+"X": 1192,
+"Y": 788,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 849,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "into",
+"X": 1147,
+"Y": 890,
+"Width": 26,
+"Height": 9
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 13 of 24",
+"X": 889,
+"Y": 928,
+"Width": 143,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0132",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Missile Turret",
+"X": 622,
+"Y": 417,
+"Width": 210,
+"Height": 20
+},
+{
+"Text": "Collected Lost & Found item into vehicle Collected from",
+"X": 620,
+"Y": 460,
+"Width": 420,
+"Height": 11
+},
+{
+"Text": "22h 56m 335 ago (30 Nov 2026, 21:54 LJTC)",
+"X": 620,
+"Y": 490,
+"Width": 325,
+"Height": 14
+},
+{
+"Text": "[Silver] Sailor Bear Plushy",
+"X": 622,
+"Y": 545,
+"Width": 403,
+"Height": 30
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "Returned I",
+"X": 1186,
+"Y": 417,
+"Width": 117,
+"Height": 27
+},
+{
+"Text": "Lost & Found into your vehicle",
+"X": 1048,
+"Y": 460,
+"Width": 217,
+"Height": 14
+},
+{
+"Text": "86% condition",
+"X": 1190,
+"Y": 490,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Moved",
+"X": 1199,
+"Y": 551,
+"Width": 58,
+"Height": 14
+},
+{
+"Text": "Moved to Lost & Found Available at the Lost & Found box in Thanksgiving",
+"X": 621,
+"Y": 592,
+"Width": 616,
+"Height": 15
+},
+{
+"Text": "22h 56m 475 ago (30 Nov 2026, 21:53 LJTC)",
+"X": 620,
+"Y": 621,
+"Width": 325,
+"Height": 14
+},
+{
+"Text": "Heavy General-Purpose Bomb",
+"X": 621,
+"Y": 678,
+"Width": 448,
+"Height": 28
+},
+{
+"Text": "Expired from Lost & Found Replaced by a newer Lost & Found",
+"X": 620,
+"Y": 723,
+"Width": 460,
+"Height": 14
+},
+{
+"Text": "22h 56m 475 ago (30 Nov 2026, 21:53 LJTC)",
+"X": 620,
+"Y": 753,
+"Width": 325,
+"Height": 14
+},
+{
+"Text": "[Dirty]",
+"X": 621,
+"Y": 810,
+"Width": 95,
+"Height": 29
+},
+{
+"Text": "Military Camo Case",
+"X": 728,
+"Y": 810,
+"Width": 295,
+"Height": 29
+},
+{
+"Text": "76% condition",
+"X": 1192,
+"Y": 621,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "Removed",
+"X": 1186,
+"Y": 682,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "batch in Thanksg iving",
+"X": 1088,
+"Y": 723,
+"Width": 156,
+"Height": 14
+},
+{
+"Text": "80% condition",
+"X": 1190,
+"Y": 753,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Moved",
+"X": 1199,
+"Y": 814,
+"Width": 58,
+"Height": 14
+},
+{
+"Text": "Moved to Lost & Found Available at the Lost & Found box in Thanksgiving",
+"X": 621,
+"Y": 856,
+"Width": 616,
+"Height": 15
+},
+{
+"Text": "22h 56m 475 ago (30 Nov 2026, 21:53 LJTC)",
+"X": 620,
+"Y": 885,
+"Width": 325,
+"Height": 14
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 13 of 24",
+"X": 889,
+"Y": 928,
+"Width": 143,
+"Height": 21
+},
+{
+"Text": "62% condition",
+"X": 1190,
+"Y": 885,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+}
+]
+},
+{
+"frame": "f0133",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "600 actions",
+"X": 1085,
+"Y": 384,
+"Width": 81,
+"Height": 11
+},
+{
+"Text": "Missile Turret",
+"X": 622,
+"Y": 461,
+"Width": 210,
+"Height": 24
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "sold",
+"X": 1187,
+"Y": 384,
+"Width": 29,
+"Height": 11
+},
+{
+"Text": "Moved",
+"X": 1199,
+"Y": 467,
+"Width": 58,
+"Height": 14
+},
+{
+"Text": "Moved to Lost & Found Available at the Lost & Found box in Thanksgiving",
+"X": 621,
+"Y": 509,
+"Width": 616,
+"Height": 15
+},
+{
+"Text": "22h 56m 485 ago (30 Nov 2026, 21:53 LJTC)",
+"X": 620,
+"Y": 538,
+"Width": 326,
+"Height": 14
+},
+{
+"Text": "Roasted Turkey Safe",
+"X": 622,
+"Y": 594,
+"Width": 322,
+"Height": 29
+},
+{
+"Text": "86% condition",
+"X": 1190,
+"Y": 538,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Moved",
+"X": 1199,
+"Y": 599,
+"Width": 58,
+"Height": 14
+},
+{
+"Text": "Moved to Lost & Found Available at the Lost & Found box in Thanksgiving",
+"X": 621,
+"Y": 641,
+"Width": 616,
+"Height": 15
+},
+{
+"Text": "22h 56m 485 ago (30 Nov 2026, 21:53 LJTC)",
+"X": 620,
+"Y": 670,
+"Width": 326,
+"Height": 14
+},
+{
+"Text": "Sailor Bear Plushy",
+"X": 620,
+"Y": 725,
+"Width": 287,
+"Height": 30
+},
+{
+"Text": "57% condition",
+"X": 1191,
+"Y": 670,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Moved",
+"X": 1199,
+"Y": 731,
+"Width": 58,
+"Height": 14
+},
+{
+"Text": "Moved to Lost & Found Available at the Lost & Found box in Thanksgiving",
+"X": 621,
+"Y": 773,
+"Width": 616,
+"Height": 15
+},
+{
+"Text": "22h 56m 485 ago (30 Nov 2026, 21:53 LJTC)",
+"X": 620,
+"Y": 802,
+"Width": 326,
+"Height": 14
+},
+{
+"Text": "Engine Order Telegraph",
+"X": 621,
+"Y": 858,
+"Width": 367,
+"Height": 29
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 13 of 24",
+"X": 889,
+"Y": 928,
+"Width": 143,
+"Height": 21
+},
+{
+"Text": "92% condition",
+"X": 1190,
+"Y": 802,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Moved",
+"X": 1199,
+"Y": 863,
+"Width": 58,
+"Height": 14
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+}
+]
+},
+{
+"frame": "f0134",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Moved to Lost & Found Available at the Lost & Found boxin Thanksgiving",
+"X": 621,
+"Y": 424,
+"Width": 616,
+"Height": 15
+},
+{
+"Text": "22h 56m SOS ago (30 Nov 2026, 21:53 LJTC)",
+"X": 620,
+"Y": 454,
+"Width": 325,
+"Height": 14
+},
+{
+"Text": "[Woven] Roasted Turkey Safe",
+"X": 621,
+"Y": 511,
+"Width": 450,
+"Height": 28
+},
+{
+"Text": "Opened safe",
+"X": 620,
+"Y": 555,
+"Width": 121,
+"Height": 18
+},
+{
+"Text": "22h 58m 2s ago (30 Nov 2026, 21:52 LJTC)",
+"X": 620,
+"Y": 586,
+"Width": 315,
+"Height": 14
+},
+{
+"Text": "[Corrupted] Roasted Turkey Safe",
+"X": 621,
+"Y": 643,
+"Width": 460,
+"Height": 26
+},
+{
+"Text": "Opened safe",
+"X": 620,
+"Y": 687,
+"Width": 121,
+"Height": 18
+},
+{
+"Text": "22h 58m 195 ago (30 Nov 2026, 21:52 LJTC)",
+"X": 620,
+"Y": 718,
+"Width": 322,
+"Height": 14
+},
+{
+"Text": "[Sapphire] Missile Turret",
+"X": 621,
+"Y": 774,
+"Width": 374,
+"Height": 29
+},
+{
+"Text": "Sent for grading \u2022 Slot 2",
+"X": 620,
+"Y": 818,
+"Width": 233,
+"Height": 18
+},
+{
+"Text": "22h 58m 31s ago (30 Nov 2026, 21:52 LJTC)",
+"X": 620,
+"Y": 849,
+"Width": 321,
+"Height": 14
+},
+{
+"Text": "2 Star",
+"X": 1128,
+"Y": 586,
+"Width": 43,
+"Height": 11
+},
+{
+"Text": "2 Star",
+"X": 1128,
+"Y": 718,
+"Width": 43,
+"Height": 11
+},
+{
+"Text": "75% condition",
+"X": 1192,
+"Y": 454,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "Used",
+"X": 1206,
+"Y": 515,
+"Width": 44,
+"Height": 14
+},
+{
+"Text": "56% condition",
+"X": 1191,
+"Y": 586,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Used",
+"X": 1206,
+"Y": 647,
+"Width": 44,
+"Height": 14
+},
+{
+"Text": "75% condition",
+"X": 1192,
+"Y": 718,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "Moved",
+"X": 1199,
+"Y": 778,
+"Width": 58,
+"Height": 14
+},
+{
+"Text": "89% condition",
+"X": 1190,
+"Y": 849,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 13 of 24",
+"X": 889,
+"Y": 928,
+"Width": 143,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0138",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Thanksgiving Bounce House",
+"X": 620,
+"Y": 417,
+"Width": 454,
+"Height": 29
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 462,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 7m ss ago (30 Nov 2026, 21:43 uTC)",
+"X": 620,
+"Y": 493,
+"Width": 306,
+"Height": 14
+},
+{
+"Text": "Acorn Decoration Lamp",
+"X": 619,
+"Y": 550,
+"Width": 363,
+"Height": 29
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 594,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 7m ss ago (30 Nov 2026, 21:43 uTC)",
+"X": 620,
+"Y": 625,
+"Width": 306,
+"Height": 14
+},
+{
+"Text": "Thanksgiving Basket",
+"X": 620,
+"Y": 680,
+"Width": 331,
+"Height": 30
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 726,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 7m ss ago (30 Nov 2026, 21:43 uTC)",
+"X": 620,
+"Y": 757,
+"Width": 306,
+"Height": 14
+},
+{
+"Text": "Harvest Brew",
+"X": 622,
+"Y": 814,
+"Width": 213,
+"Height": 22
+},
+{
+"Text": "Item moved or removed",
+"X": 621,
+"Y": 858,
+"Width": 231,
+"Height": 14
+},
+{
+"Text": "11m Nov IJTCI",
+"X": 652,
+"Y": 889,
+"Width": 287,
+"Height": 10
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "$889.48",
+"X": 1169,
+"Y": 417,
+"Width": 131,
+"Height": 28
+},
+{
+"Text": "52% condition",
+"X": 1191,
+"Y": 493,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$57.39",
+"X": 1197,
+"Y": 545,
+"Width": 103,
+"Height": 32
+},
+{
+"Text": "79% condition",
+"X": 1190,
+"Y": 625,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$497.66",
+"X": 1173,
+"Y": 677,
+"Width": 127,
+"Height": 32
+},
+{
+"Text": "58% condition",
+"X": 1189,
+"Y": 757,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Updated",
+"X": 1190,
+"Y": 818,
+"Width": 77,
+"Height": 18
+},
+{
+"Text": "\u2022 Reason: ThanksgivingCauldron",
+"X": 864,
+"Y": 858,
+"Width": 309,
+"Height": 18
+},
+{
+"Text": "Page 15 of 24",
+"X": 889,
+"Y": 928,
+"Width": 143,
+"Height": 21
+},
+{
+"Text": "condition",
+"X": 1227,
+"Y": 889,
+"Width": 73,
+"Height": 10
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+}
+]
+},
+{
+"frame": "f0139",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Item moved or removed",
+"X": 621,
+"Y": 417,
+"Width": 231,
+"Height": 12
+},
+{
+"Text": "2317 11m 375 ago (30 Nov 2026, 21:39 LJTC)",
+"X": 620,
+"Y": 446,
+"Width": 318,
+"Height": 14
+},
+{
+"Text": "Harvest Brew",
+"X": 622,
+"Y": 503,
+"Width": 213,
+"Height": 22
+},
+{
+"Text": "Item moved or removed",
+"X": 621,
+"Y": 547,
+"Width": 231,
+"Height": 14
+},
+{
+"Text": "2317 11m 445 ago (30 Nov 2026, 21:39 uTC)",
+"X": 620,
+"Y": 578,
+"Width": 320,
+"Height": 14
+},
+{
+"Text": "Harvest Brew",
+"X": 622,
+"Y": 635,
+"Width": 213,
+"Height": 22
+},
+{
+"Text": "Item moved or removed",
+"X": 621,
+"Y": 679,
+"Width": 231,
+"Height": 14
+},
+{
+"Text": "2317 11m SOS ago (30 Nov 2026, 21:39 uTC)",
+"X": 620,
+"Y": 710,
+"Width": 319,
+"Height": 14
+},
+{
+"Text": "Harvest Brew",
+"X": 622,
+"Y": 767,
+"Width": 213,
+"Height": 22
+},
+{
+"Text": "Item moved or removed",
+"X": 621,
+"Y": 811,
+"Width": 231,
+"Height": 14
+},
+{
+"Text": "2317 11m 575 ago (30 Nov 2026, 21:38 LJTC)",
+"X": 620,
+"Y": 842,
+"Width": 318,
+"Height": 14
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "\u2022 Reason: Thanksgivingcauldron",
+"X": 864,
+"Y": 417,
+"Width": 309,
+"Height": 16
+},
+{
+"Text": "99% condition",
+"X": 1190,
+"Y": 446,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Updated",
+"X": 1190,
+"Y": 507,
+"Width": 77,
+"Height": 18
+},
+{
+"Text": "\u2022 ThanksgivingCauldron",
+"X": 949,
+"Y": 547,
+"Width": 224,
+"Height": 18
+},
+{
+"Text": "\u2022 Reason.",
+"X": 864,
+"Y": 548,
+"Width": 88,
+"Height": 13
+},
+{
+"Text": "\u2022 Reason.",
+"X": 864,
+"Y": 680,
+"Width": 88,
+"Height": 13
+},
+{
+"Text": "\u2022 Reason.",
+"X": 864,
+"Y": 812,
+"Width": 88,
+"Height": 13
+},
+{
+"Text": "99% condition",
+"X": 1190,
+"Y": 578,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Updated",
+"X": 1190,
+"Y": 639,
+"Width": 77,
+"Height": 18
+},
+{
+"Text": "\u2022 ThanksgivingCauldron",
+"X": 949,
+"Y": 679,
+"Width": 224,
+"Height": 18
+},
+{
+"Text": "99% condition",
+"X": 1190,
+"Y": 710,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Updated",
+"X": 1190,
+"Y": 771,
+"Width": 77,
+"Height": 18
+},
+{
+"Text": "\u2022 ThanksgivingCauldron",
+"X": 949,
+"Y": 811,
+"Width": 224,
+"Height": 18
+},
+{
+"Text": "Page 15 of 24",
+"X": 889,
+"Y": 928,
+"Width": 143,
+"Height": 21
+},
+{
+"Text": "99% condition",
+"X": 1190,
+"Y": 842,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+}
+]
+},
+{
+"frame": "f0140",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Bazooka Toy Soldier",
+"X": 621,
+"Y": 434,
+"Width": 307,
+"Height": 29
+},
+{
+"Text": "Unloaded to inventory",
+"X": 621,
+"Y": 479,
+"Width": 212,
+"Height": 18
+},
+{
+"Text": "2317 16m 2s ago (30 Nov 2026, 21:35 uTC)",
+"X": 620,
+"Y": 510,
+"Width": 312,
+"Height": 14
+},
+{
+"Text": "[Dirty]",
+"X": 622,
+"Y": 565,
+"Width": 96,
+"Height": 30
+},
+{
+"Text": "Rifleman Toy Soldier",
+"X": 732,
+"Y": 565,
+"Width": 321,
+"Height": 30
+},
+{
+"Text": "Handed in for quest",
+"X": 621,
+"Y": 610,
+"Width": 178,
+"Height": 18
+},
+{
+"Text": "2317 16m ago (30 Nov 2026, 21:34 uTC)",
+"X": 620,
+"Y": 641,
+"Width": 319,
+"Height": 14
+},
+{
+"Text": "Cow Dominus",
+"X": 620,
+"Y": 696,
+"Width": 221,
+"Height": 24
+},
+{
+"Text": "Sold - Shelf Sale \u2022 Buyer: [Celebrity]",
+"X": 620,
+"Y": 742,
+"Width": 340,
+"Height": 18
+},
+{
+"Text": "Listed at $60,900 \u2022 Final offer [+76%]",
+"X": 621,
+"Y": 769,
+"Width": 348,
+"Height": 20
+},
+{
+"Text": "2317 16m 40s ago (30 Nov 2026, 21:34 LJTC)",
+"X": 620,
+"Y": 802,
+"Width": 324,
+"Height": 14
+},
+{
+"Text": "Acorn Lamps",
+"X": 619,
+"Y": 859,
+"Width": 210,
+"Height": 28
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 17 of 24",
+"X": 889,
+"Y": 928,
+"Width": 143,
+"Height": 21
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "Returned",
+"X": 1186,
+"Y": 439,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "00% condition",
+"X": 1186,
+"Y": 508,
+"Width": 115,
+"Height": 13
+},
+{
+"Text": "Handed in",
+"X": 1182,
+"Y": 571,
+"Width": 92,
+"Height": 14
+},
+{
+"Text": "64% condition",
+"X": 1190,
+"Y": 641,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$107,011.17",
+"X": 1132,
+"Y": 693,
+"Width": 168,
+"Height": 33
+},
+{
+"Text": "53% condition",
+"X": 1191,
+"Y": 802,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$2,169.53",
+"X": 1156,
+"Y": 854,
+"Width": 144,
+"Height": 33
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+}
+]
+},
+{
+"frame": "f0141",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 428,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 18m 185 ago (30 Nov 2026, 21:32 uTC)",
+"X": 620,
+"Y": 459,
+"Width": 319,
+"Height": 14
+},
+{
+"Text": "Crossbow Turret",
+"X": 620,
+"Y": 515,
+"Width": 260,
+"Height": 23
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 560,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 18m 185 ago (30 Nov 2026, 21:32 uTC)",
+"X": 620,
+"Y": 591,
+"Width": 319,
+"Height": 14
+},
+{
+"Text": "Crossbow Turret",
+"X": 620,
+"Y": 647,
+"Width": 260,
+"Height": 23
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 692,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 18m 185 ago (30 Nov 2026, 21:32 uTC)",
+"X": 620,
+"Y": 723,
+"Width": 319,
+"Height": 14
+},
+{
+"Text": "[Dirty]",
+"X": 621,
+"Y": 779,
+"Width": 93,
+"Height": 29
+},
+{
+"Text": "Engine Order Telegraph",
+"X": 726,
+"Y": 779,
+"Width": 354,
+"Height": 29
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 824,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 18m 185 ago (30 Nov 2026, 21:32 uTC)",
+"X": 620,
+"Y": 855,
+"Width": 319,
+"Height": 14
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "61% condition",
+"X": 1194,
+"Y": 459,
+"Width": 106,
+"Height": 11
+},
+{
+"Text": "$2,694.68",
+"X": 1143,
+"Y": 511,
+"Width": 157,
+"Height": 33
+},
+{
+"Text": "57% condition",
+"X": 1191,
+"Y": 591,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$2,629.59",
+"X": 1149,
+"Y": 643,
+"Width": 151,
+"Height": 33
+},
+{
+"Text": "52% condition",
+"X": 1191,
+"Y": 723,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$442.87",
+"X": 1168,
+"Y": 775,
+"Width": 132,
+"Height": 32
+},
+{
+"Text": "87% condition",
+"X": 1190,
+"Y": 855,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 17 of 24",
+"X": 889,
+"Y": 928,
+"Width": 143,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0142",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Military Camo Case",
+"X": 622,
+"Y": 446,
+"Width": 304,
+"Height": 30
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 492,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 18m 20s ago (30 Nov 2026, 21:32 uTC)",
+"X": 620,
+"Y": 523,
+"Width": 322,
+"Height": 14
+},
+{
+"Text": "First Harvest Painting",
+"X": 621,
+"Y": 579,
+"Width": 334,
+"Height": 29
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 624,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 18m 20s ago (30 Nov 2026, 21:32 uTC)",
+"X": 620,
+"Y": 655,
+"Width": 322,
+"Height": 14
+},
+{
+"Text": "Heavy General-Purpose Bomb",
+"X": 621,
+"Y": 712,
+"Width": 448,
+"Height": 28
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 756,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 18m 20s ago (30 Nov 2026, 21:32 uTC)",
+"X": 620,
+"Y": 787,
+"Width": 322,
+"Height": 14
+},
+{
+"Text": "Military Camo Case",
+"X": 622,
+"Y": 842,
+"Width": 304,
+"Height": 30
+},
+{
+"Text": "Sold - 01 lick Sell",
+"X": 620,
+"Y": 887,
+"Width": 153,
+"Height": 12
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 18 of 24",
+"X": 889,
+"Y": 928,
+"Width": 144,
+"Height": 21
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "$464.98",
+"X": 1167,
+"Y": 443,
+"Width": 133,
+"Height": 32
+},
+{
+"Text": "54% condition",
+"X": 1189,
+"Y": 523,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$590.40",
+"X": 1170,
+"Y": 575,
+"Width": 129,
+"Height": 32
+},
+{
+"Text": "83% condition",
+"X": 1190,
+"Y": 655,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$2,865.12",
+"X": 1154,
+"Y": 707,
+"Width": 146,
+"Height": 33
+},
+{
+"Text": "78% condition",
+"X": 1190,
+"Y": 787,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$583.20",
+"X": 1173,
+"Y": 839,
+"Width": 126,
+"Height": 32
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+}
+]
+},
+{
+"frame": "f0143",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 418,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 18m 235 ago (30 Nov 2026, 21:32 uTC)",
+"X": 620,
+"Y": 449,
+"Width": 321,
+"Height": 14
+},
+{
+"Text": "[Dirty]",
+"X": 622,
+"Y": 504,
+"Width": 96,
+"Height": 30
+},
+{
+"Text": "Crossbow Turret",
+"X": 730,
+"Y": 505,
+"Width": 260,
+"Height": 23
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 550,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 23m IOS ago (30 Nov 2026, 21:28 LJTC)",
+"X": 620,
+"Y": 581,
+"Width": 322,
+"Height": 14
+},
+{
+"Text": "Military Desert Cruiser",
+"X": 621,
+"Y": 638,
+"Width": 346,
+"Height": 29
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 682,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 23m IOS ago (30 Nov 2026, 21:28 LJTC)",
+"X": 620,
+"Y": 713,
+"Width": 322,
+"Height": 14
+},
+{
+"Text": "Barbed Wire",
+"X": 622,
+"Y": 768,
+"Width": 198,
+"Height": 24
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 814,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 23m IOS ago (30 Nov 2026, 21:28 LJTC)",
+"X": 620,
+"Y": 845,
+"Width": 322,
+"Height": 14
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 18 of 24",
+"X": 889,
+"Y": 928,
+"Width": 144,
+"Height": 21
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "77% condition",
+"X": 1192,
+"Y": 449,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "$3,345.36",
+"X": 1146,
+"Y": 501,
+"Width": 154,
+"Height": 33
+},
+{
+"Text": "87% condition",
+"X": 1190,
+"Y": 581,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$44,617.87",
+"X": 1127,
+"Y": 633,
+"Width": 173,
+"Height": 33
+},
+{
+"Text": "98% condition",
+"X": 1190,
+"Y": 713,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$855.97",
+"X": 1175,
+"Y": 765,
+"Width": 125,
+"Height": 32
+},
+{
+"Text": "87% condition",
+"X": 1190,
+"Y": 845,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+}
+]
+},
+{
+"frame": "f0144",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Flame Thrower",
+"X": 622,
+"Y": 447,
+"Width": 235,
+"Height": 23
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 492,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 27m 365 ago (30 Nov 2026, 21:23 LJTC)",
+"X": 620,
+"Y": 523,
+"Width": 324,
+"Height": 14
+},
+{
+"Text": "[Dirty]",
+"X": 621,
+"Y": 579,
+"Width": 93,
+"Height": 29
+},
+{
+"Text": "Engine Order Telegraph",
+"X": 726,
+"Y": 579,
+"Width": 354,
+"Height": 29
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 624,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 27m 365 ago (30 Nov 2026, 21:23 LJTC)",
+"X": 620,
+"Y": 655,
+"Width": 324,
+"Height": 14
+},
+{
+"Text": "Compact Missile",
+"X": 620,
+"Y": 710,
+"Width": 260,
+"Height": 30
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 756,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 27m 365 ago (30 Nov 2026, 21:23 LJTC)",
+"X": 620,
+"Y": 787,
+"Width": 324,
+"Height": 14
+},
+{
+"Text": "[Dirty]",
+"X": 622,
+"Y": 842,
+"Width": 96,
+"Height": 30
+},
+{
+"Text": "Gun Rack",
+"X": 730,
+"Y": 843,
+"Width": 152,
+"Height": 23
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "$7,531.34",
+"X": 1155,
+"Y": 443,
+"Width": 146,
+"Height": 33
+},
+{
+"Text": "74% condition",
+"X": 1192,
+"Y": 523,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "$416.62",
+"X": 1179,
+"Y": 575,
+"Width": 121,
+"Height": 32
+},
+{
+"Text": "77% condition",
+"X": 1192,
+"Y": 655,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "$591.73",
+"X": 1183,
+"Y": 707,
+"Width": 117,
+"Height": 32
+},
+{
+"Text": "84% condition",
+"X": 1190,
+"Y": 787,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$446.72",
+"X": 1169,
+"Y": 839,
+"Width": 131,
+"Height": 32
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Sold - 01 lick Sell",
+"X": 620,
+"Y": 887,
+"Width": 153,
+"Height": 12
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 19 of 24",
+"X": 889,
+"Y": 928,
+"Width": 144,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0145",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Listed at $16,564.80 \u2022 Final offer [+66%]",
+"X": 621,
+"Y": 421,
+"Width": 371,
+"Height": 20
+},
+{
+"Text": "23h 32m 495 ago (30 Nov 2026, 21:18 uTC)",
+"X": 620,
+"Y": 454,
+"Width": 323,
+"Height": 14
+},
+{
+"Text": "Silo Hatch",
+"X": 620,
+"Y": 509,
+"Width": 159,
+"Height": 24
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 555,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 35m 545 ago (30 Nov 2026, 21:15 LJTC)",
+"X": 620,
+"Y": 586,
+"Width": 321,
+"Height": 14
+},
+{
+"Text": "Gun Rack",
+"X": 620,
+"Y": 642,
+"Width": 152,
+"Height": 23
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 687,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 35m 545 ago (30 Nov 2026, 21:15 LJTC)",
+"X": 620,
+"Y": 718,
+"Width": 321,
+"Height": 14
+},
+{
+"Text": "[Corrupted] Sniper Watch Tower",
+"X": 621,
+"Y": 773,
+"Width": 458,
+"Height": 27
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 818,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 35m 545 ago (30 Nov 2026, 21:15 LJTC)",
+"X": 620,
+"Y": 849,
+"Width": 321,
+"Height": 14
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "53% condition",
+"X": 1191,
+"Y": 454,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$10,764.66",
+"X": 1130,
+"Y": 506,
+"Width": 170,
+"Height": 33
+},
+{
+"Text": "83% condition",
+"X": 1190,
+"Y": 586,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$460.65",
+"X": 1171,
+"Y": 638,
+"Width": 129,
+"Height": 32
+},
+{
+"Text": "53% condition",
+"X": 1191,
+"Y": 718,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$96,750.54",
+"X": 1125,
+"Y": 769,
+"Width": 176,
+"Height": 33
+},
+{
+"Text": "65% condition",
+"X": 1190,
+"Y": 849,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 19 of 24",
+"X": 889,
+"Y": 928,
+"Width": 144,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0146",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "[Corrupted] Compact Missile",
+"X": 622,
+"Y": 446,
+"Width": 452,
+"Height": 30
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 492,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 35m SSS ago (30 Nov 2026, 21:15 LJTC)",
+"X": 620,
+"Y": 523,
+"Width": 320,
+"Height": 14
+},
+{
+"Text": "Military Camo Case",
+"X": 622,
+"Y": 578,
+"Width": 304,
+"Height": 30
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 624,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 35m SSS ago (30 Nov 2026, 21:15 LJTC)",
+"X": 620,
+"Y": 655,
+"Width": 320,
+"Height": 14
+},
+{
+"Text": "Compact Missile",
+"X": 620,
+"Y": 710,
+"Width": 260,
+"Height": 30
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 756,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 35m SSS ago (30 Nov 2026, 21:15 LJTC)",
+"X": 620,
+"Y": 787,
+"Width": 320,
+"Height": 14
+},
+{
+"Text": "Compact Missile",
+"X": 620,
+"Y": 842,
+"Width": 260,
+"Height": 30
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "$3,121.22",
+"X": 1163,
+"Y": 443,
+"Width": 137,
+"Height": 33
+},
+{
+"Text": "54% condition",
+"X": 1189,
+"Y": 523,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$558.84",
+"X": 1171,
+"Y": 575,
+"Width": 130,
+"Height": 32
+},
+{
+"Text": "88% condition",
+"X": 1190,
+"Y": 655,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$631.74",
+"X": 1182,
+"Y": 707,
+"Width": 119,
+"Height": 32
+},
+{
+"Text": "98% condition",
+"X": 1190,
+"Y": 787,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$617.31",
+"X": 1190,
+"Y": 839,
+"Width": 108,
+"Height": 32
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Sold - 01 lick Sell",
+"X": 620,
+"Y": 887,
+"Width": 153,
+"Height": 12
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 20 of 24",
+"X": 886,
+"Y": 928,
+"Width": 150,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0147",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "2317 35m ago (30 Nov 2026, 21:15 LJTC)",
+"X": 620,
+"Y": 426,
+"Width": 321,
+"Height": 14
+},
+{
+"Text": "Army Slime",
+"X": 619,
+"Y": 481,
+"Width": 183,
+"Height": 30
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 527,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 35m ago (30 Nov 2026, 21:15 LJTC)",
+"X": 620,
+"Y": 558,
+"Width": 321,
+"Height": 14
+},
+{
+"Text": "[Silver] Military Mech Suit",
+"X": 622,
+"Y": 613,
+"Width": 402,
+"Height": 30
+},
+{
+"Text": "Sold - Shelf Sale \u2022 Buyer: [Celebrity]",
+"X": 620,
+"Y": 659,
+"Width": 340,
+"Height": 18
+},
+{
+"Text": "Listed at $1,377,324 \u2022 Final offer [+72%]",
+"X": 621,
+"Y": 686,
+"Width": 363,
+"Height": 20
+},
+{
+"Text": "2317 37m 575 ago (30 Nov 2026, 21:13 LJTC)",
+"X": 620,
+"Y": 719,
+"Width": 320,
+"Height": 14
+},
+{
+"Text": "[Sapphire]",
+"X": 622,
+"Y": 774,
+"Width": 159,
+"Height": 30
+},
+{
+"Text": "Gun Rack",
+"X": 793,
+"Y": 775,
+"Width": 152,
+"Height": 23
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 819,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 40m ss ago (30 Nov 2026, 21:11 LJTC)",
+"X": 620,
+"Y": 850,
+"Width": 310,
+"Height": 14
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 20 of 24",
+"X": 886,
+"Y": 928,
+"Width": 150,
+"Height": 21
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "89% condition",
+"X": 1190,
+"Y": 426,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$2,425.14",
+"X": 1152,
+"Y": 478,
+"Width": 149,
+"Height": 33
+},
+{
+"Text": "73% condition",
+"X": 1192,
+"Y": 558,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "$2,368,287.76",
+"X": 1103,
+"Y": 612,
+"Width": 198,
+"Height": 30
+},
+{
+"Text": "2 Star 68% condition",
+"X": 1126,
+"Y": 719,
+"Width": 174,
+"Height": 11
+},
+{
+"Text": "$30,521.02",
+"X": 1134,
+"Y": 771,
+"Width": 166,
+"Height": 33
+},
+{
+"Text": "60% condition",
+"X": 1190,
+"Y": 850,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+}
+]
+},
+{
+"frame": "f0148",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Army snme",
+"X": 619,
+"Y": 417,
+"Width": 183,
+"Height": 25
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 457,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 36m 4s ago (30 Nov 2026, 21:15 LJTC)",
+"X": 620,
+"Y": 488,
+"Width": 313,
+"Height": 14
+},
+{
+"Text": "[Silver] Military Mech Suit",
+"X": 622,
+"Y": 543,
+"Width": 402,
+"Height": 30
+},
+{
+"Text": "Sold - Shelf Sale \u2022 Buyer: [Celebrity]",
+"X": 620,
+"Y": 589,
+"Width": 340,
+"Height": 18
+},
+{
+"Text": "Listed at $1,377,324 \u2022 Final offer [+72%]",
+"X": 621,
+"Y": 616,
+"Width": 363,
+"Height": 20
+},
+{
+"Text": "2317 38m 3s ago (30 Nov 2026, 21:13 LJTC)",
+"X": 620,
+"Y": 649,
+"Width": 312,
+"Height": 14
+},
+{
+"Text": "[Sapphire]",
+"X": 622,
+"Y": 704,
+"Width": 159,
+"Height": 30
+},
+{
+"Text": "Gun Rack",
+"X": 793,
+"Y": 705,
+"Width": 152,
+"Height": 23
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 750,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 40m Ils ago (30 Nov 2026, 21:11 uTC)",
+"X": 620,
+"Y": 781,
+"Width": 313,
+"Height": 14
+},
+{
+"Text": "Gun Rack",
+"X": 620,
+"Y": 837,
+"Width": 152,
+"Height": 23
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 882,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "$2,425.14",
+"X": 1152,
+"Y": 417,
+"Width": 149,
+"Height": 25
+},
+{
+"Text": "73% condition",
+"X": 1192,
+"Y": 488,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "$2,368,287.76",
+"X": 1103,
+"Y": 542,
+"Width": 198,
+"Height": 30
+},
+{
+"Text": "2 Star 68% condition",
+"X": 1126,
+"Y": 649,
+"Width": 174,
+"Height": 11
+},
+{
+"Text": "$30,521.02",
+"X": 1134,
+"Y": 701,
+"Width": 166,
+"Height": 33
+},
+{
+"Text": "60% condition",
+"X": 1190,
+"Y": 781,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$585.51",
+"X": 1183,
+"Y": 833,
+"Width": 115,
+"Height": 32
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Page 20 of 24",
+"X": 886,
+"Y": 928,
+"Width": 150,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0149",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 428,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 36m ss ago (30 Nov 2026, 21:15 LJTC)",
+"X": 620,
+"Y": 459,
+"Width": 312,
+"Height": 14
+},
+{
+"Text": "[Silver] Military Mech Suit",
+"X": 622,
+"Y": 514,
+"Width": 402,
+"Height": 30
+},
+{
+"Text": "Sold - Shelf Sale \u2022 Buyer: [Celebrity]",
+"X": 620,
+"Y": 560,
+"Width": 340,
+"Height": 18
+},
+{
+"Text": "Listed at $1,377,324 \u2022 Final offer [+72%]",
+"X": 621,
+"Y": 587,
+"Width": 363,
+"Height": 20
+},
+{
+"Text": "2317 38m 4s ago (30 Nov 2026, 21:13 LJTC)",
+"X": 620,
+"Y": 620,
+"Width": 313,
+"Height": 14
+},
+{
+"Text": "[Sapphire]",
+"X": 622,
+"Y": 675,
+"Width": 159,
+"Height": 30
+},
+{
+"Text": "Gun Rack",
+"X": 793,
+"Y": 676,
+"Width": 152,
+"Height": 23
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 721,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 40m 125 ago (30 Nov 2026, 21:11 LJTC)",
+"X": 620,
+"Y": 752,
+"Width": 316,
+"Height": 14
+},
+{
+"Text": "Gun Rack",
+"X": 620,
+"Y": 808,
+"Width": 152,
+"Height": 23
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 853,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 40m 125 ago (30 Nov 2026, 21:11 LJTC)",
+"X": 620,
+"Y": 884,
+"Width": 316,
+"Height": 14
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 20 of 24",
+"X": 886,
+"Y": 928,
+"Width": 150,
+"Height": 21
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "73% condition",
+"X": 1192,
+"Y": 459,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "$2,368,287.76",
+"X": 1103,
+"Y": 513,
+"Width": 198,
+"Height": 30
+},
+{
+"Text": "2 Star 68% condition",
+"X": 1126,
+"Y": 620,
+"Width": 174,
+"Height": 11
+},
+{
+"Text": "$30,521.02",
+"X": 1134,
+"Y": 672,
+"Width": 166,
+"Height": 33
+},
+{
+"Text": "60% condition",
+"X": 1190,
+"Y": 752,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$585.51",
+"X": 1183,
+"Y": 804,
+"Width": 115,
+"Height": 32
+},
+{
+"Text": "93% condition",
+"X": 1192,
+"Y": 884,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+}
+]
+},
+{
+"frame": "f0150",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Gun Rack",
+"X": 620,
+"Y": 461,
+"Width": 152,
+"Height": 23
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 506,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 40m 175 ago (30 Nov 2026, 21:11 LJTC)",
+"X": 620,
+"Y": 537,
+"Width": 316,
+"Height": 14
+},
+{
+"Text": "Flame Thrower",
+"X": 622,
+"Y": 593,
+"Width": 235,
+"Height": 23
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 638,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 40m 175 ago (30 Nov 2026, 21:11 uTC)",
+"X": 620,
+"Y": 669,
+"Width": 316,
+"Height": 14
+},
+{
+"Text": "[Rainbow] [Dirty] Tetrapod",
+"X": 622,
+"Y": 724,
+"Width": 417,
+"Height": 30
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 770,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 40m 175 ago (30 Nov 2026, 21:11 LJTC)",
+"X": 620,
+"Y": 801,
+"Width": 316,
+"Height": 14
+},
+{
+"Text": "Missile Launcher",
+"X": 622,
+"Y": 856,
+"Width": 262,
+"Height": 24
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "$565.43",
+"X": 1175,
+"Y": 457,
+"Width": 125,
+"Height": 32
+},
+{
+"Text": "86% condition",
+"X": 1190,
+"Y": 537,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$7,898.55",
+"X": 1147,
+"Y": 589,
+"Width": 153,
+"Height": 33
+},
+{
+"Text": "80% condition",
+"X": 1190,
+"Y": 669,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$57,480.34",
+"X": 1123,
+"Y": 721,
+"Width": 178,
+"Height": 33
+},
+{
+"Text": "69% condition",
+"X": 1190,
+"Y": 801,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$2,866.29",
+"X": 1144,
+"Y": 853,
+"Width": 156,
+"Height": 33
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 20 of 24",
+"X": 886,
+"Y": 928,
+"Width": 150,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0151",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "600 actions",
+"X": 1085,
+"Y": 384,
+"Width": 81,
+"Height": 11
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 446,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 40m 21s ago (30 Nov 2026, 21:11 uTC)",
+"X": 620,
+"Y": 477,
+"Width": 316,
+"Height": 14
+},
+{
+"Text": "Compact Missile",
+"X": 620,
+"Y": 532,
+"Width": 260,
+"Height": 30
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 578,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 40m 21s ago (30 Nov 2026, 21:11 LJTC)",
+"X": 620,
+"Y": 609,
+"Width": 316,
+"Height": 14
+},
+{
+"Text": "Missile Launcher",
+"X": 622,
+"Y": 664,
+"Width": 262,
+"Height": 24
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 710,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 40m 21s ago (30 Nov 2026, 21:11 uTC)",
+"X": 620,
+"Y": 741,
+"Width": 316,
+"Height": 14
+},
+{
+"Text": "Missile Launcher",
+"X": 622,
+"Y": 796,
+"Width": 262,
+"Height": 24
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 842,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 40m 21s ago (30 Nov 2026, 21:11 LJTC)",
+"X": 620,
+"Y": 873,
+"Width": 316,
+"Height": 14
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "sold",
+"X": 1187,
+"Y": 384,
+"Width": 29,
+"Height": 11
+},
+{
+"Text": "88% condition",
+"X": 1190,
+"Y": 477,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$507.10",
+"X": 1180,
+"Y": 529,
+"Width": 119,
+"Height": 32
+},
+{
+"Text": "51% condition",
+"X": 1193,
+"Y": 609,
+"Width": 106,
+"Height": 11
+},
+{
+"Text": "$2,679.86",
+"X": 1145,
+"Y": 661,
+"Width": 155,
+"Height": 33
+},
+{
+"Text": "80% condition",
+"X": 1190,
+"Y": 741,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$2,446.83",
+"X": 1141,
+"Y": 793,
+"Width": 159,
+"Height": 33
+},
+{
+"Text": "60% condition",
+"X": 1190,
+"Y": 873,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 21 of 24",
+"X": 889,
+"Y": 928,
+"Width": 143,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0152",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "2317 40m 225 ago (30 Nov 2026, 21:11 uTC)",
+"X": 620,
+"Y": 427,
+"Width": 319,
+"Height": 14
+},
+{
+"Text": "Military Camo Case",
+"X": 622,
+"Y": 482,
+"Width": 304,
+"Height": 30
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 528,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 40m 225 ago (30 Nov 2026, 21:11 uTC)",
+"X": 620,
+"Y": 559,
+"Width": 319,
+"Height": 14
+},
+{
+"Text": "Crossbow Turret",
+"X": 620,
+"Y": 615,
+"Width": 260,
+"Height": 23
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 660,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 40m 225 ago (30 Nov 2026, 21:11 uTC)",
+"X": 620,
+"Y": 691,
+"Width": 319,
+"Height": 14
+},
+{
+"Text": "Crossbow Turret",
+"X": 620,
+"Y": 747,
+"Width": 260,
+"Height": 23
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 792,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 40m 225 ago (30 Nov 2026, 21:11 uTC)",
+"X": 620,
+"Y": 823,
+"Width": 319,
+"Height": 14
+},
+{
+"Text": "Crossbow Turret",
+"X": 620,
+"Y": 879,
+"Width": 259,
+"Height": 20
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "60% condition",
+"X": 1190,
+"Y": 427,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$488.01",
+"X": 1174,
+"Y": 479,
+"Width": 124,
+"Height": 32
+},
+{
+"Text": "59% condition",
+"X": 1189,
+"Y": 559,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$3,222.51",
+"X": 1157,
+"Y": 611,
+"Width": 141,
+"Height": 33
+},
+{
+"Text": "93% condition",
+"X": 1192,
+"Y": 691,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "$2,811.40",
+"X": 1155,
+"Y": 743,
+"Width": 144,
+"Height": 33
+},
+{
+"Text": "62% condition",
+"X": 1190,
+"Y": 823,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "0-917.50",
+"X": 1155,
+"Y": 875,
+"Width": 144,
+"Height": 24
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 21 of 24",
+"X": 889,
+"Y": 928,
+"Width": 143,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0153",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 439,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 40m 235 ago (30 Nov 2026, 21:11 uTC)",
+"X": 620,
+"Y": 470,
+"Width": 319,
+"Height": 14
+},
+{
+"Text": "Crossbow Turret",
+"X": 620,
+"Y": 526,
+"Width": 260,
+"Height": 23
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 571,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 40m 235 ago (30 Nov 2026, 21:11 uTC)",
+"X": 620,
+"Y": 602,
+"Width": 319,
+"Height": 14
+},
+{
+"Text": "Crossbow Turret",
+"X": 620,
+"Y": 658,
+"Width": 260,
+"Height": 23
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 702,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 40m 235 ago (30 Nov 2026, 21:11 uTC)",
+"X": 620,
+"Y": 733,
+"Width": 319,
+"Height": 14
+},
+{
+"Text": "Crossbow Turret",
+"X": 620,
+"Y": 789,
+"Width": 260,
+"Height": 23
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 834,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 40m 235 ago (30 Nov 2026, 21:11 uTC)",
+"X": 620,
+"Y": 865,
+"Width": 319,
+"Height": 14
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "59% condition",
+"X": 1189,
+"Y": 470,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$3,222.51",
+"X": 1157,
+"Y": 522,
+"Width": 141,
+"Height": 33
+},
+{
+"Text": "93% condition",
+"X": 1192,
+"Y": 602,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "$2,811.40",
+"X": 1155,
+"Y": 654,
+"Width": 144,
+"Height": 33
+},
+{
+"Text": "62% condition",
+"X": 1190,
+"Y": 733,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$2,917.50",
+"X": 1155,
+"Y": 785,
+"Width": 144,
+"Height": 33
+},
+{
+"Text": "70% condition",
+"X": 1190,
+"Y": 865,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 21 of 24",
+"X": 889,
+"Y": 928,
+"Width": 143,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0154",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "2317 40m 24s ago (30 Nov 2026, 21:11 LJTC)",
+"X": 620,
+"Y": 423,
+"Width": 320,
+"Height": 14
+},
+{
+"Text": "[Dirty]",
+"X": 622,
+"Y": 478,
+"Width": 96,
+"Height": 30
+},
+{
+"Text": "Corn Rug",
+"X": 730,
+"Y": 480,
+"Width": 146,
+"Height": 28
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 523,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 40m 24s ago (30 Nov 2026, 21:11 uTC)",
+"X": 620,
+"Y": 554,
+"Width": 320,
+"Height": 14
+},
+{
+"Text": "Infantry Truck",
+"X": 622,
+"Y": 610,
+"Width": 223,
+"Height": 29
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 655,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 40m 24s ago (30 Nov 2026, 21:11 uTC)",
+"X": 620,
+"Y": 686,
+"Width": 320,
+"Height": 14
+},
+{
+"Text": "[Dirty]",
+"X": 622,
+"Y": 741,
+"Width": 96,
+"Height": 30
+},
+{
+"Text": "Artillery",
+"X": 729,
+"Y": 741,
+"Width": 128,
+"Height": 30
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 787,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 40m 24s ago (30 Nov 2026, 21:11 uTC)",
+"X": 620,
+"Y": 818,
+"Width": 320,
+"Height": 14
+},
+{
+"Text": "Missile Launcher",
+"X": 622,
+"Y": 873,
+"Width": 262,
+"Height": 24
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "70% condition",
+"X": 1190,
+"Y": 423,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$366.91",
+"X": 1181,
+"Y": 475,
+"Width": 117,
+"Height": 32
+},
+{
+"Text": "86% condition",
+"X": 1190,
+"Y": 554,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$24,159.26",
+"X": 1132,
+"Y": 606,
+"Width": 168,
+"Height": 33
+},
+{
+"Text": "51% condition",
+"X": 1193,
+"Y": 686,
+"Width": 106,
+"Height": 11
+},
+{
+"Text": "$15,236.84",
+"X": 1130,
+"Y": 738,
+"Width": 171,
+"Height": 33
+},
+{
+"Text": "62% condition",
+"X": 1190,
+"Y": 818,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$2.551.70",
+"X": 1155,
+"Y": 870,
+"Width": 144,
+"Height": 29
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 21 of 24",
+"X": 889,
+"Y": 928,
+"Width": 143,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0155",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Missile Launcher",
+"X": 622,
+"Y": 417,
+"Width": 262,
+"Height": 21
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 460,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 40m 255 ago (30 Nov 2026, 21:11 uTC)",
+"X": 620,
+"Y": 491,
+"Width": 319,
+"Height": 14
+},
+{
+"Text": "[Corrupted] Gavel Trophy",
+"X": 622,
+"Y": 547,
+"Width": 398,
+"Height": 29
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 592,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 40m 255 ago (30 Nov 2026, 21:11 uTC)",
+"X": 620,
+"Y": 623,
+"Width": 319,
+"Height": 14
+},
+{
+"Text": "Military Camo Case",
+"X": 622,
+"Y": 678,
+"Width": 304,
+"Height": 30
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 724,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 46m 51s ago (30 Nov 2026, 21:05 LJTC)",
+"X": 620,
+"Y": 755,
+"Width": 323,
+"Height": 14
+},
+{
+"Text": "[Dirty]",
+"X": 622,
+"Y": 810,
+"Width": 96,
+"Height": 30
+},
+{
+"Text": "Silo Hatch",
+"X": 730,
+"Y": 810,
+"Width": 159,
+"Height": 24
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 856,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 46m aao (30 Nov 2026. 21:05 UTC)",
+"X": 620,
+"Y": 887,
+"Width": 323,
+"Height": 12
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "$2,551.70",
+"X": 1155,
+"Y": 417,
+"Width": 144,
+"Height": 27
+},
+{
+"Text": "69% condition",
+"X": 1190,
+"Y": 491,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$188.43",
+"X": 1178,
+"Y": 543,
+"Width": 122,
+"Height": 32
+},
+{
+"Text": "72% condition",
+"X": 1192,
+"Y": 623,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "$696.94",
+"X": 1171,
+"Y": 675,
+"Width": 130,
+"Height": 32
+},
+{
+"Text": "77% condition",
+"X": 1192,
+"Y": 755,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "$11,172.49",
+"X": 1146,
+"Y": 807,
+"Width": 154,
+"Height": 33
+},
+{
+"Text": "79% condition",
+"X": 1190,
+"Y": 887,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 21 of 24",
+"X": 889,
+"Y": 928,
+"Width": 143,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0156",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Military Camo Case",
+"X": 622,
+"Y": 458,
+"Width": 304,
+"Height": 30
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 504,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 46m 525 ago (30 Nov 2026, 21:05 LJTC)",
+"X": 620,
+"Y": 535,
+"Width": 326,
+"Height": 14
+},
+{
+"Text": "[Dirty]",
+"X": 622,
+"Y": 590,
+"Width": 96,
+"Height": 30
+},
+{
+"Text": "Compact Missile",
+"X": 730,
+"Y": 590,
+"Width": 260,
+"Height": 30
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 635,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 46m 525 ago (30 Nov 2026, 21:05 LJTC)",
+"X": 620,
+"Y": 666,
+"Width": 326,
+"Height": 14
+},
+{
+"Text": "[Radioactive] Fish Tank",
+"X": 622,
+"Y": 721,
+"Width": 367,
+"Height": 30
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 767,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 46m 525 ago (30 Nov 2026, 21:05 LJTC)",
+"X": 620,
+"Y": 798,
+"Width": 326,
+"Height": 14
+},
+{
+"Text": "Rifleman Toy Soldier",
+"X": 622,
+"Y": 853,
+"Width": 321,
+"Height": 30
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "$696.94",
+"X": 1171,
+"Y": 455,
+"Width": 130,
+"Height": 32
+},
+{
+"Text": "77% condition",
+"X": 1192,
+"Y": 535,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "$573.25",
+"X": 1177,
+"Y": 587,
+"Width": 123,
+"Height": 32
+},
+{
+"Text": "71% condition",
+"X": 1194,
+"Y": 666,
+"Width": 105,
+"Height": 11
+},
+{
+"Text": "$10,494.21",
+"X": 1134,
+"Y": 718,
+"Width": 164,
+"Height": 33
+},
+{
+"Text": "62% condition",
+"X": 1190,
+"Y": 798,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$613.25",
+"X": 1183,
+"Y": 850,
+"Width": 117,
+"Height": 32
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 21 of 24",
+"X": 889,
+"Y": 928,
+"Width": 143,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0157",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 446,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 46m 575 ago (30 Nov 2026, 21:05 LJTC)",
+"X": 620,
+"Y": 477,
+"Width": 326,
+"Height": 14
+},
+{
+"Text": "[Tiny]",
+"X": 622,
+"Y": 532,
+"Width": 84,
+"Height": 30
+},
+{
+"Text": "Tetrapod",
+"X": 718,
+"Y": 533,
+"Width": 139,
+"Height": 29
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 578,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 46m 575 ago (30 Nov 2026, 21:05 LJTC)",
+"X": 620,
+"Y": 609,
+"Width": 326,
+"Height": 14
+},
+{
+"Text": "[Corrupted] Gavel Trophy",
+"X": 622,
+"Y": 665,
+"Width": 398,
+"Height": 29
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 710,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 46m 575 ago (30 Nov 2026, 21:05 LJTC)",
+"X": 620,
+"Y": 741,
+"Width": 326,
+"Height": 14
+},
+{
+"Text": "[Dirty]",
+"X": 622,
+"Y": 796,
+"Width": 96,
+"Height": 30
+},
+{
+"Text": "Army Slime",
+"X": 729,
+"Y": 796,
+"Width": 183,
+"Height": 30
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 842,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 46m 575 ago (30 Nov 2026, 21:05 LJTC)",
+"X": 620,
+"Y": 873,
+"Width": 326,
+"Height": 14
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "85% condition",
+"X": 1190,
+"Y": 477,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$1,974.57",
+"X": 1153,
+"Y": 529,
+"Width": 147,
+"Height": 33
+},
+{
+"Text": "83% condition",
+"X": 1190,
+"Y": 609,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$254.86",
+"X": 1171,
+"Y": 661,
+"Width": 129,
+"Height": 32
+},
+{
+"Text": "78% condition",
+"X": 1190,
+"Y": 741,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "$2,503.56",
+"X": 1149,
+"Y": 793,
+"Width": 151,
+"Height": 33
+},
+{
+"Text": "68% condition",
+"X": 1190,
+"Y": 873,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 22 of 24",
+"X": 887,
+"Y": 928,
+"Width": 148,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0158",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Whipped Cream",
+"X": 620,
+"Y": 465,
+"Width": 257,
+"Height": 30
+},
+{
+"Text": "Item moved or removed \u2022 Reason: TurkeyFeast",
+"X": 621,
+"Y": 511,
+"Width": 451,
+"Height": 18
+},
+{
+"Text": "2317 55m Ils ago (30 Nov 2026, 20:56 LJTC)",
+"X": 620,
+"Y": 542,
+"Width": 322,
+"Height": 14
+},
+{
+"Text": "Whipped Cream",
+"X": 620,
+"Y": 597,
+"Width": 257,
+"Height": 30
+},
+{
+"Text": "Item moved or removed \u2022 Reason: TurkeyFeast",
+"X": 621,
+"Y": 643,
+"Width": 451,
+"Height": 18
+},
+{
+"Text": "2317 55m Ils ago (30 Nov 2026, 20:56 LJTC)",
+"X": 620,
+"Y": 674,
+"Width": 322,
+"Height": 14
+},
+{
+"Text": "Whipped Cream",
+"X": 620,
+"Y": 729,
+"Width": 257,
+"Height": 30
+},
+{
+"Text": "Item moved or removed \u2022 Reason: TurkeyFeast",
+"X": 621,
+"Y": 775,
+"Width": 451,
+"Height": 18
+},
+{
+"Text": "2317 55m Ils ago (30 Nov 2026, 20:56 LJTC)",
+"X": 620,
+"Y": 806,
+"Width": 322,
+"Height": 14
+},
+{
+"Text": "Whipped Cream",
+"X": 620,
+"Y": 861,
+"Width": 257,
+"Height": 30
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "Updated",
+"X": 1190,
+"Y": 471,
+"Width": 77,
+"Height": 18
+},
+{
+"Text": "99% condition",
+"X": 1190,
+"Y": 542,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Updated",
+"X": 1190,
+"Y": 603,
+"Width": 77,
+"Height": 18
+},
+{
+"Text": "99% condition",
+"X": 1190,
+"Y": 674,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Updated",
+"X": 1190,
+"Y": 735,
+"Width": 77,
+"Height": 18
+},
+{
+"Text": "99% condition",
+"X": 1190,
+"Y": 806,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Updated",
+"X": 1190,
+"Y": 867,
+"Width": 77,
+"Height": 18
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 23 of 24",
+"X": 887,
+"Y": 928,
+"Width": 148,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0159",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Whipped Cream",
+"X": 620,
+"Y": 427,
+"Width": 257,
+"Height": 30
+},
+{
+"Text": "Item moved or removed \u2022 Reason: TurkeyFeast",
+"X": 621,
+"Y": 473,
+"Width": 451,
+"Height": 18
+},
+{
+"Text": "2317 55m 125 ago (30 Nov 2026, 20:56 LJTC)",
+"X": 620,
+"Y": 504,
+"Width": 325,
+"Height": 14
+},
+{
+"Text": "Steamed Corn with Butter",
+"X": 620,
+"Y": 559,
+"Width": 416,
+"Height": 24
+},
+{
+"Text": "Item moved or removed \u2022 Reason: TurkeyFeast",
+"X": 621,
+"Y": 605,
+"Width": 451,
+"Height": 18
+},
+{
+"Text": "2317 55m 125 ago (30 Nov 2026, 20:56 LJTC)",
+"X": 620,
+"Y": 636,
+"Width": 325,
+"Height": 14
+},
+{
+"Text": "Steamed Corn with Butter",
+"X": 620,
+"Y": 691,
+"Width": 416,
+"Height": 24
+},
+{
+"Text": "Item moved or removed \u2022 Reason: TurkeyFeast",
+"X": 621,
+"Y": 736,
+"Width": 451,
+"Height": 18
+},
+{
+"Text": "2317 55m 125 ago (30 Nov 2026, 20:56 LJTC)",
+"X": 620,
+"Y": 767,
+"Width": 325,
+"Height": 14
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "Updated",
+"X": 1190,
+"Y": 433,
+"Width": 77,
+"Height": 18
+},
+{
+"Text": "99% condition",
+"X": 1190,
+"Y": 504,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Updated",
+"X": 1190,
+"Y": 565,
+"Width": 77,
+"Height": 18
+},
+{
+"Text": "99% condition",
+"X": 1190,
+"Y": 636,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Updated",
+"X": 1190,
+"Y": 697,
+"Width": 77,
+"Height": 18
+},
+{
+"Text": "99% condition",
+"X": 1190,
+"Y": 767,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Used",
+"X": 1206,
+"Y": 828,
+"Width": 44,
+"Height": 14
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Sapphire",
+"X": 620,
+"Y": 822,
+"Width": 141,
+"Height": 30
+},
+{
+"Text": "Used in mixing cauldron",
+"X": 621,
+"Y": 868,
+"Width": 231,
+"Height": 18
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 23 of 24",
+"X": 887,
+"Y": 928,
+"Width": 148,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0160",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "2317 55m ago (30 Nov 2026, 20:56 LJTC)",
+"X": 620,
+"Y": 419,
+"Width": 328,
+"Height": 14
+},
+{
+"Text": "Sapphire",
+"X": 620,
+"Y": 474,
+"Width": 141,
+"Height": 30
+},
+{
+"Text": "Used in mixing cauldron",
+"X": 621,
+"Y": 519,
+"Width": 231,
+"Height": 18
+},
+{
+"Text": "2317 55m ago (30 Nov 2026, 20:56 LJTC)",
+"X": 620,
+"Y": 550,
+"Width": 328,
+"Height": 14
+},
+{
+"Text": "Sapphire",
+"X": 620,
+"Y": 605,
+"Width": 141,
+"Height": 30
+},
+{
+"Text": "Used in mixing cauldron",
+"X": 621,
+"Y": 651,
+"Width": 231,
+"Height": 18
+},
+{
+"Text": "2317 55m ago (30 Nov 2026, 20:56 LJTC)",
+"X": 620,
+"Y": 682,
+"Width": 328,
+"Height": 14
+},
+{
+"Text": "Tactical Vest",
+"X": 620,
+"Y": 737,
+"Width": 200,
+"Height": 24
+},
+{
+"Text": "Sold - Shelf Sale \u2022 Buyer: [Celebrity]",
+"X": 620,
+"Y": 783,
+"Width": 340,
+"Height": 18
+},
+{
+"Text": "Listed at $12,268.80 \u2022 Final offer [+71%]",
+"X": 621,
+"Y": 810,
+"Width": 364,
+"Height": 20
+},
+{
+"Text": "2317 59m os ago (30 Nov 2026, 20:53 LJTC)",
+"X": 620,
+"Y": 843,
+"Width": 320,
+"Height": 14
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "99% condition",
+"X": 1190,
+"Y": 419,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Used",
+"X": 1206,
+"Y": 480,
+"Width": 44,
+"Height": 14
+},
+{
+"Text": "99% condition",
+"X": 1190,
+"Y": 550,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "Used",
+"X": 1206,
+"Y": 611,
+"Width": 44,
+"Height": 14
+},
+{
+"Text": "99% condition",
+"X": 1190,
+"Y": 682,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$20,996.94",
+"X": 1123,
+"Y": 734,
+"Width": 178,
+"Height": 33
+},
+{
+"Text": "66% condition",
+"X": 1190,
+"Y": 843,
+"Width": 109,
+"Height": 11
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 23 of 24",
+"X": 887,
+"Y": 928,
+"Width": 148,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0161",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "Chicken Egg",
+"X": 620,
+"Y": 417,
+"Width": 193,
+"Height": 29
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 461,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 59m 195 ago (30 Nov 2026, 20:52 LJTC)",
+"X": 620,
+"Y": 492,
+"Width": 326,
+"Height": 14
+},
+{
+"Text": "Capybara",
+"X": 620,
+"Y": 548,
+"Width": 147,
+"Height": 29
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 593,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "2317 59m 195 ago (30 Nov 2026, 20:52 LJTC)",
+"X": 620,
+"Y": 624,
+"Width": 326,
+"Height": 14
+},
+{
+"Text": "[Dirty]",
+"X": 621,
+"Y": 681,
+"Width": 95,
+"Height": 29
+},
+{
+"Text": "Clown Fish",
+"X": 727,
+"Y": 681,
+"Width": 167,
+"Height": 23
+},
+{
+"Text": "Sold - Shelf Sale \u2022 Buyer: [Celebrity]",
+"X": 620,
+"Y": 725,
+"Width": 340,
+"Height": 18
+},
+{
+"Text": "Listed at $216.11 \u2022 Final offer [+81%]",
+"X": 621,
+"Y": 752,
+"Width": 327,
+"Height": 20
+},
+{
+"Text": "ld Oh 2m 265 ago (30 Nov 2026, 20:49 LJTC)",
+"X": 619,
+"Y": 785,
+"Width": 335,
+"Height": 14
+},
+{
+"Text": "Tesla Ground Drone",
+"X": 620,
+"Y": 842,
+"Width": 303,
+"Height": 22
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "$1.04",
+"X": 1217,
+"Y": 417,
+"Width": 84,
+"Height": 27
+},
+{
+"Text": "94% condition",
+"X": 1190,
+"Y": 492,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$222.34",
+"X": 1175,
+"Y": 544,
+"Width": 126,
+"Height": 32
+},
+{
+"Text": "59% condition",
+"X": 1189,
+"Y": 624,
+"Width": 110,
+"Height": 11
+},
+{
+"Text": "$390.23",
+"X": 1175,
+"Y": 676,
+"Width": 125,
+"Height": 32
+},
+{
+"Text": "00% condition",
+"X": 1186,
+"Y": 783,
+"Width": 115,
+"Height": 13
+},
+{
+"Text": "$19,874.56",
+"X": 1131,
+"Y": 837,
+"Width": 169,
+"Height": 33
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+},
+{
+"Text": "Sold - Ouick Sell",
+"X": 620,
+"Y": 886,
+"Width": 153,
+"Height": 13
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 24 of 24",
+"X": 886,
+"Y": 928,
+"Width": 149,
+"Height": 21
+}
+]
+},
+{
+"frame": "f0162",
+"lines": [
+{
+"Text": "Search item or action",
+"X": 614,
+"Y": 325,
+"Width": 272,
+"Height": 19
+},
+{
+"Text": "All",
+"X": 637,
+"Y": 384,
+"Width": 21,
+"Height": 12
+},
+{
+"Text": "Sales",
+"X": 737,
+"Y": 384,
+"Width": 43,
+"Height": 12
+},
+{
+"Text": "Other",
+"X": 843,
+"Y": 384,
+"Width": 46,
+"Height": 12
+},
+{
+"Text": "ld Oh 12m 3s ago (30 Nov 2026, 20:40 LJTC)",
+"X": 619,
+"Y": 434,
+"Width": 331,
+"Height": 14
+},
+{
+"Text": "Butter Fish",
+"X": 622,
+"Y": 489,
+"Width": 171,
+"Height": 24
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 535,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "ld Oh 12m 3s ago (30 Nov 2026, 20:40 LJTC)",
+"X": 619,
+"Y": 566,
+"Width": 331,
+"Height": 14
+},
+{
+"Text": "Shark Fish",
+"X": 620,
+"Y": 622,
+"Width": 158,
+"Height": 23
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 667,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "ld Oh 12m 3s ago (30 Nov 2026, 20:40 LJTC)",
+"X": 619,
+"Y": 698,
+"Width": 331,
+"Height": 14
+},
+{
+"Text": "[Silver] Cutlass Fish",
+"X": 622,
+"Y": 752,
+"Width": 303,
+"Height": 30
+},
+{
+"Text": "Sold - Quick Sell",
+"X": 620,
+"Y": 798,
+"Width": 153,
+"Height": 17
+},
+{
+"Text": "ld Oh 12m 3s ago (30 Nov 2026, 20:40 LJTC)",
+"X": 619,
+"Y": 829,
+"Width": 331,
+"Height": 14
+},
+{
+"Text": "Previous",
+"X": 655,
+"Y": 927,
+"Width": 106,
+"Height": 19
+},
+{
+"Text": "Page 24 of 24",
+"X": 886,
+"Y": 928,
+"Width": 149,
+"Height": 21
+},
+{
+"Text": "Refresh",
+"X": 1182,
+"Y": 325,
+"Width": 100,
+"Height": 19
+},
+{
+"Text": "600 actions sold",
+"X": 1085,
+"Y": 384,
+"Width": 131,
+"Height": 11
+},
+{
+"Text": "91% condition",
+"X": 1194,
+"Y": 434,
+"Width": 106,
+"Height": 11
+},
+{
+"Text": "$142.59",
+"X": 1181,
+"Y": 486,
+"Width": 119,
+"Height": 32
+},
+{
+"Text": "72% condition",
+"X": 1192,
+"Y": 566,
+"Width": 108,
+"Height": 11
+},
+{
+"Text": "$5,404.71",
+"X": 1147,
+"Y": 618,
+"Width": 151,
+"Height": 33
+},
+{
+"Text": "61% condition",
+"X": 1194,
+"Y": 698,
+"Width": 106,
+"Height": 11
+},
+{
+"Text": "$6,064.10",
+"X": 1145,
+"Y": 749,
+"Width": 154,
+"Height": 33
+},
+{
+"Text": "3 Star 86% condition",
+"X": 1125,
+"Y": 829,
+"Width": 174,
+"Height": 11
+},
+{
+"Text": "Next",
+"X": 1187,
+"Y": 929,
+"Width": 57,
+"Height": 17
+}
+]
+}
+]
+}
