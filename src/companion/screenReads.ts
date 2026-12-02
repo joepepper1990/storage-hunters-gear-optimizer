@@ -138,3 +138,43 @@ export function readTooltips(lines: ColouredLine[], knownSlots: Map<string, Slot
   }
   return out;
 }
+
+/** The accessories tab's TOTAL BONUSES box: what the worn Head, Back and Wrist add up to. */
+export interface WornTotals { source: 'totals'; luck: number; arrowReduction: number; key: string }
+
+/**
+ * Reads TOTAL BONUSES ("-112% Bid Arrow Speed", "+164% Luck", …). Both the Arrow and the Luck
+ * line must be read cleanly (sign, number, name) or nothing is returned: the box uses small text,
+ * where a misread like "+8.2%" → "+82%" is possible, so only these two well-read lines are used.
+ */
+export function readTotalBonuses(lines: OcrLine[]): WornTotals | undefined {
+  const title = lines.find(l => compact(l.Text) === 'totalbonuses');
+  if (!title) return undefined;
+  let luck: number | undefined, arrow: number | undefined;
+  for (const l of lines.filter(l => l.Y > title.Y && l.Y - title.Y < 220 && Math.abs(l.X - title.X) <= 20)) {
+    const m = /^([+\-−])(\d{1,4}(?:\.\d+)?)%\s+(.+)$/.exec(squash(l.Text));
+    if (!m) continue;
+    const value = Number(m[2]) * (m[1] === '+' ? 1 : -1);
+    if (compact(m[3]) === 'luck') luck = value;
+    else if (compact(m[3]) === 'bidarrowspeed') arrow = -value;
+  }
+  if (luck === undefined || arrow === undefined || luck < 0 || luck > 3000 || arrow < -100 || arrow > 500) return undefined;
+  return { source: 'totals', luck, arrowReduction: arrow, key: `totals|${luck}|${arrow}` };
+}
+
+/** "AUCTION WON!" with what was won and the winning bid ("Plastic Crate Winning bid -$95000.00"). */
+export interface AuctionWon { source: 'auction-won'; lot: string; bid: number; key: string }
+
+export function readAuctionWon(lines: OcrLine[], utcMinute: string): AuctionWon | undefined {
+  const banner = lines.find(l => /AUCTION/.test(l.Text) && l.Height >= 40);
+  if (!banner) return undefined;
+  for (const l of lines.filter(l => l.Y > banner.Y && l.Y - banner.Y < 300)) {
+    const m = /^(.*?)\s*Winning bid\s*[-−]?\$(\d[\d,]*(?:\.\d{2})?)$/.exec(squash(l.Text));
+    if (!m) continue;
+    const bid = Number(m[2].replace(/,/g, ''));
+    const lot = m[1].trim() || 'Unknown lot';
+    if (!Number.isFinite(bid) || bid <= 0) return undefined;
+    return { source: 'auction-won', lot, bid, key: `auction|${utcMinute}|${lot.toLowerCase()}|${bid}` };
+  }
+  return undefined;
+}

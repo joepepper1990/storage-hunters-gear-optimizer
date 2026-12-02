@@ -1,0 +1,24 @@
+{
+ "source": "Windows OCR at 1x on the AUCTION WON crop from probe run 2 (CI artifact)",
+ "frames": [
+  {
+   "frame": "run2-f0351",
+   "lines": [
+    {
+     "Text": "'AUCTION V",
+     "X": 23,
+     "Y": 18,
+     "Width": 997,
+     "Height": 124
+    },
+    {
+     "Text": "Plastic Crate Winning bid -$95000.00",
+     "X": 317,
+     "Y": 194,
+     "Width": 682,
+     "Height": 42
+    }
+   ]
+  }
+ ]
+}

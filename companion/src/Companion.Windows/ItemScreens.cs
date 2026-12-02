@@ -20,8 +20,8 @@ internal static class ItemScreens
     public static string Read(Frame frame, IReadOnlyList<OcrLine> lines, SharedCore core, double scale, DateTimeOffset? seenAt = null)
     {
         var items = new JsonArray();
-        // Every item screen has percentage stat lines or a condition line; most game frames have neither.
-        if (!lines.Any(l => l.Text.StartsWith("Condition", StringComparison.Ordinal) || l.Text.Contains('%'))) return items.ToJsonString();
+        // Every item screen has percentage stat lines, a condition line or a winning bid; most game frames have none.
+        if (!lines.Any(l => l.Text.StartsWith("Condition", StringComparison.Ordinal) || l.Text.Contains('%') || l.Text.Contains("Winning bid", StringComparison.Ordinal))) return items.ToJsonString();
         var coloured = JsonSerializer.Serialize(lines.Select(l => new { l.Text, l.X, l.Y, l.Width, l.Height,
             Color = Pixels.LineColour(frame.Bgra, frame.Width, frame.Height, l.X, l.Y, l.Width, l.Height) }), Json);
         foreach (var item in JsonNode.Parse(core.Call("readItemLabels", coloured))!.AsArray()) items.Add(item!.DeepClone());
@@ -32,6 +32,20 @@ internal static class ItemScreens
             var plain = JsonSerializer.Serialize(lines.Select(l => new { l.Text, l.X, l.Y, l.Width, l.Height }), Json);
             var result = JsonNode.Parse(core.Call("readAuthResult", plain, (seenAt ?? DateTimeOffset.UtcNow).UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm'Z'")));
             if (result is not null) items.Add(result.DeepClone());
+        }
+        // AUCTION WON: the lot and winning bid (research; the items come from pickup labels and Item History).
+        if (lines.Any(l => l.Text.Contains("Winning bid", StringComparison.Ordinal)))
+        {
+            var plain = JsonSerializer.Serialize(lines.Select(l => new { l.Text, l.X, l.Y, l.Width, l.Height }), Json);
+            var won = JsonNode.Parse(core.Call("readAuctionWon", plain, (seenAt ?? DateTimeOffset.UtcNow).UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm'Z'")));
+            if (won is not null) items.Add(won.DeepClone());
+        }
+        // The accessories tab's TOTAL BONUSES box: what the worn set adds up to.
+        if (lines.Any(l => l.Text.Replace(" ", "").Equals("TOTALBONUSES", StringComparison.OrdinalIgnoreCase)))
+        {
+            var plain = JsonSerializer.Serialize(lines.Select(l => new { l.Text, l.X, l.Y, l.Width, l.Height }), Json);
+            var totals = JsonNode.Parse(core.Call("readTotalBonuses", plain));
+            if (totals is not null) items.Add(totals.DeepClone());
         }
         // A detail panel's condition line is large text (labels use small text).
         var panel = lines.FirstOrDefault(l => l.Text.StartsWith("Condition", StringComparison.Ordinal) && l.Height >= 20 * scale);

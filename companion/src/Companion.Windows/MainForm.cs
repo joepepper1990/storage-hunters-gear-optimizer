@@ -28,6 +28,7 @@ internal sealed class MainForm : Form
     private readonly ToolStripMenuItem _pauseItem = new("Pause watching");
     private SharedCore? _core;
     private HistoryTracker? _tracker;
+    private ResearchLedger? _research;
     private CloudSession? _session;
     private LiveSync? _loop;
     private CancellationTokenSource? _stop;
@@ -139,6 +140,7 @@ internal sealed class MainForm : Form
         {
             var (core, source) = await CoreLoader.LoadAsync(_http);
             _core = core; _tracker = new HistoryTracker(core, Path.Combine(CoreLoader.Folder, "item-history-log.json"));
+            _research = new ResearchLedger(Path.Combine(CoreLoader.Folder, "research-sent.txt"));
             _counts.Text = $"Item History: {_tracker.Entries} actions logged · logic from {source}";
             _session = await _auth.ResumeAsync().ContinueWith(t => t.IsCompletedSuccessfully ? t.Result : null);
         }
@@ -187,7 +189,8 @@ internal sealed class MainForm : Form
     {
         if (_core is null) return null;
         var session = await CurrentSessionAsync();
-        return session is null ? null : new ProposalDelivery(_core, new CloudInventory(_http, CloudProject.Owner, () => session));
+        return session is null ? null : new ProposalDelivery(_core, new CloudInventory(_http, CloudProject.Owner, () => session), new PushNotifier(_http, CloudProject.Owner, () => session),
+            _research is null ? null : new ResearchUpload(_http, CloudProject.Owner, () => session, _research));
     }
 
     private void StartWatching()

@@ -369,3 +369,55 @@ Tested on all 60 Item History frames from run 2 (`src/test/itemHistoryReads.json
   - When several copies fit, the owner chooses which.
   - With no readable result, or two different readings, it only offers to take the certificate off and asks for the result to be recorded by hand.
 - Tested on the real run-2 authentication. CI replays the result screen crop through Windows OCR.
+
+## Companion v0.7: automatic changes, notifications, locations, worn set, research
+
+**Automatic changes**
+- Changes the companion is sure of are applied without asking (`src/companion/autoApply.ts`), each with an Undo on the phone:
+  - Item History sales, grades and moves that match one recorded copy by name, mutations, stars and condition;
+  - Gavels read in full from inventory panels;
+  - accessories read in full from item labels, but only once Item History shows the item arriving (same name, mutations and condition, within 3 hours). A label can float over an item that is not yours, such as an auction before it is won or another player's plot;
+  - stat refreshes after grading;
+  - authentications paired with one copy and one certificate stack.
+- Undo keeps only the records a change touched. Ids are derived from the proposal, so they are stable.
+- Everything else still waits on the phone:
+  - toasts without mutations or condition;
+  - several copies that fit;
+  - a condition that differs, since condition wears down after recording;
+  - an unknown slot;
+  - a certificate whose result was not seen.
+- The toggle is in Settings → Ally companion.
+- Matching reads hand-written mutations with `+`, `;` or spaces between tags.
+
+**Notifications**
+- The phone subscribes to Web Push in Settings. On an iPhone this needs the Home Screen app, iOS 16.4 or later.
+- The `ally-push` Edge Function sends to the owner's own subscriptions (`sh_push_subscriptions`, own rows only).
+  - Encryption and VAPID signing use WebCrypto. They are checked against independent libraries and unit tests.
+  - The VAPID key pair is created on first use and stored where only the service role can read it.
+- The companion notifies when a delivery adds review items, and when the daily Item History catch-up is due.
+
+**Locations**
+- Item History moves set `location`: storage box, shelf, Lost & Found, and back to the inventory.
+- Washing sets the new condition.
+- A plot pickup of a recorded copy is a move, not a new item.
+- Equipment shows the location.
+
+**Home**
+- *What to grade:* Best Set pieces, ungraded first, then 1★, then 2★, with the learned star value.
+- Cleaning is described only by what is known: condition, and sale value.
+
+**Worn set**
+- `readTotalBonuses` reads the Arrow and Luck lines of TOTAL BONUSES. Both must read cleanly, from the same Windows OCR seen in run 1.
+- Home says whether the set you are wearing is the Best Set, and if it is not, which three pieces to wear. The companion still never equips anything.
+
+**Research**
+- Every Item History action (non-wearables too), every item read in full, and every authentication result paired with its certificate are uploaded once to `sh_research_observations` (own rows only).
+- Auctions won (lot and winning bid, from the AUCTION WON screen) are recorded too.
+- Summary views (`sh_research_counts`, `_mutations`, `_auth`) feed a Research section in Settings.
+- These are observations, not findings. The optimiser rules do not change.
+
+**Not yet read** (no recorded frames to test against):
+- inventory and storage-crate grids;
+- the HUD Luck total and weather/event banners;
+
+- trading/listing screens.

@@ -65,7 +65,7 @@ describe('companion inbox on the phone', () => {
 
   it('says when there is nothing to review', async () => {
     const root = await render(<CompanionInbox data={makeEmptyData()} setData={() => {}} />);
-    expect(root.textContent).toContain('Nothing to review');
+    expect(root.textContent).toContain('Nothing needs you');
   });
 
   it('confirms a matched sale, and needs a choice before confirming an ambiguous one', async () => {
@@ -82,7 +82,7 @@ describe('companion inbox on the phone', () => {
     expect(button(root, 'Confirm').disabled).toBe(false);
     await click(button(root, 'Confirm'));
     expect(root.querySelector('#gear')?.textContent).toBe('v1');
-    expect(root.textContent).toContain('Nothing to review');
+    expect(root.textContent).toContain('Nothing needs you');
   });
 
   it('dismissing changes nothing in the inventory', async () => {
@@ -107,5 +107,42 @@ describe('verdict for a new item read on screen', () => {
     const worse = proposeScreenItems(d, [{ source: 'label', draft: { ...draft(0), stats: { ...ZERO_STATS, arrowReduction: 5 } }, seenAt: '2026-12-01T21:05Z' }]);
     const again = await render(<CompanionInbox data={addToInbox(d, worse)} setData={() => {}} />);
     await waitFor(() => expect(again.querySelector('.verdict')?.textContent).toBe('Keep: useful luck/arrow balance.'));
+  });
+});
+
+describe('changes made automatically', () => {
+  it('lists them with an Undo that puts the inventory back, and can be turned off', async () => {
+    const { autoApply } = await import('../companion/autoApply');
+    const d = makeEmptyData();
+    d.gear = [gear('cow', 'Cow Dominus', { conditionPct: 53 })];
+    const done = autoApply(addToInbox(d, proposeChanges(d, [{ entry: entry({ name: 'Cow Dominus', conditionPct: 53, price: 107011.17, source: 'history' }), count: 1 }])), NOW);
+    expect(done.gear).toEqual([]);
+    function Harness() {
+      const [data, setData] = useState(done);
+      return <><CompanionInbox data={data} setData={setData} /><output id="gear">{data.gear.map(g => g.id).join(',')}</output>
+        <output id="auto">{String(data.companionInbox?.autoApply !== false)}</output></>;
+    }
+    const root = await render(<Harness />);
+    expect(root.textContent).toContain('Done automatically');
+    expect(root.textContent).toContain('Removed: Cow Dominus: sold for $107,011.17.');
+    await click(button(root, 'Undo'));
+    expect(root.querySelector('#gear')?.textContent).toBe('cow');
+    expect(root.textContent).not.toContain('Done automatically');
+    await click(root.querySelector<HTMLInputElement>('.toggleRow input')!);
+    expect(root.querySelector('#auto')?.textContent).toBe('false');
+  });
+});
+
+describe('worn set check', () => {
+  it('says whether the set worn in game is the Best Set', async () => {
+    const { WornCheck } = await import('../screens/Home');
+    const d = makeEmptyData();
+    const best = { head: gear('h', 'Cap'), back: gear('b', 'Pack'), wrist: gear('w', 'Band'), stats: { ...ZERO_STATS, luck: 170, arrowReduction: 121 } } as never;
+    d.companionInbox = { proposals: [], resolved: [], worn: { luck: 164, arrowReduction: 112, seenAt: '2026-12-01T20:00Z' } };
+    const off = await render(<WornCheck data={d} best={best} />);
+    expect(off.textContent).toContain("You're wearing 112% Arrow · 164% Luck, not your Best Set (121% Arrow · 170% Luck). Wear Cap / Pack / Band.");
+    await cleanup();
+    d.companionInbox.worn = { luck: 170.4, arrowReduction: 121, seenAt: '2026-12-01T20:00Z' };
+    expect((await render(<WornCheck data={d} best={best} />)).textContent).toContain("You're wearing your Best Set ✓");
   });
 });

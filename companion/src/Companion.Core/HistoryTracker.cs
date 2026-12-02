@@ -74,6 +74,14 @@ public sealed class HistoryTracker
         foreach (var item in JsonNode.Parse(itemsJson)!.AsArray())
         {
             var key = item?["key"]?.GetValue<string>();
+            // The worn set's totals: only the latest reading matters, so a set worn again counts as new.
+            if (item?["source"]?.GetValue<string>() == "totals" && key is not null)
+            {
+                var last = list.LastOrDefault(i => i!["source"]?.GetValue<string>() == "totals");
+                if (last?["key"]?.GetValue<string>() == key) continue;
+                foreach (var old in list.Where(i => i!["source"]?.GetValue<string>() == "totals").ToList()) list.Remove(old);
+                keys.Remove(key);
+            }
             if (key is null || !keys.Add(key)) continue;
             var copy = item!.DeepClone();
             copy["seenAt"] = now.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm'Z'");

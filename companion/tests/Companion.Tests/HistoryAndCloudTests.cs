@@ -82,9 +82,13 @@ public class HistoryTrackerTests
         Assert.Equal(1, tracker.AddScreenItems(items, DateTimeOffset.UtcNow));
         Assert.Equal(0, tracker.AddScreenItems(items, DateTimeOffset.UtcNow)); // the same label on the next frame
         var data = Fixtures.Core.Call("proposeAll", Fixtures.Core.Normalise(Fixtures.Data), tracker.LogJson, tracker.ItemsJson);
+        // A label alone could be an item that is not yours yet (an auction before it is won): it waits
+        // on the phone until Item History shows it arriving.
         var proposals = JsonNode.Parse(data)!["companionInbox"]!["proposals"]!.AsArray().Where(p => p!["kind"]!.GetValue<string>() == "item").ToList();
         Assert.Single(proposals);
         Assert.StartsWith("New: Bullet Sash (75% condition)", proposals[0]!["summary"]!.GetValue<string>());
+        static int Sashes(string json) => JsonNode.Parse(json)!["gear"]!.AsArray().Count(g => g!["baseName"]!.GetValue<string>() == "Bullet Sash");
+        Assert.Equal(Sashes(Fixtures.Core.Normalise(Fixtures.Data)), Sashes(data));
     }
 
     [Fact]
@@ -169,8 +173,10 @@ public class CloudTests
     {
         var data = Fixtures.Data; long revision = 7; var writes = 0;
         var fake = new FakeSupabase();
+        var notes = new List<JsonNode>();
         fake.Answer = (request, body) =>
         {
+            if (request.RequestUri!.AbsolutePath == "/functions/v1/ally-push") { notes.Add(JsonNode.Parse(body!)!); return (HttpStatusCode.OK, """{"sent":1,"removed":0}"""); }
             if (request.Method == HttpMethod.Get) return (HttpStatusCode.OK, Row(data, revision));
             writes++;
             if (writes == 1) { revision = 8; return (HttpStatusCode.OK, "[]"); } // the phone saved in between
@@ -181,9 +187,14 @@ public class CloudTests
             return (HttpStatusCode.OK, """[{"revision":9}]""");
         };
         var cloud = new CloudInventory(new HttpClient(fake), Project, () => Session);
-        var delivery = new ProposalDelivery(Fixtures.Core, cloud);
+        var delivery = new ProposalDelivery(Fixtures.Core, cloud, new PushNotifier(new HttpClient(fake), Project, () => Session));
         Assert.Equal(DeliveryResult.Delivered, await delivery.DeliverAsync(LogFromRun2()));
         Assert.Equal(2, writes);
+        // One notification for what needs the owner, signed in as the owner.
+        var note = Assert.Single(notes);
+        Assert.Equal("notify", note["action"]!.GetValue<string>());
+        Assert.Matches(@"^Your Ally needs you to check \d+ changes$", note["title"]!.GetValue<string>());
+        Assert.Equal("Bearer access", fake.Requests.Last(r => r.Url.EndsWith("/functions/v1/ally-push")).Headers["Authorization"]);
 
         var inbox = JsonNode.Parse(data)!["companionInbox"]!;
         Assert.True(inbox["proposals"]!.AsArray().Count > 5);
@@ -192,6 +203,7 @@ public class CloudTests
         // Delivering the same log again writes nothing.
         Assert.Equal(DeliveryResult.NothingNew, await delivery.DeliverAsync(LogFromRun2()));
         Assert.Equal(2, writes);
+        Assert.Single(notes);
     }
 
     [Fact]
@@ -203,5 +215,37 @@ public class CloudTests
         Assert.Equal(DeliveryResult.NewerSchema, await delivery.DeliverAsync(LogFromRun2()));
         fake.Answer = (r, _) => r.Method == HttpMethod.Get ? (HttpStatusCode.OK, "[]") : throw new InvalidOperationException("must not write");
         Assert.Equal(DeliveryResult.NoCloudCopy, await delivery.DeliverAsync(LogFromRun2()));
+    }
+}
+
+public class ResearchTests
+{
+    private static readonly CloudProject Project = new("https://example.supabase.co", "sb_publishable_test");
+    private static readonly CloudSession Session = new("access", "refresh", "user-1", DateTimeOffset.UtcNow.AddHours(1));
+
+    [Fact]
+    public async Task Uploads_each_research_record_once_and_remembers_across_restarts()
+    {
+        var tracker = new HistoryTracker(Fixtures.Core);
+        foreach (var (_, lines) in Fixtures.HistoryFrames()) tracker.Add(lines);
+        var fake = new FakeSupabase { Answer = (_, _) => (HttpStatusCode.Created, "") };
+        var file = Path.Combine(Path.GetTempPath(), $"research-{Guid.NewGuid():N}.txt");
+        try
+        {
+            var upload = new ResearchUpload(new HttpClient(fake), Project, () => Session, new ResearchLedger(file));
+            var sent = await upload.UploadAsync(Fixtures.Core, tracker.LogJson, tracker.ItemsJson);
+            Assert.True(sent > 20);
+            var first = fake.Requests[0];
+            Assert.Equal("https://example.supabase.co/rest/v1/sh_research_observations?on_conflict=user_id,key", first.Url);
+            Assert.Contains("ignore-duplicates", first.Headers["Prefer"]);
+            var row = JsonNode.Parse(first.Body!)!.AsArray()[0]!;
+            Assert.Equal("history", row["kind"]!.GetValue<string>());
+            Assert.Null(row["user_id"]); // the table fills it in from the sign-in
+            var requests = fake.Requests.Count;
+            var again = new ResearchUpload(new HttpClient(fake), Project, () => Session, new ResearchLedger(file));
+            Assert.Equal(0, await again.UploadAsync(Fixtures.Core, tracker.LogJson, tracker.ItemsJson));
+            Assert.Equal(requests, fake.Requests.Count);
+        }
+        finally { File.Delete(file); }
     }
 }

@@ -3,15 +3,16 @@ import {optimise} from '../engine/optimizer';
 import {arrowBandDistance} from '../engine/scoring';
 import {ARROW_MINIMUM} from '../engine/arrowMinimum';
 import {optimiseTrophies,placedCharmLuck} from '../engine/trophies';
-import type {GearLoadoutResult} from '../engine/gearLoadouts';
+import type {GearLoadoutCollection,GearLoadoutResult} from '../engine/gearLoadouts';
+import {GradeAdvice} from '../components/GradeAdvice';
 import type {CertificateQueue} from '../engine/certificateQueue';
 import type {AppData} from '../types';
 import {itemTitle,num,type SetData} from '../ui';
 import {BestSetCards,type EquipmentView} from './Equipment';
 import {NextCertificate} from './Certificates';
 
-export function Home({data,setData,best,view,queue,onOpen}: {
- data:AppData;setData:SetData;best?:GearLoadoutResult;view:EquipmentView;queue?:CertificateQueue;
+export function Home({data,setData,best,loadouts,view,queue,onOpen}: {
+ data:AppData;setData:SetData;best?:GearLoadoutResult;loadouts?:GearLoadoutCollection;view:EquipmentView;queue?:CertificateQueue;
  onOpen:(screen:'Equipment'|'Certificates'|'Settings')=>void;onAdd:()=>void;
 }) {
  const gavels=useMemo(()=>optimiseTrophies(data.trophies,data.trophySettings)[0],[data.trophies,data.trophySettings]);
@@ -31,7 +32,7 @@ export function Home({data,setData,best,view,queue,onOpen}: {
  const changeLuck=(v:number)=>setData({...data,settings:{...data.settings,goalMode:'luck',luckTarget:v}});
  return <section aria-labelledby="home-heading" className="homeScreen">
   <div className="pageHeading"><div><span className="eyebrow">Auction setup</span><h1 id="home-heading">Make every bid count.</h1></div><span className="livePill">Your gear</span></div>
-  {(data.companionInbox?.proposals.length??0)>0&&<div className="notice" role="status">{data.companionInbox!.proposals.length===1?'1 change':`${data.companionInbox!.proposals.length} changes`} from your Ally to review <button className="link" onClick={()=>onOpen('Settings')}>Review →</button></div>}
+  <AllyBanner data={data} onOpen={()=>onOpen('Settings')}/>
   <article className="heroStats" aria-label="Current auction stats">
    <div className="heroLuck"><span>Luck <small>gear + charms</small></span><strong>{num((best?.stats.luck??0)+charmLuck)}<em>%</em></strong></div>
    <div className="heroMetrics"><div><span>Arrow reduction</span><strong>{num(best?.stats.arrowReduction??0)}%</strong></div><div><span>Bid zone</span><strong>+{num(best?.stats.zone??0)}%</strong></div></div>
@@ -47,9 +48,34 @@ export function Home({data,setData,best,view,queue,onOpen}: {
    <details className="compactDetails"><summary>Bonus assumptions</summary><ul className="plainList"><li>Golden Hour: +100% at maximum</li><li>Droughtbreaker: 0 stacks</li><li>Intermission: 0% · one-auction boost excluded</li><li>Charms: +{num(charmLuck)}% · separate from gear slider</li></ul></details>
   </article>
   <div className="sectionTitle"><h2>Best Set</h2><button className="link" onClick={()=>onOpen('Equipment')}>Manage →</button></div>
+  <WornCheck data={data} best={best}/>
   <BestSetCards best={best}/>
   <details className="drawer"><summary>Alternative sets</summary>{alternatives.map(c=><div className="alternativeRow" key={[c.head.id,c.back.id,c.wrist.id].join('|')}><strong>{num(c.stats.luck)}% Luck · {num(c.stats.arrowReduction)}% Arrow</strong><small>{[c.head,c.back,c.wrist].map(itemTitle).join(' / ')}</small></div>)}</details>
+  {loadouts&&<GradeAdvice data={data} loadouts={loadouts}/>}
   <NextCertificate row={queue?.rows[0]} computing={!queue} hasCertificates={data.ownedCertificates.some(c=>c.quantity>0)} more={<button className="link" onClick={()=>onOpen('Certificates')}>View certificates →</button>}/>
   <button className="inventoryShortcut" onClick={()=>onOpen('Equipment')}><span>Equipment <small>{data.gear.length} pieces · {data.trophies.length} gavels</small></span><strong>{view.ready?`${view.discard.length+view.gavelDiscard.length} discardable`:'Checking…'} →</strong></button>
  </section>;
+}
+
+/** What the Ally companion did by itself today and what still needs the owner. */
+function AllyBanner({data,onOpen}:{data:AppData;onOpen:()=>void}){
+  const pending=data.companionInbox?.proposals.length??0;
+  const since=Date.now()-24*3600e3;
+  const done=(data.companionInbox?.applied??[]).filter(a=>Date.parse(a.at)>=since).length;
+  if(!pending&&!done)return null;
+  const parts=[done?`${done===1?'1 change':`${done} changes`} made automatically today`:'',pending?`${pending===1?'1 needs':`${pending} need`} you`:''].filter(Boolean);
+  return <div className="notice" role="status">Ally: {parts.join(' · ')} <button className="link" onClick={onOpen}>{pending?'Review →':'See →'}</button></div>;
+}
+
+/**
+ * Whether the set worn in game is the Best Set, from the TOTAL BONUSES box the Ally last read
+ * (Arrow and Luck totals). Within 1% counts as the same, since the box rounds.
+ */
+export function WornCheck({data,best}:{data:AppData;best?:GearLoadoutResult}){
+  const worn=data.companionInbox?.worn;
+  if(!worn||!best)return null;
+  const when=new Date(worn.seenAt.length===17?worn.seenAt.replace('Z',':00Z'):worn.seenAt).toLocaleString();
+  const same=Math.abs(worn.luck-best.stats.luck)<=1&&Math.abs(worn.arrowReduction-best.stats.arrowReduction)<=1;
+  if(same)return <p className="note wornCheck">You're wearing your Best Set ✓ <small className="muted">(seen {when})</small></p>;
+  return <div className="notice wornCheck" role="status">You're wearing {num(worn.arrowReduction)}% Arrow · {num(worn.luck)}% Luck, not your Best Set ({num(best.stats.arrowReduction)}% Arrow · {num(best.stats.luck)}% Luck). Wear {[best.head,best.back,best.wrist].map(itemTitle).join(' / ')}. <small className="muted">(seen {when})</small></div>;
 }

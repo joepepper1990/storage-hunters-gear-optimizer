@@ -3,8 +3,9 @@ import { validateStatDeltas } from './statDeltas';
 import { DEFAULT_TROPHY_SETTINGS, makeInitialData, LOCKED_DEFAULT_SETTINGS } from '../defaults';
 import { canonicalEffect, currentPool } from '../authentication';
 import { RESOLVED_LIMIT } from '../companion/historyChanges';
+import { APPLIED_LIMIT } from '../companion/autoApply';
 import { ARROW_MINIMUM } from '../engine/arrowMinimum';
-import type { AppData, CertificateRollLog, GavelTrophy, GearItem, TrophyOptimiserSettings } from '../types';
+import { ITEM_LOCATIONS, type AppData, type CertificateRollLog, type GavelTrophy, type GearItem, type ItemLocation, type TrophyOptimiserSettings } from '../types';
 import { generateGearName, generateTrophyName, inferBaseName } from '../naming';
 
 const DB_NAME = 'storage-hunters-gear-optimizer';
@@ -317,13 +318,20 @@ export function normalizeData(raw: AppData, options: { preserveInventory?: boole
 /** Keeps only well-formed proposals; the inbox is optional and absent until the companion writes it. */
 function normalizeCompanionInbox(raw: AppData['companionInbox'] | undefined): Pick<AppData, 'companionInbox'> {
   if (!raw || typeof raw !== 'object') return {};
-  const kinds = ['remove', 'grade', 'new-item', 'item', 'authenticate'], targets = ['gear', 'gavel', 'charm', 'certificate'], statuses = ['matched', 'ambiguous', 'not-owned', 'needs-slot'];
+  const kinds = ['remove', 'grade', 'new-item', 'item', 'authenticate', 'move'], targets = ['gear', 'gavel', 'charm', 'certificate'], statuses = ['matched', 'ambiguous', 'not-owned', 'needs-slot'];
   const proposals = Array.isArray(raw.proposals) ? raw.proposals.filter(p => p && typeof p.id === 'string' && kinds.includes(p.kind)
     && targets.includes(p.target) && statuses.includes(p.status) && Array.isArray(p.candidateIds) && p.candidateIds.every(c => typeof c === 'string')
     && typeof p.summary === 'string' && p.entry && typeof p.entry.name === 'string' && typeof p.entry.utcMinute === 'string'
     && (p.kind !== 'item' || (p.draft && (p.draft.kind === 'gear' || p.draft.kind === 'gavel')))) : [];
   const resolved = Array.isArray(raw.resolved) ? raw.resolved.filter((id): id is string => typeof id === 'string').slice(-RESOLVED_LIMIT) : [];
-  return proposals.length || resolved.length ? { companionInbox: { proposals, resolved } } : {};
+  const applied = Array.isArray(raw.applied) ? raw.applied.filter(a => a && typeof a.id === 'string' && typeof a.summary === 'string' && typeof a.at === 'string'
+    && a.undo && typeof a.undo === 'object' && a.undo.collections && typeof a.undo.collections === 'object'
+    && Object.values(a.undo.collections).every(c => c && Array.isArray(c.before) && Array.isArray(c.added))).slice(-APPLIED_LIMIT) : [];
+  const autoApply = raw.autoApply === false ? { autoApply: false } : {};
+  const w = raw.worn;
+  const worn = w && Number.isFinite(w.luck) && Number.isFinite(w.arrowReduction) && typeof w.seenAt === 'string' ? { worn: { luck: w.luck, arrowReduction: w.arrowReduction, seenAt: w.seenAt } } : {};
+  return proposals.length || resolved.length || applied.length || raw.autoApply === false || 'worn' in worn
+    ? { companionInbox: { proposals, resolved, ...(applied.length ? { applied } : {}), ...autoApply, ...worn } } : {};
 }
 
 
@@ -338,6 +346,7 @@ function normalizeTrophy(item: GavelTrophy): GavelTrophy {
     id: item?.id || crypto.randomUUID(),
     name: item?.name || generateTrophyName(modifiers),
     charm: item?.charm,
+    ...(ITEM_LOCATIONS.includes(item?.location as ItemLocation) ? { location: item.location } : {}),
     displayedValue: item?.displayedValue,
     modifiers,
     conditionPct: conditionOrUndefined(item?.conditionPct),
@@ -621,6 +630,7 @@ function normalizeItem(i: GearItem): GearItem {
     ...(typeof i?.gradeStarColour === 'string' ? {gradeStarColour:i.gradeStarColour} : {}),
     ...(typeof i?.foundBy === 'string' ? {foundBy:i.foundBy} : {}),
     ...(typeof i?.foundDate === 'string' ? {foundDate:i.foundDate} : {}),
+    ...(ITEM_LOCATIONS.includes(i?.location as ItemLocation) ? {location:i.location} : {}),
     mutation: typeof i?.mutation === 'string' ? i.mutation : undefined,
     conditionPct: i?.conditionPct === undefined || i?.conditionPct === null
       ? undefined : finite(i.conditionPct),

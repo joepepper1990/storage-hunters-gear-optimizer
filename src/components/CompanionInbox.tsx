@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { resolveProposal, type CompanionProposal } from '../companion/historyChanges';
+import { undoApplied } from '../companion/autoApply';
 import { applyDraft } from '../data/screenshotImport';
 import { useGearAnalysis } from '../hooks/useAnalysis';
 import type { AppData } from '../types';
@@ -39,11 +40,12 @@ function NewItemVerdict({ data, p }: { data: AppData; p: CompanionProposal }) {
   const analysis = useGearAnalysis(preview);
   if (!preview) return null;
   const it = analysis.current ? analysis.analyses.find(a => a.item.id === 'companion-preview') : undefined;
-  const text = !it ? 'Checking whether to keep it…'
-    : it.verdict === 'EQUIP' ? 'Equip: it goes into your best set.'
-    : it.verdict === 'KEEP' ? `Keep: ${it.reason.toLowerCase()}.`
-    : `Safe to sell: ${it.reason.toLowerCase()}.`;
-  return <p className="note verdict">{text}</p>;
+  return <p className="note verdict">{it ? verdictLine(it) : 'Checking whether to keep it…'}</p>;
+}
+
+function verdictLine(it: { verdict: string; reason: string }): string {
+  return it.verdict === 'EQUIP' ? 'Equip: it goes into your best set.'
+    : it.verdict === 'KEEP' ? `Keep: ${it.reason.toLowerCase()}.` : `Safe to sell: ${it.reason.toLowerCase()}.`;
 }
 
 /**
@@ -52,9 +54,46 @@ function NewItemVerdict({ data, p }: { data: AppData; p: CompanionProposal }) {
  * only be dismissed.
  */
 export function CompanionInbox({ data, setData }: { data: AppData; setData: SetData }) {
+  return <>
+    <AutoApplyToggle data={data} setData={setData} />
+    <PendingList data={data} setData={setData} />
+    <DoneList data={data} setData={setData} />
+  </>;
+}
+
+function AutoApplyToggle({ data, setData }: { data: AppData; setData: SetData }) {
+  const on = data.companionInbox?.autoApply !== false;
+  const set = (value: boolean) => setData({ ...data, companionInbox: { proposals: [], resolved: [], ...data.companionInbox, autoApply: value } });
+  return <label className="toggleRow"><input type="checkbox" checked={on} onChange={e => set(e.target.checked)} />
+    {' '}Apply sure changes automatically <span className="muted">(an exact match, or an item read in full; each can be undone)</span></label>;
+}
+
+/** Changes the companion made by itself, newest first, each with Undo. */
+function DoneList({ data, setData }: { data: AppData; setData: SetData }) {
+  const applied = [...(data.companionInbox?.applied ?? [])].reverse();
+  const analysis = useGearAnalysis(applied.some(a => a.kind === 'item') ? data : null);
+  if (!applied.length) return null;
+  const verdictFor = (id: string | undefined) => {
+    const it = id && analysis.current ? analysis.analyses.find(x => x.item.id === id) : undefined;
+    return it ? verdictLine(it) : undefined;
+  };
+  return <>
+    <h3>Done automatically</h3>
+    <ul className="plainList companionInbox" aria-label="Changes made automatically">
+      {applied.slice(0, 30).map(a => <li key={a.id} className="inboxItem">
+        <p>{a.summary}</p>
+        {a.kind === 'item' && verdictFor(a.undo.collections.gear?.added[0]) && <p className="note verdict">{verdictFor(a.undo.collections.gear?.added[0])}</p>}
+        <p className="muted">{new Date(a.at).toLocaleString()}</p>
+        <div className="buttonGrid"><button className="secondary" onClick={() => setData(undoApplied(data, a.id))}>Undo</button></div>
+      </li>)}
+    </ul>
+  </>;
+}
+
+function PendingList({ data, setData }: { data: AppData; setData: SetData }) {
   const pending = data.companionInbox?.proposals ?? [];
   const [choice, setChoice] = useState<Record<string, string>>({});
-  if (!pending.length) return <p className="muted">Nothing to review. Changes the Ally companion finds in Item History appear here for you to confirm.</p>;
+  if (!pending.length) return <p className="muted">Nothing needs you. Changes the Ally companion is not sure of appear here for you to confirm.</p>;
   const resolve = (p: CompanionProposal, outcome: 'confirm' | 'dismiss') =>
     setData(resolveProposal(data, p.id, outcome, new Date().toISOString(), choice[p.id]));
   return <ul className="plainList companionInbox" aria-label="Changes to review">
@@ -77,7 +116,7 @@ export function CompanionInbox({ data, setData }: { data: AppData; setData: SetD
       return <li key={p.id} className="inboxItem">
         <p><strong>{p.summary}</strong></p>
         <p className="muted">{when}{p.status === 'not-owned' && p.kind !== 'new-item' ? ' · no matching copy in your records, so nothing will change' : ''}
-          {p.status === 'ambiguous' ? ' · more than one copy fits: choose which' : ''}</p>
+          {p.status === 'ambiguous' ? (p.conditionDiffers ? ` · seen at ${p.entry.conditionPct}% condition, which no record has (condition wears down): is it this one?` : ' · more than one copy fits: choose which') : ''}</p>
         {p.status === 'ambiguous' && <fieldset className="inboxChoice"><legend className="sr-only">Which copy</legend>
           {p.candidateIds.map(id => <label key={id}><input type="radio" name={`choice-${p.id}`} checked={choice[p.id] === id}
             onChange={() => setChoice(current => ({ ...current, [p.id]: id }))} /> {candidateLabel(data, p, id)}</label>)}
