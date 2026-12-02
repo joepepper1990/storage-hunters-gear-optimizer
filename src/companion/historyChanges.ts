@@ -191,7 +191,7 @@ export function applyProposal(data: AppData, p: CompanionProposal, now: string, 
     if (!data.gear.some(g => g.id === id)) return data;
     if (p.kind === 'remove') return { ...data, gear: data.gear.filter(g => g.id !== id) };
     return { ...data, gear: data.gear.map(g => g.id === id ? { ...g, gradeStars: p.stars, updatedAt: now,
-      reviewNotes: [g.reviewNotes, `Regraded to ${p.stars}★ (Item History ${p.entry.utcMinute}); stats not yet re-read.`].filter(Boolean).join(' ') } : g) };
+      reviewNotes: [g.reviewNotes, `Regraded from ${g.gradeStars ?? 0}★ to ${p.stars}★ (Item History ${p.entry.utcMinute}); stats not yet re-read.`].filter(Boolean).join(' ') } : g) };
   }
   if (p.target === 'gavel') {
     if (!data.trophies.some(t => t.id === id)) return data;
@@ -324,8 +324,18 @@ function applyItem(data: AppData, p: CompanionProposal, now: string, chosenId?: 
   if (!draft || (draft.kind !== 'gear' && draft.kind !== 'gavel')) return data;
   if (p.refresh) {
     const stats = draft.kind === 'gear' ? draft.stats : undefined;
-    if (!stats || !data.gear.some(g => g.id === p.existingId)) return data;
-    return { ...data, gear: data.gear.map(g => g.id === p.existingId ? { ...g, stats: { ...g.stats, ...stats }, updatedAt: now,
+    const old = data.gear.find(g => g.id === p.existingId);
+    if (!stats || !old) return data;
+    // After a regrade confirmed from Item History, the new stats are the evidence of what the stars did.
+    const note = /Regraded from (\d)★ to (\d)★ \(Item History [^)]*\); stats not yet re-read\./.exec(old.reviewNotes ?? '');
+    const keys = STAT_KEYS.filter(k => old.stats[k] !== 0 && stats[k] !== 0);
+    const ratios = keys.map(k => stats[k] / old.stats[k]).sort((a, b) => a - b);
+    const ratio = ratios[ratios.length >> 1];
+    const observations = note && ratio && Number(note[1]) !== Number(note[2])
+      ? [...(data.gradeObservations ?? []), { id: crypto.randomUUID(), date: now, itemName: old.baseName, fromStars: Number(note[1]), toStars: Number(note[2]), ratio }]
+      : data.gradeObservations;
+    const reviewNotes = note ? old.reviewNotes!.replace(note[0], '').replace(/\s+/g, ' ').trim() || undefined : old.reviewNotes;
+    return { ...data, gradeObservations: observations, gear: data.gear.map(g => g.id === p.existingId ? { ...g, stats: { ...g.stats, ...stats }, updatedAt: now, reviewNotes,
       name: generateGearName(g.baseName, { ...g.stats, ...stats }, g.authenticated, g.authentication) } : g) };
   }
   if (p.status === 'needs-slot') {

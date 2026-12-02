@@ -39,6 +39,16 @@ describe('tooltip → "stats changed after grading, update them?"', () => {
     const next = resolveProposal(addToInbox(d, [p]), p.id, 'confirm', NOW);
     expect(next.gear.find(g => g.id === 'hat')).toMatchObject({ stats: { ...ZERO_STATS, tip: 4.8, walk: 16 }, mutation: 'Exclusive', gradeStars: 1, conditionPct: 90 });
   });
+  it('after a regrade confirmed from Item History, the new stats are recorded as grading evidence', () => {
+    const hat = gear('hat', 'Toxic Bucket Hat', { tip: 4, walk: 13.3 }, { gradeStars: 1, reviewNotes: 'Regraded from 0★ to 1★ (Item History 2026-12-01T18:20Z); stats not yet re-read.' });
+    const d = withGear(hat);
+    const [p] = proposeScreenItems(d, seen('run1-f0099'));
+    const next = resolveProposal(addToInbox(d, [p]), p.id, 'confirm', NOW);
+    expect(next.gradeObservations).toMatchObject([{ itemName: 'Toxic Bucket Hat', fromStars: 0, toStars: 1 }]);
+    expect(next.gradeObservations[0].ratio).toBeCloseTo(1.2, 2);
+    expect(next.gear[0].reviewNotes).toBeUndefined();
+  });
+
   it('proposes nothing when a copy already shows these stats, when copies are indistinguishable, or when the change is not one factor', () => {
     expect(proposeScreenItems(withGear(gear('j', 'Jellyfish Wristband', { arrowReduction: 32, luck: 54, walk: -1 },
       { authenticated: true, authentication: { kind: 'Normal', effect: 'Energy Drink Time', value: 24 } })), seen('run1-f0111'))).toEqual([]);
