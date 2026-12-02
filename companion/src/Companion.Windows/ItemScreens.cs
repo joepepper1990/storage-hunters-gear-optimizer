@@ -20,8 +20,8 @@ internal static class ItemScreens
     public static string Read(Frame frame, IReadOnlyList<OcrLine> lines, SharedCore core, double scale, DateTimeOffset? seenAt = null)
     {
         var items = new JsonArray();
-        // Every item screen has percentage stat lines or a condition line; most game frames have neither.
-        if (!lines.Any(l => l.Text.StartsWith("Condition", StringComparison.Ordinal) || l.Text.Contains('%'))) return items.ToJsonString();
+        // Every item screen has percentage stat lines, a condition line or a winning bid; most game frames have none.
+        if (!lines.Any(l => l.Text.StartsWith("Condition", StringComparison.Ordinal) || l.Text.Contains('%') || l.Text.Contains("Winning bid", StringComparison.Ordinal))) return items.ToJsonString();
         var coloured = JsonSerializer.Serialize(lines.Select(l => new { l.Text, l.X, l.Y, l.Width, l.Height,
             Color = Pixels.LineColour(frame.Bgra, frame.Width, frame.Height, l.X, l.Y, l.Width, l.Height) }), Json);
         foreach (var item in JsonNode.Parse(core.Call("readItemLabels", coloured))!.AsArray()) items.Add(item!.DeepClone());
