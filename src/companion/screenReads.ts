@@ -46,10 +46,12 @@ export function snapName(read: string, known: Iterable<string>): string {
 }
 
 export interface ScreenItem {
-  source: 'label' | 'panel';
+  source: 'label' | 'panel' | 'tooltip';
   draft: PanelScan;
   /** Displayed value in dollars, when read. */
   value?: number;
+  /** Tooltips only: the mutation named in "(+20% from Corrupted)". */
+  mutationHint?: string;
 }
 
 /** Item labels in one frame's OCR lines. Only wearables (labels with a stat box) are returned. */
@@ -105,4 +107,34 @@ export function readDetailPanel(lines: OcrLine[], stars: number): ScreenItem | u
   const valueLine = lines.find(l => l.Y > rarityLine.Y && l.Y < condition.Y && /^\$\d/.test(squash(l.Text)) && Math.abs(l.X - condition.X) <= 30);
   const value = valueLine ? Number(/^\$([\d,]+(?:\.\d{2})?)$/.exec(squash(valueLine.Text))?.[1]?.replace(/,/g, '')) : undefined;
   return { source: 'panel', draft, ...(value && Number.isFinite(value) ? { value } : {}) };
+}
+
+/**
+ * Hover tooltips over an accessory in the inventory: the name in large text with the stat lines
+ * straight below it ("-32% Bid Arrow Speed", "+54% Luck", blue for the authentication). They show
+ * no condition, grade or [Tags], so they are used only to notice that a recorded item's stats
+ * changed (after grading), never to add an item. A Focused item shows boosted stats ("was +80%")
+ * and is skipped.
+ */
+export function readTooltips(lines: ColouredLine[], knownSlots: Map<string, Slot>): ScreenItem[] {
+  const out: ScreenItem[] = [];
+  const byY = [...lines].sort((a, b) => a.Y - b.Y);
+  for (const title of byY) {
+    const t = squash(title.Text);
+    if (title.Height < 24 || STAT_LINE.test(t) || t.startsWith('[') || !/[A-Za-z]{3}/.test(t) || CONDITION.test(t)) continue;
+    const stats: ColouredLine[] = [];
+    let lastY = title.Y;
+    for (const l of byY) {
+      if (l.Y <= title.Y || Math.abs(l.X - title.X) > 12) continue;
+      if (l.Y - lastY > 50) break;
+      const text = squash(l.Text);
+      if (STAT_LINE.test(text) || (l.Color === 'blue' && /[A-Za-z]{4}/.test(text))) { stats.push(l); lastY = l.Y; }
+    }
+    if (!stats.length || stats.some(l => /\(was\b/i.test(l.Text) || /^focused/i.test(squash(l.Text)))) continue;
+    const draft = parsePanel({ infoLines: [t, 'Legendary'], statLines: stats.map(l => ({ text: squash(l.Text), color: l.Color ?? 'neutral' })), stars: 0 }, knownSlots);
+    if (draft.kind !== 'gear' || Object.values(draft.stats).every(v => v === 0)) continue;
+    const hint = stats.map(l => /\(\+\d+% from ([A-Za-z]+)\)/.exec(l.Text)?.[1]).find(Boolean);
+    out.push({ source: 'tooltip', draft: { ...draft, conditionPct: undefined }, ...(hint ? { mutationHint: hint[0].toUpperCase() + hint.slice(1).toLowerCase() } : {}) });
+  }
+  return out;
 }

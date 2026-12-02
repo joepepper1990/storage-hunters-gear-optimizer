@@ -61,9 +61,9 @@ export function CompanionInbox({ data, setData }: { data: AppData; setData: SetD
       if (p.kind === 'item') return <li key={p.id} className="inboxItem">
         <p><strong>{p.summary}</strong></p>
         <p className="muted">{when} · {p.entry.detail.toLowerCase()}</p>
-        {p.status === 'matched' && <NewItemVerdict data={data} p={p} />}
+        {p.status === 'matched' && !p.refresh && <NewItemVerdict data={data} p={p} />}
         <div className="buttonGrid">
-          {p.status === 'matched' && <button className="primary" onClick={() => resolve(p, 'confirm')}>Add it</button>}
+          {p.status === 'matched' && <button className="primary" onClick={() => resolve(p, 'confirm')}>{p.refresh ? 'Update' : 'Add it'}</button>}
           {p.status === 'needs-slot' && (['Head', 'Back', 'Wrist'] as const).map(slot => <button key={slot} className="primary" onClick={() => decide(slot)}>{slot}</button>)}
           {p.status === 'ambiguous' && <><button className="primary" onClick={() => decide('new')}>Another copy</button>
             <button className="secondary" onClick={() => decide('update')}>Mine changed</button></>}

@@ -341,3 +341,20 @@ Tested on all 60 Item History frames from run 2 (`src/test/itemHistoryReads.json
 - It reconnects after a drop and before the access token expires. Session refreshes are serialised, because refresh tokens rotate.
 - **Tested** against a fake socket (join, presence, commands, acknowledgement, a refused join) and a fake channel on the website side. **Not yet run against the live service from the Ally.**
 - **Fix:** a label never shows the grade. A label matched to a graded copy now keeps that copy's stars, and "Another copy" adds the new copy at 0★.
+
+## Companion v0.5: verdicts and stats after grading
+
+- **Verdict on new items.** Each new accessory card shows one line from the Equipment screen's own Keep analysis, run with the whole inventory and the item added (120% Arrow minimum, then Luck). The line is one of:
+  - "Equip: it goes into your best set."
+  - "Keep: <why>."
+  - "Safe to sell: <why>."
+- **Stats after grading.** `readTooltips` reads accessory hover tooltips in the inventory: name, stat lines with colour, and the authentication.
+  - When exactly one recorded copy has the same stats moved by one common factor, as grading does, the phone offers "<name>: stats changed, as after grading (Tip Chance +4% → +4.8%; …). Update them?". Only the stats change.
+  - Nothing is proposed when a copy already matches exactly, when copies cannot be told apart, or when the change is not one factor.
+  - Focused tooltips ("was +80%") are skipped, because they show boosted stats.
+  - Tested on 12 real Ally tooltips from run 1; CI replays one tooltip crop.
+- **Still not covered:**
+  - grading result screens: the item name is covered by other text;
+  - authentication results: the item is not named on that screen, so the research log gets no authentication evidence from the screen yet;
+  - certificates seen in panels;
+  - Quick Sells: Item History covers these.

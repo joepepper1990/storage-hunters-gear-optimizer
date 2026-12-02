@@ -20,10 +20,12 @@ internal static class ItemScreens
     public static string Read(Frame frame, IReadOnlyList<OcrLine> lines, SharedCore core, double scale)
     {
         var items = new JsonArray();
-        if (!lines.Any(l => l.Text.StartsWith("Condition", StringComparison.Ordinal))) return items.ToJsonString();
-        var coloured = lines.Select(l => new { l.Text, l.X, l.Y, l.Width, l.Height,
-            Color = Pixels.LineColour(frame.Bgra, frame.Width, frame.Height, l.X, l.Y, l.Width, l.Height) }).ToList();
-        foreach (var item in JsonNode.Parse(core.Call("readItemLabels", JsonSerializer.Serialize(coloured, Json)))!.AsArray()) items.Add(item!.DeepClone());
+        // Every item screen has percentage stat lines or a condition line; most game frames have neither.
+        if (!lines.Any(l => l.Text.StartsWith("Condition", StringComparison.Ordinal) || l.Text.Contains('%'))) return items.ToJsonString();
+        var coloured = JsonSerializer.Serialize(lines.Select(l => new { l.Text, l.X, l.Y, l.Width, l.Height,
+            Color = Pixels.LineColour(frame.Bgra, frame.Width, frame.Height, l.X, l.Y, l.Width, l.Height) }), Json);
+        foreach (var item in JsonNode.Parse(core.Call("readItemLabels", coloured))!.AsArray()) items.Add(item!.DeepClone());
+        foreach (var item in JsonNode.Parse(core.Call("readTooltips", coloured))!.AsArray()) items.Add(item!.DeepClone());
         // A detail panel's condition line is large text (labels use small text).
         var panel = lines.FirstOrDefault(l => l.Text.StartsWith("Condition", StringComparison.Ordinal) && l.Height >= 20 * scale);
         if (panel is not null)

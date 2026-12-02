@@ -1,0 +1,401 @@
+{
+"source": "Windows OCR lines from probe run 1 on the ROG Ally: accessory hover tooltips (inventory), with line colours measured from the frames.",
+"tooltips": [
+{
+"frame": "run1-f0111",
+"lines": [
+{
+"Text": "Jellyfish Wristband",
+"X": 929,
+"Y": 157,
+"Width": 338,
+"Height": 32,
+"Color": "neutral"
+},
+{
+"Text": "-32% Bid Arrow Speed",
+"X": 932,
+"Y": 206,
+"Width": 292,
+"Height": 25,
+"Color": "green"
+},
+{
+"Text": "+54% Luck",
+"X": 932,
+"Y": 242,
+"Width": 140,
+"Height": 20,
+"Color": "green"
+},
+{
+"Text": "-1% Walkspeed",
+"X": 932,
+"Y": 279,
+"Width": 194,
+"Height": 25,
+"Color": "red"
+},
+{
+"Text": "+24% Energy Drink Time",
+"X": 932,
+"Y": 316,
+"Width": 326,
+"Height": 25,
+"Color": "blue"
+}
+]
+},
+{
+"frame": "run1-f0098",
+"lines": [
+{
+"Text": "Cow Dominus",
+"X": 953,
+"Y": 445,
+"Width": 245,
+"Height": 26,
+"Color": "neutral"
+},
+{
+"Text": "-32% Bid Arrow Speed",
+"X": 954,
+"Y": 494,
+"Width": 292,
+"Height": 25,
+"Color": "green"
+},
+{
+"Text": "+54% Luck",
+"X": 954,
+"Y": 530,
+"Width": 140,
+"Height": 20,
+"Color": "green"
+}
+]
+},
+{
+"frame": "run1-f0097",
+"lines": [
+{
+"Text": "Duck Valk",
+"X": 1188,
+"Y": 447,
+"Width": 176,
+"Height": 24,
+"Color": "neutral"
+},
+{
+"Text": "+9.3% Bid Recovery",
+"X": 1187,
+"Y": 494,
+"Width": 256,
+"Height": 25,
+"Color": "green"
+},
+{
+"Text": "+5.6% Tip Chance",
+"X": 1187,
+"Y": 530,
+"Width": 228,
+"Height": 25,
+"Color": "green"
+}
+]
+},
+{
+"frame": "run1-f0099",
+"lines": [
+{
+"Text": "Toxic Bucket Hat",
+"X": 951,
+"Y": 521,
+"Width": 298,
+"Height": 26,
+"Color": "neutral"
+},
+{
+"Text": "+4.8% Tip Chance",
+"X": 952,
+"Y": 570,
+"Width": 233,
+"Height": 25,
+"Color": "green"
+},
+{
+"Text": "+16% Walk",
+"X": 952,
+"Y": 606,
+"Width": 135,
+"Height": 20,
+"Color": "green"
+},
+{
+"Text": "ad",
+"X": 1136,
+"Y": 606,
+"Width": 31,
+"Height": 20,
+"Color": "green"
+}
+]
+},
+{
+"frame": "run1-f0102",
+"lines": [
+{
+"Text": "Elegant Business Backpack",
+"X": 833,
+"Y": 409,
+"Width": 486,
+"Height": 32,
+"Color": "neutral"
+},
+{
+"Text": "+103% Luck (was +80%) (+75% from void)",
+"X": 832,
+"Y": 458,
+"Width": 535,
+"Height": 25,
+"Color": "green"
+},
+{
+"Text": "+11% Energy Drink Time",
+"X": 832,
+"Y": 494,
+"Width": 314,
+"Height": 25,
+"Color": "green"
+},
+{
+"Text": "Focused: +28% to Luck",
+"X": 833,
+"Y": 531,
+"Width": 299,
+"Height": 20,
+"Color": "blue"
+}
+]
+},
+{
+"frame": "run1-f0103",
+"lines": [
+{
+"Text": "Military Radio Backpack",
+"X": 1089,
+"Y": 449,
+"Width": 426,
+"Height": 32,
+"Color": "neutral"
+},
+{
+"Text": "+47% Luck (+20% from Corrupted)",
+"X": 1088,
+"Y": 498,
+"Width": 451,
+"Height": 25,
+"Color": "green"
+},
+{
+"Text": "-4% Bid Recovery",
+"X": 1088,
+"Y": 534,
+"Width": 231,
+"Height": 25,
+"Color": "red"
+}
+]
+},
+{
+"frame": "run1-f0104",
+"lines": [
+{
+"Text": "Medic Backpack",
+"X": 938,
+"Y": 449,
+"Width": 288,
+"Height": 32,
+"Color": "neutral"
+},
+{
+"Text": "+20% Energy Drink Time",
+"X": 937,
+"Y": 498,
+"Width": 327,
+"Height": 25,
+"Color": "green"
+},
+{
+"Text": "+41% Luck",
+"X": 937,
+"Y": 534,
+"Width": 135,
+"Height": 20,
+"Color": "green"
+}
+]
+},
+{
+"frame": "run1-f0107",
+"lines": [
+{
+"Text": "Military Radio Backpack",
+"X": 888,
+"Y": 521,
+"Width": 426,
+"Height": 32,
+"Color": "neutral"
+},
+{
+"Text": "+10% NPC Offers Bonus",
+"X": 887,
+"Y": 570,
+"Width": 310,
+"Height": 20,
+"Color": "green"
+},
+{
+"Text": "+68% Luck",
+"X": 887,
+"Y": 606,
+"Width": 141,
+"Height": 20,
+"Color": "green"
+}
+]
+},
+{
+"frame": "run1-f0108",
+"lines": [
+{
+"Text": "Tactical Vest",
+"X": 1088,
+"Y": 521,
+"Width": 223,
+"Height": 26,
+"Color": "neutral"
+},
+{
+"Text": "+8.7% Bid Recovery",
+"X": 1089,
+"Y": 570,
+"Width": 258,
+"Height": 25,
+"Color": "green"
+},
+{
+"Text": "+55% Luck (+20% from Corrupted)",
+"X": 1089,
+"Y": 606,
+"Width": 448,
+"Height": 25,
+"Color": "green"
+}
+]
+},
+{
+"frame": "run1-f0112",
+"lines": [
+{
+"Text": "Military Stopwatch Wristband",
+"X": 839,
+"Y": 409,
+"Width": 522,
+"Height": 32,
+"Color": "neutral"
+},
+{
+"Text": "+19% Walkspeed",
+"X": 838,
+"Y": 458,
+"Width": 215,
+"Height": 25,
+"Color": "green"
+},
+{
+"Text": "+54% Luck (+15% from Gold)",
+"X": 838,
+"Y": 494,
+"Width": 367,
+"Height": 25,
+"Color": "green"
+},
+{
+"Text": "-6% Energy Drink Time",
+"X": 838,
+"Y": 531,
+"Width": 306,
+"Height": 25,
+"Color": "red"
+}
+]
+},
+{
+"frame": "run1-f0086",
+"lines": [
+{
+"Text": "Tactical Vest",
+"X": 195,
+"Y": 207,
+"Width": 223,
+"Height": 26,
+"Color": "neutral"
+},
+{
+"Text": "+110% Luck (+54% from Chrome)",
+"X": 196,
+"Y": 256,
+"Width": 427,
+"Height": 25,
+"Color": "green"
+},
+{
+"Text": "+8.2% Tip Chance",
+"X": 196,
+"Y": 292,
+"Width": 232,
+"Height": 25,
+"Color": "green"
+},
+{
+"Text": "+1.2%/min Golden Hour",
+"X": 196,
+"Y": 327,
+"Width": 308,
+"Height": 25,
+"Color": "blue"
+}
+]
+},
+{
+"frame": "run1-f0092",
+"lines": [
+{
+"Text": "Spec Ops Dominus",
+"X": 507,
+"Y": 7,
+"Width": 331,
+"Height": 32,
+"Color": "neutral"
+},
+{
+"Text": "+34% Bid Recovery",
+"X": 508,
+"Y": 56,
+"Width": 250,
+"Height": 25,
+"Color": "green"
+},
+{
+"Text": "-80% Bid Arrow Speed",
+"X": 508,
+"Y": 92,
+"Width": 296,
+"Height": 25,
+"Color": "green"
+}
+]
+}
+]
+}

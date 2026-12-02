@@ -7,7 +7,7 @@ import { makeEmptyData } from './defaults';
 import { CERTIFICATE_CATALOGUE } from './authentication';
 import { mergeReading, readItemHistory, type HistoryLog, type OcrLine } from './companion/itemHistory';
 import { addToInbox, proposeChanges, proposeScreenItems, screenItemKey } from './companion/historyChanges';
-import { readDetailPanel, readItemLabels, type ColouredLine, type ScreenItem } from './companion/screenReads';
+import { readDetailPanel, readItemLabels, readTooltips, type ColouredLine, type ScreenItem } from './companion/screenReads';
 import { readSaleToasts } from './companion/liveEvents';
 import type { AppData } from './types';
 
@@ -54,6 +54,9 @@ export const SHCore = {
     return JSON.stringify(readItemLabels(JSON.parse(linesJson) as ColouredLine[], d ? knownSlots(d) : new Map(), d ? d.gear.map(g => g.baseName) : [])
       .map(i => ({ ...i, key: screenItemKey(i) })));
   },
+  /** OCR lines (with Color) of one frame → accessory hover tooltips, each with its key (used to notice stats changed by grading). */
+  readTooltips: (linesJson: string): string =>
+    JSON.stringify(readTooltips(JSON.parse(linesJson) as ColouredLine[], new Map()).map(i => ({ ...i, key: screenItemKey(i) }))),
   /** OCR lines of one frame plus the star count measured in its panel → a Gavel in an inventory detail panel, or null. */
   readDetailPanel: (linesJson: string, stars: string | number): string => {
     const item = readDetailPanel(JSON.parse(linesJson) as OcrLine[], Number(stars));

@@ -12,6 +12,7 @@
 import type { AppData, GavelCharm, GavelTrophy, GearItem, Slot } from '../types';
 import type { PanelScan } from '../scanner/panel';
 import { applyDraft, knownSlots, matchDraft } from '../data/screenshotImport';
+import { generateGearName } from '../naming';
 import { snapName, type ScreenItem } from './screenReads';
 import type { HistoryEntry } from './itemHistory';
 
@@ -38,6 +39,8 @@ export interface CompanionProposal {
   /** For an 'item' like one already recorded: that record and what would change. */
   existingId?: string;
   changes?: string[];
+  /** A tooltip showed new stats for a recorded item (after grading): only its stats change. */
+  refresh?: boolean;
 }
 
 const REMOVING = (e: HistoryEntry) =>
@@ -163,6 +166,7 @@ export function describeDraft(d: PanelScan): string {
 /** Identity of a read item: the same item seen again on another frame or day gives the same id. */
 export function screenItemKey(item: ScreenItem): string {
   const d = item.draft;
+  if (d.kind === 'gear' && item.source === 'tooltip') return `item|tooltip|${d.baseName.toLowerCase()}|${Object.values(d.stats).join(',')}|${d.authentication.effect}:${d.authentication.value}`;
   if (d.kind === 'gear') return `item|gear|${d.baseName.toLowerCase()}|${d.mutation}|${d.conditionPct ?? ''}|${Object.values(d.stats).join(',')}|${d.authentication.effect}:${d.authentication.value}`;
   if (d.kind === 'gavel') return `item|gavel|${d.modifiers.map(m => `${m.mutation}:${m.boostPct}`).sort().join(',')}|${d.conditionPct ?? ''}|${d.stars}`;
   return `item|other|${JSON.stringify(d)}`;
@@ -180,6 +184,7 @@ export function proposeScreenItems(data: AppData, items: Array<ScreenItem & { se
     let d = item.draft;
     if (d.kind !== 'gear' && d.kind !== 'gavel') continue;
     const id = screenItemKey(item);
+    if (item.source === 'tooltip') { const r = proposeStatRefresh(data, item, names); if (r) out.push(r); continue; }
     // A label read before the companion had the inventory: use the known name and slot now.
     if (d.kind === 'gear') {
       const baseName = snapName(d.baseName, names);
@@ -211,6 +216,39 @@ export function proposeScreenItems(data: AppData, items: Array<ScreenItem & { se
   return out;
 }
 
+const STAT_KEYS = ['luck', 'energy', 'tip', 'walk', 'vehicle', 'recovery', 'zone', 'arrowReduction', 'npc'] as const;
+
+/**
+ * A tooltip whose stats differ from the one recorded copy that fits by a single common factor
+ * (as grading does) becomes "stats changed, update them?". Nothing is proposed when a recorded
+ * copy already shows exactly these stats, when the change is not one common factor, or when
+ * more than one copy could be the one.
+ */
+function proposeStatRefresh(data: AppData, item: ScreenItem & { seenAt: string }, names: string[]): CompanionProposal | undefined {
+  const d = item.draft;
+  if (d.kind !== 'gear') return undefined;
+  const baseName = snapName(d.baseName, names);
+  const keys = STAT_KEYS.filter(k => d.stats[k] !== 0);
+  const effect = (e: string) => e.toLowerCase().replace(/\s+/g, '');
+  const copies = data.gear.filter(g => g.baseName.toLowerCase() === baseName.toLowerCase()
+    && (!item.mutationHint || (g.mutation ?? '').toLowerCase().includes(item.mutationHint.toLowerCase()))
+    && STAT_KEYS.filter(k => (g.stats[k] ?? 0) !== 0).join() === keys.join()
+    && effect(g.authenticated ? g.authentication.effect : '') === effect(d.authentication.effect));
+  if (copies.some(g => keys.every(k => Math.abs(g.stats[k] - d.stats[k]) < 1e-6))) return undefined; // recorded exactly
+  const fits = copies.filter(g => {
+    const ratios = keys.map(k => d.stats[k] / g.stats[k]);
+    const r = ratios.slice().sort((a, b) => a - b)[ratios.length >> 1];
+    return r > 0.5 && r < 2.5 && ratios.every(x => x > 0) && keys.every(k => Math.abs(d.stats[k] - g.stats[k] * r) <= Math.max(0.6, Math.abs(d.stats[k]) * 0.03));
+  });
+  if (fits.length !== 1) return undefined;
+  const g = fits[0];
+  const changes = keys.filter(k => Math.abs(g.stats[k] - d.stats[k]) >= 1e-6).map(k => `${STAT_LABEL[k]} ${pct(g.stats[k])} → ${pct(d.stats[k])}`);
+  const entry: HistoryEntry = { key: screenItemKey(item), utcMinute: item.seenAt, name: baseName, mutations: [], action: 'Updated', detail: 'Seen in an inventory tooltip', issues: [], source: 'history' };
+  return { id: `${screenItemKey(item)}|${g.id}`, kind: 'item', target: 'gear', status: 'matched', candidateIds: [g.id], existingId: g.id, refresh: true, changes,
+    draft: { ...d, baseName, slot: g.slot }, entry,
+    summary: `${baseName}${g.gradeStars ? ` (${g.gradeStars}★)` : ''}: stats changed, as after grading (${changes.join('; ')}). Update them?` };
+}
+
 /**
  * Adds or updates the item a proposal read. chosenId: a slot for needs-slot ("Head", "Back",
  * "Wrist"); "new" or "update" for an item like a recorded one. Anything else changes nothing.
@@ -218,6 +256,12 @@ export function proposeScreenItems(data: AppData, items: Array<ScreenItem & { se
 function applyItem(data: AppData, p: CompanionProposal, now: string, chosenId?: string): AppData {
   let draft = p.draft;
   if (!draft || (draft.kind !== 'gear' && draft.kind !== 'gavel')) return data;
+  if (p.refresh) {
+    const stats = draft.kind === 'gear' ? draft.stats : undefined;
+    if (!stats || !data.gear.some(g => g.id === p.existingId)) return data;
+    return { ...data, gear: data.gear.map(g => g.id === p.existingId ? { ...g, stats: { ...g.stats, ...stats }, updatedAt: now,
+      name: generateGearName(g.baseName, { ...g.stats, ...stats }, g.authenticated, g.authentication) } : g) };
+  }
   if (p.status === 'needs-slot') {
     if (draft.kind !== 'gear' || !['Head', 'Back', 'Wrist'].includes(chosenId ?? '')) return data;
     draft = { ...draft, slot: chosenId as Slot };
