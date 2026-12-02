@@ -7,6 +7,7 @@ import type { CloudSync } from '../hooks/useCloudSync';
 import { CLOUD_SETUP_SQL, cloudConfigProblem, OWNER_PROJECT } from '../data/cloud';
 import { dateStamp, downloadText, Notice, type SetData } from '../ui';
 import { LinkTest } from '../components/LinkTest';
+import { CompanionInbox } from '../components/CompanionInbox';
 
 function prepareImportedGear(existing: GearItem[], incoming: GearItem[]): GearItem[] {
   const used = new Set(existing.map(x => x.id));
@@ -25,6 +26,11 @@ export function Settings({ data, setData, cloud }: { data: AppData; setData: Set
   return <section aria-labelledby="settings-heading">
     <h1 id="settings-heading">Settings</h1>
     {message && <Notice tone={message.tone}>{message.text}</Notice>}
+
+    <div className="prefSection" id="companion">
+      <h2>Ally companion</h2>
+      <CompanionInbox data={data} setData={setData} />
+    </div>
 
     {cloud && <CloudSection cloud={cloud} />}
 

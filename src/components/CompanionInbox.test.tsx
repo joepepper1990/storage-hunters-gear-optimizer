@@ -1,0 +1,94 @@
+// @vitest-environment jsdom
+import { useState } from 'react';
+import { afterEach, describe, expect, it } from 'vitest';
+import { makeEmptyData, ZERO_STATS } from '../defaults';
+import { exportJson, importJson } from '../data/storage';
+import { addToInbox, proposeChanges, resolveProposal } from '../companion/historyChanges';
+import { historyKey, type HistoryEntry } from '../companion/itemHistory';
+import { button, cleanup, click, render } from '../test/dom';
+import type { AppData, GearItem } from '../types';
+import { CompanionInbox } from './CompanionInbox';
+
+afterEach(cleanup);
+const NOW = '2026-12-02T09:00:00.000Z';
+const gear = (id: string, baseName: string, extra: Partial<GearItem> = {}): GearItem => ({
+  id, baseName, name: baseName, slot: 'Back', stats: { ...ZERO_STATS, luck: 50 }, authenticated: false,
+  authentication: { kind: 'None', effect: '', value: 0 }, favourite: false, createdAt: '', updatedAt: '', ...extra
+});
+const entry = (e: Partial<HistoryEntry>): HistoryEntry => {
+  const full: HistoryEntry = { key: '', utcMinute: '2026-12-01T20:00Z', name: 'Tactical Vest', mutations: [], action: 'Sold', detail: 'Sold - Shelf Sale', price: 10139.23, issues: [], ...e };
+  return { ...full, key: historyKey(full) };
+};
+
+function withInbox(): AppData {
+  const d = makeEmptyData();
+  d.gear = [gear('v1', 'Tactical Vest', { conditionPct: 66 }), gear('v2', 'Tactical Vest', { conditionPct: 71 }), gear('cow', 'Cow Dominus', { conditionPct: 53 })];
+  return addToInbox(d, proposeChanges(d, [
+    { entry: entry({ name: 'Cow Dominus', conditionPct: 53, price: 107011.17 }), count: 1 },
+    { entry: entry({}), count: 1 },
+    { entry: entry({ name: 'Kevlar Shield', action: 'Returned', detail: 'Unloaded to inventory', price: undefined }), count: 1 }
+  ]));
+}
+
+describe('companion inbox data', () => {
+  it('survives a backup and reload, and never adds a proposal twice', () => {
+    const d = withInbox();
+    expect(d.companionInbox?.proposals.map(p => p.status)).toEqual(['matched', 'ambiguous']);
+    expect(importJson(exportJson(d)).companionInbox).toEqual(d.companionInbox);
+    expect(addToInbox(d, d.companionInbox!.proposals)).toBe(d);
+  });
+  it('confirming removes the copy and records the resolution; a resolved change is not proposed again', () => {
+    const d = withInbox(), cow = d.companionInbox!.proposals[0];
+    const next = resolveProposal(d, cow.id, 'confirm', NOW);
+    expect(next.gear.map(g => g.id)).toEqual(['v1', 'v2']);
+    expect(next.companionInbox).toMatchObject({ resolved: [cow.id] });
+    expect(addToInbox(next, [cow]).companionInbox!.proposals.map(p => p.id)).not.toContain(cow.id);
+  });
+  it('an ambiguous change stays pending until a copy is chosen', () => {
+    const d = withInbox(), vest = d.companionInbox!.proposals[1];
+    expect(resolveProposal(d, vest.id, 'confirm', NOW)).toBe(d);
+    expect(resolveProposal(d, vest.id, 'confirm', NOW, 'v2').gear.map(g => g.id)).toEqual(['v1', 'cow']);
+  });
+  it('drops malformed proposals when loading', () => {
+    const d = withInbox();
+    const broken = JSON.parse(exportJson(d)) as AppData;
+    (broken.companionInbox!.proposals as unknown[]).push({ id: 'x', kind: 'explode' }, null);
+    expect(importJson(JSON.stringify(broken)).companionInbox!.proposals).toHaveLength(2);
+  });
+});
+
+describe('companion inbox on the phone', () => {
+  function Harness({ initial }: { initial: AppData }) {
+    const [data, setData] = useState(initial);
+    return <><CompanionInbox data={data} setData={setData} /><output id="gear">{data.gear.map(g => g.id).join(',')}</output></>;
+  }
+
+  it('says when there is nothing to review', async () => {
+    const root = await render(<CompanionInbox data={makeEmptyData()} setData={() => {}} />);
+    expect(root.textContent).toContain('Nothing to review');
+  });
+
+  it('confirms a matched sale, and needs a choice before confirming an ambiguous one', async () => {
+    const root = await render(<Harness initial={withInbox()} />);
+    expect(root.querySelectorAll('.inboxItem')).toHaveLength(2);
+    expect(root.textContent).toContain('Cow Dominus: sold for $107,011.17. Remove it from your inventory?');
+    await click(root.querySelectorAll<HTMLButtonElement>('.inboxItem button.primary')[0]);
+    expect(root.querySelector('#gear')?.textContent).toBe('v1,v2');
+
+    const confirm = button(root, 'Confirm');
+    expect(confirm.disabled).toBe(true);
+    expect(root.textContent).toContain('66% condition');
+    await click(root.querySelectorAll<HTMLInputElement>('.inboxChoice input')[1]);
+    expect(button(root, 'Confirm').disabled).toBe(false);
+    await click(button(root, 'Confirm'));
+    expect(root.querySelector('#gear')?.textContent).toBe('v1');
+    expect(root.textContent).toContain('Nothing to review');
+  });
+
+  it('dismissing changes nothing in the inventory', async () => {
+    const root = await render(<Harness initial={withInbox()} />);
+    await click(button(root, 'Dismiss'));
+    await click(button(root, 'Dismiss'));
+    expect(root.querySelector('#gear')?.textContent).toBe('v1,v2,cow');
+  });
+});

@@ -2,6 +2,7 @@ import { reconcileCurrentGear, reconcileSevenAccessories } from './currentCollec
 import { validateStatDeltas } from './statDeltas';
 import { DEFAULT_TROPHY_SETTINGS, makeInitialData, LOCKED_DEFAULT_SETTINGS } from '../defaults';
 import { canonicalEffect, currentPool } from '../authentication';
+import { RESOLVED_LIMIT } from '../companion/historyChanges';
 import { ARROW_MINIMUM } from '../engine/arrowMinimum';
 import type { AppData, CertificateRollLog, GavelTrophy, GearItem, TrophyOptimiserSettings } from '../types';
 import { generateGearName, generateTrophyName, inferBaseName } from '../naming';
@@ -308,8 +309,20 @@ export function normalizeData(raw: AppData, options: { preserveInventory?: boole
     trophies: storedTrophies,
     looseCharms: raw?.looseCharms??[],
     trophySettings: normalizeTrophySettings(raw?.trophySettings,Number(raw?.schemaVersion)<6),
-    gradeObservations: Array.isArray(raw?.gradeObservations) ? raw.gradeObservations.filter(validGradeObservation) : []
+    gradeObservations: Array.isArray(raw?.gradeObservations) ? raw.gradeObservations.filter(validGradeObservation) : [],
+    ...normalizeCompanionInbox(raw?.companionInbox)
   };
+}
+
+/** Keeps only well-formed proposals; the inbox is optional and absent until the companion writes it. */
+function normalizeCompanionInbox(raw: AppData['companionInbox'] | undefined): Pick<AppData, 'companionInbox'> {
+  if (!raw || typeof raw !== 'object') return {};
+  const kinds = ['remove', 'grade', 'new-item'], targets = ['gear', 'gavel', 'charm'], statuses = ['matched', 'ambiguous', 'not-owned'];
+  const proposals = Array.isArray(raw.proposals) ? raw.proposals.filter(p => p && typeof p.id === 'string' && kinds.includes(p.kind)
+    && targets.includes(p.target) && statuses.includes(p.status) && Array.isArray(p.candidateIds) && p.candidateIds.every(c => typeof c === 'string')
+    && typeof p.summary === 'string' && p.entry && typeof p.entry.name === 'string' && typeof p.entry.utcMinute === 'string') : [];
+  const resolved = Array.isArray(raw.resolved) ? raw.resolved.filter((id): id is string => typeof id === 'string').slice(-RESOLVED_LIMIT) : [];
+  return proposals.length || resolved.length ? { companionInbox: { proposals, resolved } } : {};
 }
 
 
