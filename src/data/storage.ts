@@ -317,7 +317,7 @@ export function normalizeData(raw: AppData, options: { preserveInventory?: boole
 /** Keeps only well-formed proposals; the inbox is optional and absent until the companion writes it. */
 function normalizeCompanionInbox(raw: AppData['companionInbox'] | undefined): Pick<AppData, 'companionInbox'> {
   if (!raw || typeof raw !== 'object') return {};
-  const kinds = ['remove', 'grade', 'new-item', 'item'], targets = ['gear', 'gavel', 'charm'], statuses = ['matched', 'ambiguous', 'not-owned', 'needs-slot'];
+  const kinds = ['remove', 'grade', 'new-item', 'item', 'authenticate'], targets = ['gear', 'gavel', 'charm', 'certificate'], statuses = ['matched', 'ambiguous', 'not-owned', 'needs-slot'];
   const proposals = Array.isArray(raw.proposals) ? raw.proposals.filter(p => p && typeof p.id === 'string' && kinds.includes(p.kind)
     && targets.includes(p.target) && statuses.includes(p.status) && Array.isArray(p.candidateIds) && p.candidateIds.every(c => typeof c === 'string')
     && typeof p.summary === 'string' && p.entry && typeof p.entry.name === 'string' && typeof p.entry.utcMinute === 'string'

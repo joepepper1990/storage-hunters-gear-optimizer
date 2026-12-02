@@ -2,7 +2,7 @@ import { certificateFamily } from '../authentication';
 import { useEffect, useMemo, useState } from 'react';
 import { ZERO_STATS } from '../defaults';
 import { activeCertificateOutcomeOptions, canonicalEffect, currentPool } from '../authentication';
-import { authModelTypeForOwnedCertificate, withObservedAuthenticationStats } from '../engine/certificateRolls';
+import { applyRollToItem, authModelTypeForOwnedCertificate, buildRecordedRoll, withObservedAuthenticationStats } from '../engine/certificateRolls';
 import { addOutcomeToItem, removeNumericAuthentication } from '../engine/dominance';
 import { optimise } from '../engine/optimizer';
 import { arrowDistance } from '../engine/gearLoadouts';
@@ -11,16 +11,6 @@ import { CERTIFICATE_TYPES, certificateLabel, type CertificateBatchInput } from 
 import { generateGearName } from '../naming';
 import type { AppData, AuthModelEntry, CertificateRollLog, GearItem, GearStats, OwnedCertificate } from '../types';
 import { itemTitle, Modal, NumberInput, STAT_LABELS } from '../ui';
-
-function applyRollToItem(item: GearItem, effect: string, value: number, type: AuthModelEntry['certificateType']): GearItem {
-  let base = removeNumericAuthentication(item);
-  if (base.authenticated) { base = structuredClone(base); base.authenticated = false; base.authentication = { kind: 'None', effect: '', value: 0 }; }
-  const updated = addOutcomeToItem(base, effect, value);
-  updated.authentication.kind = certificateFamily(type);
-  updated.name = generateGearName(updated.baseName, updated.stats, updated.authenticated, updated.authentication);
-  updated.updatedAt = new Date().toISOString();
-  return updated;
-}
 
 /** Records the actual in-game result for one certificate and consumes it. */
 export function RecordResultEditor({ data, certificate, initialItemId, onClose, onSave }: {
@@ -45,15 +35,7 @@ export function RecordResultEditor({ data, certificate, initialItemId, onClose, 
   const setFinal = (key: keyof GearStats, value: number) => setFinalStats(current => ({ ...ZERO_STATS, ...current, [key]: Number.isFinite(value) ? value : 0 }));
   const save = () => {
     if (!item || !preview) return;
-    // Same ranking as Best setup: distance to the Arrow band first, then the score.
-    const best = (gear: GearItem[]) => { const top = optimise(gear, data.settings, 1)[0]; return { distance: top ? arrowDistance(top.stats, data.settings) : Infinity, score: top?.score.total ?? 0 }; };
-    const was = best(data.gear), now = best(data.gear.map(g => g.id === preview.id ? preview : g));
-    const before = was.score, after = now.score;
-    const improved = now.distance < was.distance || (now.distance === was.distance && after > before);
-    onSave({ id: crypto.randomUUID(), date: new Date().toISOString(), certificateType: type, itemId: item.id, itemName: item.name, slot: item.slot,
-      previousAuthentication: item.authentication.effect, previousValue: item.authentication.value, newAuthentication: newAuth, newValue,
-      improvedBestSet: improved, bestScoreBefore: before, bestScoreAfter: after, certificateId: certificate.id,
-      certificateGradeStars: certificate.gradeStars, certificateMutation: certificate.mutation, certificateInventoryType: certificate.type }, preview);
+    onSave(buildRecordedRoll(data, certificate, item, preview, newAuth, newValue, new Date().toISOString(), crypto.randomUUID()), preview);
   };
 
   return <Modal title="Record result" onClose={onClose} actions={<>

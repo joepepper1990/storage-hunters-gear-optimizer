@@ -358,3 +358,14 @@ Tested on all 60 Item History frames from run 2 (`src/test/itemHistoryReads.json
   - authentication results: the item is not named on that screen, so the research log gets no authentication evidence from the screen yet;
   - certificates seen in panels;
   - Quick Sells: Item History covers these.
+
+## Companion v0.6: authentications and certificates
+
+- `readAuthResult` reads the authentication result screen ("AUTHENTICATED!" … "-17% Bid Arrow Speed").
+  - A reading is used only when its sign is shown. In run 2 the cursor hid the minus sign and a digit on one frame ("7%"), and the next frame read "−17%".
+  - It must also fall inside the certificate's known range: a Wooden certificate rolls Bid Arrow Speed between −60% and −12%.
+- Item History names the certificate and the item ("Wooden Certificate Of Authenticity — Used to authenticate Military Bullet Wristband", with the certificate's stars). Paired with the result seen within 2 minutes, it becomes one proposal: "… authenticated with a Wooden certificate (3★): −17% Bid Arrow Speed. Update its authentication, take one Wooden certificate off and log the roll?"
+  - Confirming uses the Certificates screen's own code (`applyRollToItem`, `buildRecordedRoll`, `applyRecordedCertificateRoll`, now in `src/engine/certificateRolls.ts`). The roll therefore joins the history and the empirical model exactly as if entered by hand.
+  - When several copies fit, the owner chooses which.
+  - With no readable result, or two different readings, it only offers to take the certificate off and asks for the result to be recorded by hand.
+- Tested on the real run-2 authentication. CI replays the result screen crop through Windows OCR.

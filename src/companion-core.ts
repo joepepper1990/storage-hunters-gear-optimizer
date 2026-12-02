@@ -6,7 +6,8 @@ import { fingerprint } from './data/sync';
 import { makeEmptyData } from './defaults';
 import { CERTIFICATE_CATALOGUE } from './authentication';
 import { mergeReading, readItemHistory, type HistoryLog, type OcrLine } from './companion/itemHistory';
-import { addToInbox, proposeChanges, proposeScreenItems, screenItemKey } from './companion/historyChanges';
+import { addToInbox, proposeAuthentications, proposeChanges, proposeScreenItems, screenItemKey } from './companion/historyChanges';
+import { readAuthResult, type AuthResult } from './companion/authResults';
 import { readDetailPanel, readItemLabels, readTooltips, type ColouredLine, type ScreenItem } from './companion/screenReads';
 import { readSaleToasts } from './companion/liveEvents';
 import type { AppData } from './types';
@@ -54,6 +55,8 @@ export const SHCore = {
     return JSON.stringify(readItemLabels(JSON.parse(linesJson) as ColouredLine[], d ? knownSlots(d) : new Map(), d ? d.gear.map(g => g.baseName) : [])
       .map(i => ({ ...i, key: screenItemKey(i) })));
   },
+  /** OCR lines of one frame → the authentication result shown ("-17% Bid Arrow Speed"), or null. */
+  readAuthResult: (linesJson: string, utcMinute: string): string => JSON.stringify(readAuthResult(JSON.parse(linesJson) as OcrLine[], utcMinute) ?? null),
   /** OCR lines (with Color) of one frame → accessory hover tooltips, each with its key (used to notice stats changed by grading). */
   readTooltips: (linesJson: string): string =>
     JSON.stringify(readTooltips(JSON.parse(linesJson) as ColouredLine[], new Map()).map(i => ({ ...i, key: screenItemKey(i) }))),
@@ -64,9 +67,13 @@ export const SHCore = {
   },
   /** Everything the companion has seen → the inventory with new review items (history, sale toasts, item labels and panels). */
   proposeAll: (dataJson: string, logJson: string, itemsJson: string): string => {
-    const d = data(dataJson), log = JSON.parse(logJson) as HistoryLog, items = JSON.parse(itemsJson) as Array<ScreenItem & { seenAt: string }>;
+    const d = data(dataJson), log = JSON.parse(logJson) as HistoryLog;
+    const all = JSON.parse(itemsJson) as Array<(ScreenItem | AuthResult) & { seenAt: string }>;
+    const items = all.filter((i): i is ScreenItem & { seenAt: string } => i.source !== 'auth-result');
+    const results = all.filter((i): i is AuthResult & { seenAt: string } => i.source === 'auth-result');
     const resolved = new Set(d.companionInbox?.resolved ?? []);
-    return JSON.stringify(addToInbox(d, [...proposeChanges(d, Object.values(log.entries), resolved), ...proposeScreenItems(d, items)]));
+    const entries = Object.values(log.entries);
+    return JSON.stringify(addToInbox(d, [...proposeChanges(d, entries, resolved), ...proposeAuthentications(d, entries, results, resolved), ...proposeScreenItems(d, items)]));
   },
   /** The inventory with proposals for the log's entries added to its review inbox (nothing applied). */
   proposeFromHistory: (dataJson: string, logJson: string): string => {

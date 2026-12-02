@@ -6,6 +6,7 @@ import historyReads from './test/itemHistoryReads.json';
 import toastReads from './test/saleToastReads.json';
 import screenReads from './test/itemScreenReads.json';
 import tooltipReads from './test/tooltipReads.json';
+import authReads from './test/authResultReads.json';
 
 /**
  * Parity cases for the Windows companion. Each case is a call to the shared core with JSON
@@ -25,7 +26,7 @@ const NOW = '2026-12-01T00:00:00.000Z', ID = '11111111-1111-4111-8111-1111111111
  * is a whole inventory is recorded as its fingerprint, which keeps the file small. */
 function cases(data: string) {
   const out: Array<{ name: string; fn: string; args: string[]; expected: string; expectedIs: 'json' | 'fingerprint' }> = [];
-  const call = (name: string, fn: 'normalise' | 'parsePanel' | 'matchDraft' | 'applyDraft' | 'fingerprint' | 'readItemHistory' | 'mergeHistory' | 'proposeFromHistory' | 'readSaleToasts' | 'readItemLabels' | 'readDetailPanel' | 'proposeAll' | 'readTooltips', ...args: string[]) => {
+  const call = (name: string, fn: 'normalise' | 'parsePanel' | 'matchDraft' | 'applyDraft' | 'fingerprint' | 'readItemHistory' | 'mergeHistory' | 'proposeFromHistory' | 'readSaleToasts' | 'readItemLabels' | 'readDetailPanel' | 'proposeAll' | 'readTooltips' | 'readAuthResult', ...args: string[]) => {
     const result = (SHCore[fn] as (...a: string[]) => string)(...args);
     const whole = fn === 'normalise' || fn === 'applyDraft' || fn === 'proposeFromHistory' || fn === 'proposeAll';
     out.push({ name, fn, args: args.map(a => a === data ? '$data' : a), expected: whole ? SHCore.fingerprint(result) : result, expectedIs: whole ? 'fingerprint' : 'json' });
@@ -61,6 +62,10 @@ function cases(data: string) {
   for (const frame of ['run1-f0111', 'run1-f0102']) {
     const read = call(`tooltip: ${frame}`, 'readTooltips', JSON.stringify(tooltipReads.tooltips.find(f => f.frame === frame)!.lines));
     items.push(...(JSON.parse(read) as object[]).map(i => ({ ...i, seenAt: '2026-12-01T18:30Z' })));
+  }
+  for (const frame of ['run2-f0032', 'run2-f0031']) {
+    const read = JSON.parse(call(`auth result: ${frame}`, 'readAuthResult', JSON.stringify(authReads.frames.find(f => f.frame === frame)!.lines), '2026-12-01T20:44Z')) as object | null;
+    if (read) items.push({ ...read, seenAt: '2026-12-01T20:44Z' });
   }
   call('propose all', 'proposeAll', data, log, JSON.stringify(items));
   return out;

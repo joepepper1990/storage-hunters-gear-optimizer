@@ -53,7 +53,7 @@ internal static class Program
         if (Directory.Exists(screensDir))
             foreach (var path in Directory.GetFiles(screensDir, "*.png").Order())
             {
-                var items = ItemScreens.Read(Load(path), ocr, core, scale: 1);
+                var items = ItemScreens.Read(Load(path), ocr, core, scale: 1, seenAt: new DateTimeOffset(2026, 12, 1, 20, 44, 30, TimeSpan.Zero));
                 screens.Add(new { file = Path.GetFileName(path), items = JsonDocument.Parse(items).RootElement });
             }
         var log = JsonDocument.Parse(tracker.LogJson).RootElement.GetProperty("entries");

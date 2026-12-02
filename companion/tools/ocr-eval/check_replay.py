@@ -45,6 +45,9 @@ if not (len(g68) == 1 and g68[0]['stars'] == 1 and g68[0]['modifiers'] == [{'mut
 hat = [i for i in items('run1-f0099.png') or [] if i['source'] == 'tooltip']
 if not (len(hat) == 1 and hat[0]['draft']['baseName'] == 'Toxic Bucket Hat' and hat[0]['draft']['stats']['tip'] == 4.8 and hat[0]['draft']['stats']['walk'] == 16):
     problems.append(f'Toxic Bucket Hat tooltip: {hat}')
+auth = [i for i in items('run2-f0032.png') or [] if i['source'] == 'auth-result']
+if not (len(auth) == 1 and auth[0]['effect'] == 'Bid Arrow Speed' and auth[0]['value'] == -17):
+    problems.append(f'authentication result: {auth}')
 if items('run2-f0017.png') != []: problems.append(f'certificate panel must not be proposed: {items("run2-f0017.png")}')
 
 print(f"{r.get('entryCount')} entries from {len(r.get('frames', []))} crops ({r.get('ocrLanguage')})")

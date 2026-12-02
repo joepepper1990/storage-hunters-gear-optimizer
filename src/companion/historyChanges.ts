@@ -9,15 +9,17 @@
  * "matched"; several are "ambiguous" (the owner picks); none is "not owned". Moves between
  * inventory, storage and shelves change nothing the optimiser uses, so they are not proposed.
  */
-import type { AppData, GavelCharm, GavelTrophy, GearItem, Slot } from '../types';
+import type { AppData, GavelCharm, GavelTrophy, GearItem, OwnedCertificate, Slot } from '../types';
+import { applyRecordedCertificateRoll, applyRollToItem, authModelTypeForOwnedCertificate, buildRecordedRoll } from '../engine/certificateRolls';
+import { plausibleRoll, type AuthResult } from './authResults';
 import type { PanelScan } from '../scanner/panel';
 import { applyDraft, knownSlots, matchDraft } from '../data/screenshotImport';
 import { generateGearName } from '../naming';
 import { snapName, type ScreenItem } from './screenReads';
 import type { HistoryEntry } from './itemHistory';
 
-export type ProposalKind = 'remove' | 'grade' | 'new-item' | 'item';
-export type ProposalTarget = 'gear' | 'gavel' | 'charm';
+export type ProposalKind = 'remove' | 'grade' | 'new-item' | 'item' | 'authenticate';
+export type ProposalTarget = 'gear' | 'gavel' | 'charm' | 'certificate';
 /** For an 'item' (read from a label or panel): matched = new, ambiguous = like one already recorded, needs-slot = slot unknown. */
 export type MatchStatus = 'matched' | 'ambiguous' | 'not-owned' | 'needs-slot';
 
@@ -41,6 +43,9 @@ export interface CompanionProposal {
   changes?: string[];
   /** A tooltip showed new stats for a recorded item (after grading): only its stats change. */
   refresh?: boolean;
+  /** For 'authenticate': the result read on screen, and the certificate stack to take one from. */
+  auth?: { effect: string; value: number; certificateType: OwnedCertificate['type'] };
+  certificateId?: string;
 }
 
 const REMOVING = (e: HistoryEntry) =>
@@ -80,6 +85,49 @@ function money(v: number | undefined): string {
 export function proposalBase(e: HistoryEntry): string {
   if (e.action === 'Sold' && e.price !== undefined) return `sale|${lower(e.name).replace(/\s+/g, '')}|${e.price.toFixed(2)}`;
   return e.key;
+}
+
+const CERTIFICATE_TYPES: OwnedCertificate['type'][] = ['Wooden Certificate of Authenticity', 'Ripped Certificate of Authenticity',
+  'Premium Certificate of Authenticity', 'Limited Certificate of Authenticity', 'Certificate of Clownticity'];
+const certificateType = (name: string) => CERTIFICATE_TYPES.find(t => t.toLowerCase() === name.trim().toLowerCase());
+const minutes = (utcMinute: string) => Date.parse(utcMinute.replace('Z', ':00Z')) / 60000;
+const certName = (t: string) => t.replace(' Certificate of Authenticity', ' certificate').replace('Certificate of Clownticity', 'Clownticity certificate');
+
+/**
+ * A certificate "Used to authenticate <item>" in Item History. With the result read on screen
+ * within two minutes (one reading, plausible for that certificate), it becomes "update the item's
+ * authentication, take one certificate off and log the roll"; without one, just "take one off".
+ */
+export function proposeAuthentications(data: AppData, entries: Array<{ entry: HistoryEntry; count: number }>, results: Array<AuthResult & { seenAt: string }>,
+  resolved: ReadonlySet<string> = new Set()): CompanionProposal[] {
+  const out: CompanionProposal[] = [];
+  for (const { entry: e, count } of entries) {
+    const type = certificateType(e.name);
+    const target = /Used to authenticate (.+)$/i.exec(e.detail)?.[1]?.trim();
+    if (!type || e.action !== 'Used' || !target || e.issues.length) continue;
+    const stacks = data.ownedCertificates.filter(c => c.type === type && c.quantity > 0 && (e.stars === undefined || (c.gradeStars ?? 0) === e.stars));
+    const at = minutes(e.utcMinute);
+    const seen = results.filter(r => Math.abs(minutes(r.seenAt) - at) <= 2 && plausibleRoll(type, r.effect, r.value));
+    const distinct = [...new Map(seen.map(r => [`${r.effect}|${r.value}`, r])).values()];
+    const copies = data.gear.filter(g => g.baseName.toLowerCase() === target.toLowerCase()).map(g => g.id);
+    const stars = e.stars ? ` (${e.stars}★)` : '';
+    for (let n = 0; n < count; n++) {
+      const id = `${proposalBase(e)}#${n}`;
+      if (resolved.has(id)) continue;
+      if (distinct.length === 1 && n === 0) {
+        const r = distinct[0];
+        out.push({ id, kind: 'authenticate', target: 'gear', status: status(copies), candidateIds: copies, entry: e,
+          auth: { effect: r.effect, value: r.value, certificateType: type }, ...(stacks.length === 1 ? { certificateId: stacks[0].id } : {}),
+          summary: `${target} authenticated with a ${certName(type)}${stars}: ${r.value > 0 ? '+' : ''}${r.value}% ${r.effect}. ` +
+            (stacks.length === 1 ? `Update its authentication, take one ${certName(type)} off and log the roll?` : 'Update its authentication? (No single matching certificate is recorded, so none is taken off.)') });
+      } else {
+        out.push({ id, kind: 'remove', target: 'certificate', status: status(stacks.map(s => s.id)), candidateIds: stacks.map(s => s.id), entry: e,
+          summary: `${certName(type)[0].toUpperCase()}${certName(type).slice(1)}${stars} used to authenticate ${target}. Take one off your certificates? ` +
+            (distinct.length > 1 ? 'The result was read in more than one way, so record it on the Certificates screen.' : 'Its result was not seen, so record it on the Certificates screen.') });
+      }
+    }
+  }
+  return out;
 }
 
 /** Proposals for entries not yet resolved. `resolved` holds ids the owner confirmed or dismissed. */
@@ -130,6 +178,12 @@ export function proposeChanges(data: AppData, entries: Array<{ entry: HistoryEnt
  */
 export function applyProposal(data: AppData, p: CompanionProposal, now: string, chosenId?: string): AppData {
   if (p.kind === 'new-item') return data; // details come from reading the item's panel
+  if (p.kind === 'authenticate') return applyAuthentication(data, p, now, chosenId);
+  if (p.target === 'certificate') {
+    const id = chosenId ?? (p.status === 'matched' ? p.candidateIds[0] : undefined);
+    if (!id || !p.candidateIds.includes(id) || !data.ownedCertificates.some(c => c.id === id && c.quantity > 0)) return data;
+    return { ...data, ownedCertificates: data.ownedCertificates.map(c => c.id === id ? { ...c, quantity: c.quantity - 1 } : c) };
+  }
   if (p.kind === 'item') return applyItem(data, p, now, chosenId);
   const id = chosenId ?? (p.status === 'matched' ? p.candidateIds[0] : undefined);
   if (!id || !p.candidateIds.includes(id)) return data;
@@ -247,6 +301,18 @@ function proposeStatRefresh(data: AppData, item: ScreenItem & { seenAt: string }
   return { id: `${screenItemKey(item)}|${g.id}`, kind: 'item', target: 'gear', status: 'matched', candidateIds: [g.id], existingId: g.id, refresh: true, changes,
     draft: { ...d, baseName, slot: g.slot }, entry,
     summary: `${baseName}${g.gradeStars ? ` (${g.gradeStars}★)` : ''}: stats changed, as after grading (${changes.join('; ')}). Update them?` };
+}
+
+function applyAuthentication(data: AppData, p: CompanionProposal, now: string, chosenId?: string): AppData {
+  const id = chosenId ?? (p.status === 'matched' ? p.candidateIds[0] : undefined);
+  const item = data.gear.find(g => g.id === id);
+  if (!item || !p.auth || !p.candidateIds.includes(item.id)) return data;
+  const certificate = data.ownedCertificates.find(c => c.id === p.certificateId && c.quantity > 0);
+  const modelType = authModelTypeForOwnedCertificate(certificate ?? ({ type: p.auth.certificateType } as OwnedCertificate));
+  const updated = { ...applyRollToItem(item, p.auth.effect, p.auth.value, modelType), updatedAt: now };
+  if (!certificate) return { ...data, gear: data.gear.map(g => g.id === item.id ? updated : g) };
+  const roll = buildRecordedRoll(data, certificate, item, updated, p.auth.effect, p.auth.value, now, crypto.randomUUID());
+  return applyRecordedCertificateRoll(data, certificate.id, roll, updated);
 }
 
 /**

@@ -18,6 +18,10 @@ function candidateLabel(data: AppData, p: CompanionProposal, id: string): string
     const t = data.trophies.find(x => x.id === id);
     return t ? [t.modifiers.map(m => `${m.mutation} +${m.boostPct}%`).join(' '), t.conditionPct !== undefined ? `${t.conditionPct}% condition` : undefined].filter(Boolean).join(' · ') : 'copy no longer recorded';
   }
+  if (p.target === 'certificate') {
+    const c = data.ownedCertificates.find(x => x.id === id);
+    return c ? `${c.type}${c.gradeStars ? ` ${c.gradeStars}★` : ''} · ${c.quantity} left` : 'certificate no longer recorded';
+  }
   const [, , type, value] = id.split(':');
   return `${type} charm ${value}`;
 }
