@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.22621.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>SH-Companion</AssemblyName>
+    <RootNamespace>Companion.Windows</RootNamespace>
+    <Version>0.1.0</Version>
+    <ApplicationManifest>..\..\tools\Probe\app.manifest</ApplicationManifest>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The probe's measured capture and OCR code, shared as source (one copy). -->
+    <Compile Include="..\..\tools\Probe\Frame.cs" Link="Capture\Frame.cs" />
+    <Compile Include="..\..\tools\Probe\WgcCapture.cs" Link="Capture\WgcCapture.cs" />
+    <Compile Include="..\..\tools\Probe\Ocr.cs" Link="Capture\Ocr.cs" />
+    <Compile Include="..\..\tools\Probe\GameWindow.cs" Link="Capture\GameWindow.cs" />
+    <Compile Include="..\..\tools\Probe\Native.cs" Link="Capture\Native.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Companion.Core\Companion.Core.csproj" />
+  </ItemGroup>
+</Project>

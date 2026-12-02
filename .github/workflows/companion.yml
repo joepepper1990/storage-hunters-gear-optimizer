@@ -55,6 +55,17 @@ jobs:
           if (-not (Test-Path windows-ocr.json)) { Write-Host 'No OCR output was written.'; exit 1 }
           python companion/tools/ocr-eval/score.py companion/fixtures/ocr/labels.json windows-ocr.json
 
+      - name: Publish the companion
+        run: dotnet publish companion/src/Companion.Windows -c Release -o out-companion
+
+      - name: Companion replays recorded Item History through Windows OCR and the shared core
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath out-companion/SH-Companion.exe -ArgumentList '--replay-roi','companion/fixtures/history-roi','replay.json','--core','dist/companion-core.js' -Wait -PassThru
+          Write-Host "exit code $($p.ExitCode)"
+          if (-not (Test-Path replay.json)) { Write-Host 'No replay output was written.'; exit 1 }
+          python companion/tools/ocr-eval/check_replay.py replay.json
+
       - name: Upload build
         uses: actions/upload-artifact@v4
         with:
@@ -64,6 +75,8 @@ jobs:
             selftest.json
             windows-ocr.json
             ocr-score.json
+            out-companion/SH-Companion.exe
+            replay.json
 
       - name: Publish download (main only)
         if: github.event_name != 'pull_request'
@@ -74,3 +87,13 @@ jobs:
           $tag = 'probe-latest'
           gh release delete $tag --yes --cleanup-tag 2>$null
           gh release create $tag out/SH-Probe.exe --title 'Storage Hunters Probe v0.2 (Phase 0 test tool, run 2)' --notes 'One-off diagnostic tool for the ROG Ally. Download SH-Probe.exe, run it, follow the on-screen steps (run 2 covers only the screens run 1 missed), and attach the zip it leaves on your Desktop to a new release in this repository (releases accept files up to 2 GB).' --prerelease
+
+      - name: Publish companion test build (main only)
+        if: github.event_name != 'pull_request'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = 'companion-latest'
+          gh release delete $tag --yes --cleanup-tag 2>$null
+          gh release create $tag out-companion/SH-Companion.exe --title 'Storage Hunters Companion v0.1 (test build)' --notes 'First test build for the ROG Ally. Sign in with your app''s Cloud sync email and password, press Start, then open Item History in Storage Hunters and page through it. New sales, grading and arrivals appear on your phone under Settings -> Ally companion to confirm. It only watches the screen. Not yet tested on the Ally.' --prerelease

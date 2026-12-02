@@ -1,0 +1,165 @@
+using System.Net;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using Companion.Core;
+
+namespace Companion.Tests;
+
+/// <summary>Shared fixtures: the built bundle, the recorded inventory and the run-2 Item History OCR.</summary>
+public static class Fixtures
+{
+    public static string Repo([System.Runtime.CompilerServices.CallerFilePath] string here = "") =>
+        Path.GetFullPath(Path.Combine(Path.GetDirectoryName(here)!, "..", "..", ".."));
+    private static readonly Lazy<SharedCore> CoreValue = new(() => new SharedCore(File.ReadAllText(Path.Combine(Repo(), "dist", "companion-core.js"))));
+    public static SharedCore Core => CoreValue.Value;
+    public static string Data => JsonNode.Parse(File.ReadAllText(Path.Combine(Repo(), "companion", "fixtures", "core-parity.json")))!["data"]!.GetValue<string>();
+
+    public static IEnumerable<(string Frame, List<OcrText> Lines)> HistoryFrames()
+    {
+        var root = JsonNode.Parse(File.ReadAllText(Path.Combine(Repo(), "src", "test", "itemHistoryReads.json")))!;
+        foreach (var f in root["frames"]!.AsArray())
+            yield return (f!["frame"]!.GetValue<string>(), f["lines"]!.AsArray().Select(l => new OcrText(
+                l!["Text"]!.GetValue<string>(), l["X"]!.GetValue<int>(), l["Y"]!.GetValue<int>(), l["Width"]!.GetValue<int>(), l["Height"]!.GetValue<int>())).ToList());
+    }
+}
+
+public class HistoryTrackerTests
+{
+    [Fact]
+    public void Reads_every_recorded_Item_History_page_once_and_keeps_the_log_across_restarts()
+    {
+        var file = Path.Combine(Path.GetTempPath(), $"sh-history-{Guid.NewGuid():N}.json");
+        try
+        {
+            var tracker = new HistoryTracker(Fixtures.Core, file);
+            var added = 0;
+            foreach (var (_, lines) in Fixtures.HistoryFrames()) added += tracker.Add(lines)!.Added;
+            Assert.True(added > 100, $"only {added} entries added");
+            foreach (var (_, lines) in Fixtures.HistoryFrames()) Assert.Equal(0, tracker.Add(lines)!.Added);
+
+            var restarted = new HistoryTracker(Fixtures.Core, file);
+            Assert.Equal(tracker.Entries, restarted.Entries);
+            foreach (var (_, lines) in Fixtures.HistoryFrames().Take(5)) Assert.Equal(0, restarted.Add(lines)!.Added);
+        }
+        finally { File.Delete(file); }
+    }
+
+    [Fact]
+    public void Ignores_screens_that_are_not_Item_History()
+    {
+        var tracker = new HistoryTracker(Fixtures.Core);
+        Assert.Null(tracker.Add([new OcrText("My Inventory", 400, 150, 200, 30), new OcrText("Page 1 of 3", 900, 900, 120, 20)]));
+        Assert.Equal(0, tracker.Entries);
+    }
+
+    [Fact]
+    public void Scales_the_panel_region_with_the_window() =>
+        Assert.Equal((280, 140, 400, 340), ItemHistoryRegion.For(960, 540));
+}
+
+/// <summary>A fake Supabase: records requests and answers from a script.</summary>
+sealed class FakeSupabase : HttpMessageHandler
+{
+    public readonly List<(HttpMethod Method, string Url, string? Body, Dictionary<string, string> Headers)> Requests = [];
+    public Func<HttpRequestMessage, string?, (HttpStatusCode, string)> Answer = (_, _) => (HttpStatusCode.OK, "[]");
+    protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+    {
+        var body = request.Content is null ? null : await request.Content.ReadAsStringAsync(ct);
+        Requests.Add((request.Method, request.RequestUri!.ToString(), body, request.Headers.ToDictionary(h => h.Key, h => string.Join(",", h.Value))));
+        var (status, text) = Answer(request, body);
+        return new HttpResponseMessage(status) { Content = new StringContent(text, Encoding.UTF8, "application/json") };
+    }
+}
+
+sealed class MemoryTokens : ITokenStore
+{
+    public string? Token;
+    public string? Load() => Token;
+    public void Save(string refreshToken) => Token = refreshToken;
+    public void Clear() => Token = null;
+}
+
+public class CloudTests
+{
+    private static readonly CloudProject Project = new("https://example.supabase.co", "sb_publishable_test");
+    private static readonly CloudSession Session = new("access", "refresh", "user-1", DateTimeOffset.UtcNow.AddHours(1));
+    private const string TokenReply = """{"access_token":"a2","refresh_token":"r2","expires_in":3600,"user":{"id":"user-1"}}""";
+
+    [Fact]
+    public async Task Signs_in_with_the_publishable_key_and_stores_only_the_refresh_token()
+    {
+        var fake = new FakeSupabase { Answer = (_, _) => (HttpStatusCode.OK, TokenReply) };
+        var tokens = new MemoryTokens();
+        var session = await new CloudAuth(new HttpClient(fake), Project, tokens).SignInAsync(" me@example.com ", "pw");
+        Assert.Equal(("a2", "user-1"), (session.AccessToken, session.UserId));
+        Assert.Equal("r2", tokens.Token);
+        var (method, url, body, headers) = fake.Requests.Single();
+        Assert.Equal(HttpMethod.Post, method);
+        Assert.Equal("https://example.supabase.co/auth/v1/token?grant_type=password", url);
+        Assert.Equal("sb_publishable_test", headers["apikey"]);
+        Assert.Equal("me@example.com", JsonNode.Parse(body!)!["email"]!.GetValue<string>());
+    }
+
+    [Fact]
+    public async Task Resuming_rotates_the_refresh_token_and_a_rejected_token_means_sign_in_again()
+    {
+        var tokens = new MemoryTokens { Token = "r1" };
+        var fake = new FakeSupabase { Answer = (_, _) => (HttpStatusCode.OK, TokenReply) };
+        Assert.NotNull(await new CloudAuth(new HttpClient(fake), Project, tokens).ResumeAsync());
+        Assert.Equal("r2", tokens.Token);
+        fake.Answer = (_, _) => (HttpStatusCode.BadRequest, """{"error_description":"Invalid Refresh Token"}""");
+        Assert.Null(await new CloudAuth(new HttpClient(fake), Project, tokens).ResumeAsync());
+        Assert.Null(tokens.Token);
+    }
+
+    private static string LogFromRun2()
+    {
+        var tracker = new HistoryTracker(Fixtures.Core);
+        foreach (var (_, lines) in Fixtures.HistoryFrames()) tracker.Add(lines);
+        return tracker.LogJson;
+    }
+
+    private static string Row(string data, long revision) => new JsonArray(new JsonObject { ["data"] = JsonNode.Parse(data), ["revision"] = revision }).ToJsonString();
+
+    [Fact]
+    public async Task Delivers_proposals_with_a_conditional_write_and_retries_when_another_device_wrote_first()
+    {
+        var data = Fixtures.Data; long revision = 7; var writes = 0;
+        var fake = new FakeSupabase();
+        fake.Answer = (request, body) =>
+        {
+            if (request.Method == HttpMethod.Get) return (HttpStatusCode.OK, Row(data, revision));
+            writes++;
+            if (writes == 1) { revision = 8; return (HttpStatusCode.OK, "[]"); } // the phone saved in between
+            Assert.Contains("revision=eq.8", request.RequestUri!.Query);
+            var sent = JsonNode.Parse(body!)!;
+            Assert.Equal(9, sent["revision"]!.GetValue<long>());
+            data = sent["data"]!.ToJsonString(); revision = 9;
+            return (HttpStatusCode.OK, """[{"revision":9}]""");
+        };
+        var cloud = new CloudInventory(new HttpClient(fake), Project, () => Session);
+        var delivery = new ProposalDelivery(Fixtures.Core, cloud);
+        Assert.Equal(DeliveryResult.Delivered, await delivery.DeliverAsync(LogFromRun2()));
+        Assert.Equal(2, writes);
+
+        var inbox = JsonNode.Parse(data)!["companionInbox"]!;
+        Assert.True(inbox["proposals"]!.AsArray().Count > 5);
+        // Nothing in the inventory itself changed: the gear list is the one read from the cloud.
+        Assert.Equal(JsonNode.Parse(Fixtures.Core.Normalise(Fixtures.Data))!["gear"]!.ToJsonString(), JsonNode.Parse(data)!["gear"]!.ToJsonString());
+        // Delivering the same log again writes nothing.
+        Assert.Equal(DeliveryResult.NothingNew, await delivery.DeliverAsync(LogFromRun2()));
+        Assert.Equal(2, writes);
+    }
+
+    [Fact]
+    public async Task Never_writes_data_from_a_newer_website_version_or_when_there_is_no_cloud_copy()
+    {
+        var newer = JsonNode.Parse(Fixtures.Data)!; newer["schemaVersion"] = Fixtures.Core.SchemaVersion + 1;
+        var fake = new FakeSupabase { Answer = (r, _) => r.Method == HttpMethod.Get ? (HttpStatusCode.OK, Row(newer.ToJsonString(), 3)) : throw new InvalidOperationException("must not write") };
+        var delivery = new ProposalDelivery(Fixtures.Core, new CloudInventory(new HttpClient(fake), Project, () => Session));
+        Assert.Equal(DeliveryResult.NewerSchema, await delivery.DeliverAsync(LogFromRun2()));
+        fake.Answer = (r, _) => r.Method == HttpMethod.Get ? (HttpStatusCode.OK, "[]") : throw new InvalidOperationException("must not write");
+        Assert.Equal(DeliveryResult.NoCloudCopy, await delivery.DeliverAsync(LogFromRun2()));
+    }
+}

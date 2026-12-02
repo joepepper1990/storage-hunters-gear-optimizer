@@ -268,3 +268,28 @@ Tested on all 60 Item History frames from run 2 (`src/test/itemHistoryReads.json
    - commit a value only when both agree, and send everything else to review.
 
    This combination committed no wrong numbers on the run-1 set. RapidOCR's speed on the Ally still needs measuring; run 2 can't measure it, so the Phase 1 build must.
+
+## Phase 1, step 2: proposals, phone review list, companion v0.1
+
+- **Proposals** (`src/companion/historyChanges.ts`): complete Item History entries about accessories, Gavels and charms become proposals:
+  - **remove**: sold, handed in, or used for authentication;
+  - **grade**: returned from grading at N★;
+  - **new item**: unloaded or picked up.
+
+  Each proposal is matched to an owned copy by name, mutations, stars and condition. The result is *matched*, *ambiguous* (the owner chooses) or *not owned* (nothing to change). Moves and listings are not proposed, and nothing is applied automatically.
+- **Phone review list:** proposals live in an optional `companionInbox` in the synced data. Settings → **Ally companion** lists them with Confirm or Dismiss, and Home shows how many are waiting. Confirming uses the normal save, and resolved ids are never proposed again.
+- **Companion v0.1** (`companion/src/Companion.Windows`, `SH-Companion.exe`):
+  - **Sign-in:** the app's own Cloud sync account. Only the refresh token is stored, encrypted for the Windows user (DPAPI).
+  - **Shared core:** downloaded from the website, checked against its SHA-256, and cached for offline use.
+  - **Live loop:** Windows Graphics Capture on the Roblox window. Windows OCR at 1× reads only the Item History panel region, once it has changed and settled. Readings are merged into a saved log.
+  - **Delivery to the phone:** a conditional write of the inventory row, starting from the latest cloud copy and adding only review items. If another device writes first, it retries. It never writes data from a newer website version.
+- **Tests:**
+  - `Companion.Tests` covers sign-in and token rotation against a fake Supabase, and conditional delivery with a race against the phone.
+  - It also checks two refusals: data from a newer schema, and a missing cloud copy.
+  - The history tracker is replayed over all 60 recorded pages, including across a restart.
+  - Windows CI replays 8 recorded Item History panel crops through the real pipeline (Windows OCR, shared core, log) and checks that known entries come out exactly.
+- **Not done yet:**
+  - live presence on the phone (the link-test channel);
+  - remote Start and Stop;
+  - a tray icon.
+- **Not yet run on the Ally:** everything live in v0.1 is untested on the device until the owner runs it.
