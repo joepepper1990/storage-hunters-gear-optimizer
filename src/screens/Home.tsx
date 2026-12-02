@@ -48,6 +48,7 @@ export function Home({data,setData,best,loadouts,view,queue,onOpen}: {
    <details className="compactDetails"><summary>Bonus assumptions</summary><ul className="plainList"><li>Golden Hour: +100% at maximum</li><li>Droughtbreaker: 0 stacks</li><li>Intermission: 0% · one-auction boost excluded</li><li>Charms: +{num(charmLuck)}% · separate from gear slider</li></ul></details>
   </article>
   <div className="sectionTitle"><h2>Best Set</h2><button className="link" onClick={()=>onOpen('Equipment')}>Manage →</button></div>
+  <WornCheck data={data} best={best}/>
   <BestSetCards best={best}/>
   <details className="drawer"><summary>Alternative sets</summary>{alternatives.map(c=><div className="alternativeRow" key={[c.head.id,c.back.id,c.wrist.id].join('|')}><strong>{num(c.stats.luck)}% Luck · {num(c.stats.arrowReduction)}% Arrow</strong><small>{[c.head,c.back,c.wrist].map(itemTitle).join(' / ')}</small></div>)}</details>
   {loadouts&&<GradeAdvice data={data} loadouts={loadouts}/>}
@@ -64,4 +65,17 @@ function AllyBanner({data,onOpen}:{data:AppData;onOpen:()=>void}){
   if(!pending&&!done)return null;
   const parts=[done?`${done===1?'1 change':`${done} changes`} made automatically today`:'',pending?`${pending===1?'1 needs':`${pending} need`} you`:''].filter(Boolean);
   return <div className="notice" role="status">Ally: {parts.join(' · ')} <button className="link" onClick={onOpen}>{pending?'Review →':'See →'}</button></div>;
+}
+
+/**
+ * Whether the set worn in game is the Best Set, from the TOTAL BONUSES box the Ally last read
+ * (Arrow and Luck totals). Within 1% counts as the same, since the box rounds.
+ */
+export function WornCheck({data,best}:{data:AppData;best?:GearLoadoutResult}){
+  const worn=data.companionInbox?.worn;
+  if(!worn||!best)return null;
+  const when=new Date(worn.seenAt.length===17?worn.seenAt.replace('Z',':00Z'):worn.seenAt).toLocaleString();
+  const same=Math.abs(worn.luck-best.stats.luck)<=1&&Math.abs(worn.arrowReduction-best.stats.arrowReduction)<=1;
+  if(same)return <p className="note wornCheck">You're wearing your Best Set ✓ <small className="muted">(seen {when})</small></p>;
+  return <div className="notice wornCheck" role="status">You're wearing {num(worn.arrowReduction)}% Arrow · {num(worn.luck)}% Luck, not your Best Set ({num(best.stats.arrowReduction)}% Arrow · {num(best.stats.luck)}% Luck). Wear {[best.head,best.back,best.wrist].map(itemTitle).join(' / ')}. <small className="muted">(seen {when})</small></div>;
 }

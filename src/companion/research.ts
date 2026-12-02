@@ -20,13 +20,14 @@ function historyData(e: HistoryEntry): Record<string, unknown> {
   return { ...rest, arrival: ARRIVAL.test(e.detail) };
 }
 
-export function researchRecords(log: HistoryLog, items: Array<(ScreenItem | AuthResult) & { seenAt: string }>): ResearchRecord[] {
+export function researchRecords(log: HistoryLog, items: Array<(ScreenItem | AuthResult | { source: 'totals' }) & { seenAt: string }>): ResearchRecord[] {
   const out: ResearchRecord[] = [];
   const entries = Object.values(log.entries);
   for (const { entry, count } of entries)
     for (let n = 0; n < count; n++) out.push({ key: `h|${entry.key}#${n}`, kind: 'history', observedAt: iso(entry.utcMinute), data: historyData(entry) });
   const uses = entries.map(x => x.entry).filter(e => e.action === 'Used' && certificateType(e.name) && /Used to authenticate/i.test(e.detail));
   for (const item of items) {
+    if (item.source === 'totals') continue;
     if (item.source === 'auth-result') {
       const near = uses.filter(u => Math.abs(minutes(u.utcMinute) - minutes(item.seenAt)) <= 2);
       const use = near.length === 1 ? near[0] : undefined;

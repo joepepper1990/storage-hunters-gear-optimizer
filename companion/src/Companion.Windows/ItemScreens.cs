@@ -33,6 +33,13 @@ internal static class ItemScreens
             var result = JsonNode.Parse(core.Call("readAuthResult", plain, (seenAt ?? DateTimeOffset.UtcNow).UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm'Z'")));
             if (result is not null) items.Add(result.DeepClone());
         }
+        // The accessories tab's TOTAL BONUSES box: what the worn set adds up to.
+        if (lines.Any(l => l.Text.Replace(" ", "").Equals("TOTALBONUSES", StringComparison.OrdinalIgnoreCase)))
+        {
+            var plain = JsonSerializer.Serialize(lines.Select(l => new { l.Text, l.X, l.Y, l.Width, l.Height }), Json);
+            var totals = JsonNode.Parse(core.Call("readTotalBonuses", plain));
+            if (totals is not null) items.Add(totals.DeepClone());
+        }
         // A detail panel's condition line is large text (labels use small text).
         var panel = lines.FirstOrDefault(l => l.Text.StartsWith("Condition", StringComparison.Ordinal) && l.Height >= 20 * scale);
         if (panel is not null)

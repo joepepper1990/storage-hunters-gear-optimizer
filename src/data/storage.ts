@@ -328,8 +328,10 @@ function normalizeCompanionInbox(raw: AppData['companionInbox'] | undefined): Pi
     && a.undo && typeof a.undo === 'object' && a.undo.collections && typeof a.undo.collections === 'object'
     && Object.values(a.undo.collections).every(c => c && Array.isArray(c.before) && Array.isArray(c.added))).slice(-APPLIED_LIMIT) : [];
   const autoApply = raw.autoApply === false ? { autoApply: false } : {};
-  return proposals.length || resolved.length || applied.length || raw.autoApply === false
-    ? { companionInbox: { proposals, resolved, ...(applied.length ? { applied } : {}), ...autoApply } } : {};
+  const w = raw.worn;
+  const worn = w && Number.isFinite(w.luck) && Number.isFinite(w.arrowReduction) && typeof w.seenAt === 'string' ? { worn: { luck: w.luck, arrowReduction: w.arrowReduction, seenAt: w.seenAt } } : {};
+  return proposals.length || resolved.length || applied.length || raw.autoApply === false || 'worn' in worn
+    ? { companionInbox: { proposals, resolved, ...(applied.length ? { applied } : {}), ...autoApply, ...worn } } : {};
 }
 
 

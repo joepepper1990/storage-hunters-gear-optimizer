@@ -48,6 +48,9 @@ if not (len(hat) == 1 and hat[0]['draft']['baseName'] == 'Toxic Bucket Hat' and 
 auth = [i for i in items('run2-f0032.png') or [] if i['source'] == 'auth-result']
 if not (len(auth) == 1 and auth[0]['effect'] == 'Bid Arrow Speed' and auth[0]['value'] == -17):
     problems.append(f'authentication result: {auth}')
+worn = [i for i in items('run1-f0098-totals.png') or [] if i['source'] == 'totals']
+if not (len(worn) == 1 and worn[0]['luck'] == 164 and worn[0]['arrowReduction'] == 112):
+    problems.append(f'TOTAL BONUSES: {worn}')
 if items('run2-f0017.png') != []: problems.append(f'certificate panel must not be proposed: {items("run2-f0017.png")}')
 
 print(f"{r.get('entryCount')} entries from {len(r.get('frames', []))} crops ({r.get('ocrLanguage')})")

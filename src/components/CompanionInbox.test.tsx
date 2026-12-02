@@ -132,3 +132,17 @@ describe('changes made automatically', () => {
     expect(root.querySelector('#auto')?.textContent).toBe('false');
   });
 });
+
+describe('worn set check', () => {
+  it('says whether the set worn in game is the Best Set', async () => {
+    const { WornCheck } = await import('../screens/Home');
+    const d = makeEmptyData();
+    const best = { head: gear('h', 'Cap'), back: gear('b', 'Pack'), wrist: gear('w', 'Band'), stats: { ...ZERO_STATS, luck: 170, arrowReduction: 121 } } as never;
+    d.companionInbox = { proposals: [], resolved: [], worn: { luck: 164, arrowReduction: 112, seenAt: '2026-12-01T20:00Z' } };
+    const off = await render(<WornCheck data={d} best={best} />);
+    expect(off.textContent).toContain("You're wearing 112% Arrow · 164% Luck, not your Best Set (121% Arrow · 170% Luck). Wear Cap / Pack / Band.");
+    await cleanup();
+    d.companionInbox.worn = { luck: 170.4, arrowReduction: 121, seenAt: '2026-12-01T20:00Z' };
+    expect((await render(<WornCheck data={d} best={best} />)).textContent).toContain("You're wearing your Best Set ✓");
+  });
+});

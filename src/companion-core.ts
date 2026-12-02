@@ -10,7 +10,7 @@ import { addToInbox, proposeAuthentications, proposeChanges, proposeScreenItems,
 import { autoApply } from './companion/autoApply';
 import { researchRecords } from './companion/research';
 import { readAuthResult, type AuthResult } from './companion/authResults';
-import { readDetailPanel, readItemLabels, readTooltips, type ColouredLine, type ScreenItem } from './companion/screenReads';
+import { readDetailPanel, readItemLabels, readTooltips, readTotalBonuses, type ColouredLine, type ScreenItem, type WornTotals } from './companion/screenReads';
 import { readSaleToasts } from './companion/liveEvents';
 import type { AppData } from './types';
 
@@ -62,6 +62,8 @@ export const SHCore = {
   /** OCR lines (with Color) of one frame → accessory hover tooltips, each with its key (used to notice stats changed by grading). */
   readTooltips: (linesJson: string): string =>
     JSON.stringify(readTooltips(JSON.parse(linesJson) as ColouredLine[], new Map()).map(i => ({ ...i, key: screenItemKey(i) }))),
+  /** OCR lines of one frame → the worn set's TOTAL BONUSES (Luck and Arrow), or null. */
+  readTotalBonuses: (linesJson: string): string => JSON.stringify(readTotalBonuses(JSON.parse(linesJson) as OcrLine[]) ?? null),
   /** OCR lines of one frame plus the star count measured in its panel → a Gavel in an inventory detail panel, or null. */
   readDetailPanel: (linesJson: string, stars: string | number): string => {
     const item = readDetailPanel(JSON.parse(linesJson) as OcrLine[], Number(stars));
@@ -70,18 +72,21 @@ export const SHCore = {
   /** Everything the companion has seen → the inventory with new review items (history, sale toasts, item labels and panels). */
   proposeAll: (dataJson: string, logJson: string, itemsJson: string, now?: string): string => {
     const d = data(dataJson), log = JSON.parse(logJson) as HistoryLog;
-    const all = JSON.parse(itemsJson) as Array<(ScreenItem | AuthResult) & { seenAt: string }>;
-    const items = all.filter((i): i is ScreenItem & { seenAt: string } => i.source !== 'auth-result');
+    const all = JSON.parse(itemsJson) as Array<(ScreenItem | AuthResult | WornTotals) & { seenAt: string }>;
+    const items = all.filter((i): i is ScreenItem & { seenAt: string } => i.source !== 'auth-result' && i.source !== 'totals');
+    const worn = all.filter((i): i is WornTotals & { seenAt: string } => i.source === 'totals').sort((a, b) => a.seenAt.localeCompare(b.seenAt)).at(-1);
     const results = all.filter((i): i is AuthResult & { seenAt: string } => i.source === 'auth-result');
     const resolved = new Set(d.companionInbox?.resolved ?? []);
     const entries = Object.values(log.entries);
-    const inbox = addToInbox(d, [...proposeChanges(d, entries, resolved), ...proposeAuthentications(d, entries, results, resolved), ...proposeScreenItems(d, items)]);
+    const withWorn = worn && (!d.companionInbox?.worn || d.companionInbox.worn.seenAt < worn.seenAt)
+      ? { ...d, companionInbox: { proposals: [], resolved: [], ...d.companionInbox, worn: { luck: worn.luck, arrowReduction: worn.arrowReduction, seenAt: worn.seenAt } } } : d;
+    const inbox = addToInbox(withWorn, [...proposeChanges(d, entries, resolved), ...proposeAuthentications(d, entries, results, resolved), ...proposeScreenItems(d, items)]);
     // Sure changes are made now (each with an Undo on the phone); the rest wait for the owner.
     return JSON.stringify(autoApply(inbox, now ?? new Date().toISOString()));
   },
   /** Research evidence from the log and items seen (see src/companion/research.ts), each with a stable key. */
   researchRecords: (logJson: string, itemsJson: string): string =>
-    JSON.stringify(researchRecords(JSON.parse(logJson) as HistoryLog, JSON.parse(itemsJson) as Array<(ScreenItem | AuthResult) & { seenAt: string }>)),
+    JSON.stringify(researchRecords(JSON.parse(logJson) as HistoryLog, JSON.parse(itemsJson) as Array<(ScreenItem | AuthResult | WornTotals) & { seenAt: string }>)),
   /** The inventory with proposals for the log's entries added to its review inbox (nothing applied). */
   proposeFromHistory: (dataJson: string, logJson: string): string => {
     const d = data(dataJson), log = JSON.parse(logJson) as HistoryLog;

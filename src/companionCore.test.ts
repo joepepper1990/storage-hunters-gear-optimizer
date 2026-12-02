@@ -1,3 +1,4 @@
+import totalReads from './test/totalBonusesReads.json';
 import { describe, expect, it } from 'vitest';
 import { SHCore } from './companion-core';
 import { makeInitialData } from './defaults';
@@ -26,7 +27,7 @@ const NOW = '2026-12-01T00:00:00.000Z', ID = '11111111-1111-4111-8111-1111111111
  * is a whole inventory is recorded as its fingerprint, which keeps the file small. */
 function cases(data: string) {
   const out: Array<{ name: string; fn: string; args: string[]; expected: string; expectedIs: 'json' | 'fingerprint' }> = [];
-  const call = (name: string, fn: 'normalise' | 'parsePanel' | 'matchDraft' | 'applyDraft' | 'fingerprint' | 'readItemHistory' | 'mergeHistory' | 'proposeFromHistory' | 'readSaleToasts' | 'readItemLabels' | 'readDetailPanel' | 'proposeAll' | 'readTooltips' | 'readAuthResult', ...args: string[]) => {
+  const call = (name: string, fn: 'normalise' | 'parsePanel' | 'matchDraft' | 'applyDraft' | 'fingerprint' | 'readItemHistory' | 'mergeHistory' | 'proposeFromHistory' | 'readSaleToasts' | 'readItemLabels' | 'readDetailPanel' | 'proposeAll' | 'readTooltips' | 'readAuthResult' | 'readTotalBonuses' | 'researchRecords', ...args: string[]) => {
     const result = (SHCore[fn] as (...a: string[]) => string)(...args);
     const whole = fn === 'normalise' || fn === 'applyDraft' || fn === 'proposeFromHistory' || fn === 'proposeAll';
     out.push({ name, fn, args: args.map(a => a === data ? '$data' : a), expected: whole ? SHCore.fingerprint(result) : result, expectedIs: whole ? 'fingerprint' : 'json' });
@@ -67,6 +68,9 @@ function cases(data: string) {
     const read = JSON.parse(call(`auth result: ${frame}`, 'readAuthResult', JSON.stringify(authReads.frames.find(f => f.frame === frame)!.lines), '2026-12-01T20:44Z')) as object | null;
     if (read) items.push({ ...read, seenAt: '2026-12-01T20:44Z' });
   }
+  const totals = JSON.parse(call('total bonuses: run1-f0098', 'readTotalBonuses', JSON.stringify(totalReads.frames[0].lines))) as object | null;
+  if (totals) items.push({ ...totals, seenAt: '2026-12-01T18:30Z' });
+  call('research records', 'researchRecords', log, JSON.stringify(items));
   call('propose all', 'proposeAll', data, log, JSON.stringify(items), NOW);
   return out;
 }

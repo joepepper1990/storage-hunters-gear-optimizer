@@ -1,0 +1,127 @@
+{
+ "source": "Windows OCR at 1x on TOTAL BONUSES crops from probe run 1 (CI artifact)",
+ "frames": [
+  {
+   "frame": "run1-f0098",
+   "lines": [
+    {
+     "Text": "TOTAL BONUSES",
+     "X": 15,
+     "Y": 10,
+     "Width": 161,
+     "Height": 13
+    },
+    {
+     "Text": "-112% Bid Arrow Speed",
+     "X": 15,
+     "Y": 35,
+     "Width": 153,
+     "Height": 14
+    },
+    {
+     "Text": "+24% Energy Drink Time",
+     "X": 15,
+     "Y": 52,
+     "Width": 170,
+     "Height": 14
+    },
+    {
+     "Text": "+1.2% Golden Hour",
+     "X": 15,
+     "Y": 68,
+     "Width": 127,
+     "Height": 11
+    },
+    {
+     "Text": "+164% Luck",
+     "X": 14,
+     "Y": 86,
+     "Width": 73,
+     "Height": 10
+    },
+    {
+     "Text": "+34% Bid Recovery",
+     "X": 15,
+     "Y": 102,
+     "Width": 132,
+     "Height": 14
+    },
+    {
+     "Text": "+8.2% Tip Chance",
+     "X": 15,
+     "Y": 118,
+     "Width": 120,
+     "Height": 14
+    },
+    {
+     "Text": "-1% Walkspeed",
+     "X": 15,
+     "Y": 135,
+     "Width": 100,
+     "Height": 14
+    }
+   ]
+  },
+  {
+   "frame": "run1-f0111",
+   "lines": [
+    {
+     "Text": "TOTAL BONUSES",
+     "X": 15,
+     "Y": 10,
+     "Width": 161,
+     "Height": 13
+    },
+    {
+     "Text": "-112% Bid Arrow Speed",
+     "X": 15,
+     "Y": 35,
+     "Width": 153,
+     "Height": 14
+    },
+    {
+     "Text": "+24% Energy Drink Time",
+     "X": 15,
+     "Y": 52,
+     "Width": 170,
+     "Height": 14
+    },
+    {
+     "Text": "+1.2% Golden Hour",
+     "X": 15,
+     "Y": 68,
+     "Width": 127,
+     "Height": 11
+    },
+    {
+     "Text": "+164% Luck",
+     "X": 14,
+     "Y": 86,
+     "Width": 73,
+     "Height": 10
+    },
+    {
+     "Text": "+34% Bid Recovery",
+     "X": 15,
+     "Y": 102,
+     "Width": 132,
+     "Height": 14
+    },
+    {
+     "Text": "+8.2% Tip Chance",
+     "X": 15,
+     "Y": 118,
+     "Width": 120,
+     "Height": 14
+    },
+    {
+     "Text": "-1% Walkspeed",
+     "X": 15,
+     "Y": 135,
+     "Width": 100,
+     "Height": 14
+    }
+   ]
+  }
+ ]
+}

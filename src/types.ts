@@ -304,7 +304,9 @@ export interface AppData {
    * Changes the Ally companion found: `proposals` wait for the owner on the phone, `applied` were
    * made automatically (each can be undone). `autoApply` false turns automatic changes off.
    */
-  companionInbox?: { proposals: CompanionProposal[]; resolved: string[]; applied?: AppliedChange[]; autoApply?: boolean };
+  companionInbox?: { proposals: CompanionProposal[]; resolved: string[]; applied?: AppliedChange[]; autoApply?: boolean;
+    /** The worn set's totals, as last read from the game's TOTAL BONUSES box. */
+    worn?: { luck: number; arrowReduction: number; seenAt: string } };
 }
 
 export interface GradeObservation {
