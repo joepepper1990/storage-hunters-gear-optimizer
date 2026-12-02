@@ -3,15 +3,16 @@ import {optimise} from '../engine/optimizer';
 import {arrowBandDistance} from '../engine/scoring';
 import {ARROW_MINIMUM} from '../engine/arrowMinimum';
 import {optimiseTrophies,placedCharmLuck} from '../engine/trophies';
-import type {GearLoadoutResult} from '../engine/gearLoadouts';
+import type {GearLoadoutCollection,GearLoadoutResult} from '../engine/gearLoadouts';
+import {GradeAdvice} from '../components/GradeAdvice';
 import type {CertificateQueue} from '../engine/certificateQueue';
 import type {AppData} from '../types';
 import {itemTitle,num,type SetData} from '../ui';
 import {BestSetCards,type EquipmentView} from './Equipment';
 import {NextCertificate} from './Certificates';
 
-export function Home({data,setData,best,view,queue,onOpen}: {
- data:AppData;setData:SetData;best?:GearLoadoutResult;view:EquipmentView;queue?:CertificateQueue;
+export function Home({data,setData,best,loadouts,view,queue,onOpen}: {
+ data:AppData;setData:SetData;best?:GearLoadoutResult;loadouts?:GearLoadoutCollection;view:EquipmentView;queue?:CertificateQueue;
  onOpen:(screen:'Equipment'|'Certificates'|'Settings')=>void;onAdd:()=>void;
 }) {
  const gavels=useMemo(()=>optimiseTrophies(data.trophies,data.trophySettings)[0],[data.trophies,data.trophySettings]);
@@ -49,6 +50,7 @@ export function Home({data,setData,best,view,queue,onOpen}: {
   <div className="sectionTitle"><h2>Best Set</h2><button className="link" onClick={()=>onOpen('Equipment')}>Manage →</button></div>
   <BestSetCards best={best}/>
   <details className="drawer"><summary>Alternative sets</summary>{alternatives.map(c=><div className="alternativeRow" key={[c.head.id,c.back.id,c.wrist.id].join('|')}><strong>{num(c.stats.luck)}% Luck · {num(c.stats.arrowReduction)}% Arrow</strong><small>{[c.head,c.back,c.wrist].map(itemTitle).join(' / ')}</small></div>)}</details>
+  {loadouts&&<GradeAdvice data={data} loadouts={loadouts}/>}
   <NextCertificate row={queue?.rows[0]} computing={!queue} hasCertificates={data.ownedCertificates.some(c=>c.quantity>0)} more={<button className="link" onClick={()=>onOpen('Certificates')}>View certificates →</button>}/>
   <button className="inventoryShortcut" onClick={()=>onOpen('Equipment')}><span>Equipment <small>{data.gear.length} pieces · {data.trophies.length} gavels</small></span><strong>{view.ready?`${view.discard.length+view.gavelDiscard.length} discardable`:'Checking…'} →</strong></button>
  </section>;

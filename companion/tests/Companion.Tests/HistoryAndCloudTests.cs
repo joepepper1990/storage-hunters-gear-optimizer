@@ -216,3 +216,35 @@ public class CloudTests
         Assert.Equal(DeliveryResult.NoCloudCopy, await delivery.DeliverAsync(LogFromRun2()));
     }
 }
+
+public class ResearchTests
+{
+    private static readonly CloudProject Project = new("https://example.supabase.co", "sb_publishable_test");
+    private static readonly CloudSession Session = new("access", "refresh", "user-1", DateTimeOffset.UtcNow.AddHours(1));
+
+    [Fact]
+    public async Task Uploads_each_research_record_once_and_remembers_across_restarts()
+    {
+        var tracker = new HistoryTracker(Fixtures.Core);
+        foreach (var (_, lines) in Fixtures.HistoryFrames()) tracker.Add(lines);
+        var fake = new FakeSupabase { Answer = (_, _) => (HttpStatusCode.Created, "") };
+        var file = Path.Combine(Path.GetTempPath(), $"research-{Guid.NewGuid():N}.txt");
+        try
+        {
+            var upload = new ResearchUpload(new HttpClient(fake), Project, () => Session, new ResearchLedger(file));
+            var sent = await upload.UploadAsync(Fixtures.Core, tracker.LogJson, tracker.ItemsJson);
+            Assert.True(sent > 20);
+            var first = fake.Requests[0];
+            Assert.Equal("https://example.supabase.co/rest/v1/sh_research_observations?on_conflict=user_id,key", first.Url);
+            Assert.Contains("ignore-duplicates", first.Headers["Prefer"]);
+            var row = JsonNode.Parse(first.Body!)!.AsArray()[0]!;
+            Assert.Equal("history", row["kind"]!.GetValue<string>());
+            Assert.Null(row["user_id"]); // the table fills it in from the sign-in
+            var requests = fake.Requests.Count;
+            var again = new ResearchUpload(new HttpClient(fake), Project, () => Session, new ResearchLedger(file));
+            Assert.Equal(0, await again.UploadAsync(Fixtures.Core, tracker.LogJson, tracker.ItemsJson));
+            Assert.Equal(requests, fake.Requests.Count);
+        }
+        finally { File.Delete(file); }
+    }
+}

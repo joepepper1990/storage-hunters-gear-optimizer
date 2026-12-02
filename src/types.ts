@@ -29,7 +29,12 @@ export interface GavelCharm {
   value: number;
 }
 
+/** Where an item is, from the companion's reading of Item History. Metadata only: never identity. */
+export type ItemLocation = 'inventory' | 'storage' | 'shelf' | 'lost-found';
+export const ITEM_LOCATIONS: ItemLocation[] = ['inventory', 'storage', 'shelf', 'lost-found'];
+
 export interface GavelTrophy {
+  location?: ItemLocation;
   charm?: GavelCharm;
   displayedValue?: number;
   id: string;
@@ -99,6 +104,7 @@ export interface GearItem {
   gradeStarColour?: string;
   foundBy?: string;
   foundDate?: string;
+  location?: ItemLocation;
   id: string;
   baseName: string;
   name: string;

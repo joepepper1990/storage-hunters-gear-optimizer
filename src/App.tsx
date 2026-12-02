@@ -110,7 +110,8 @@ export default function App() {
   const queue = useMemo(() => certificates.current ? buildCertificateQueue(certificates.decisions) : undefined, [certificates.current, certificates.decisions]);
   const certificateTargets = useMemo(() => queue ? new Set(queue.rows.map(row => row.target.item.id)) : undefined, [queue]);
   const valid = data ? algorithmIssues(data.settings).length === 0 : false;
-  const best = useMemo(() => data && valid ? buildGearLoadouts(data.gear, data.settings, 'low').main : undefined, [data?.gear, data?.settings, valid]);
+  const loadouts = useMemo(() => data && valid ? buildGearLoadouts(data.gear, data.settings, 'low') : undefined, [data?.gear, data?.settings, valid]);
+  const best = loadouts?.main;
   const view = useMemo(() => data ? equipmentView(data, gear.analyses, gear.current, certificateTargets, best) : undefined, [data, gear.analyses, gear.current, certificateTargets, best]);
 
   if (!data) return <div className="splash">
@@ -151,7 +152,7 @@ export default function App() {
 
     <main className="content" key={tab}>
       <ErrorBoundary key={tab} label={`The ${tab} screen`}>
-        {tab === 'Home' && view && <Home data={data} setData={edit} best={best} view={view} queue={queue} onOpen={setTab} onAdd={() => setAdding('menu')} />}
+        {tab === 'Home' && view && <Home data={data} setData={edit} best={best} loadouts={loadouts} view={view} queue={queue} onOpen={setTab} onAdd={() => setAdding('menu')} />}
         {tab === 'Equipment' && view && <Equipment data={data} setData={edit} best={best} view={view} />}
         {tab === 'Certificates' && <Certificates data={data} setData={edit} analysis={certificates} queue={queue} onRecorded={setActivePostRollId} />}
         {tab === 'Settings' && <Settings data={data} setData={edit} cloud={cloud} />}

@@ -8,6 +8,7 @@ import { CERTIFICATE_CATALOGUE } from './authentication';
 import { mergeReading, readItemHistory, type HistoryLog, type OcrLine } from './companion/itemHistory';
 import { addToInbox, proposeAuthentications, proposeChanges, proposeScreenItems, screenItemKey } from './companion/historyChanges';
 import { autoApply } from './companion/autoApply';
+import { researchRecords } from './companion/research';
 import { readAuthResult, type AuthResult } from './companion/authResults';
 import { readDetailPanel, readItemLabels, readTooltips, type ColouredLine, type ScreenItem } from './companion/screenReads';
 import { readSaleToasts } from './companion/liveEvents';
@@ -78,6 +79,9 @@ export const SHCore = {
     // Sure changes are made now (each with an Undo on the phone); the rest wait for the owner.
     return JSON.stringify(autoApply(inbox, now ?? new Date().toISOString()));
   },
+  /** Research evidence from the log and items seen (see src/companion/research.ts), each with a stable key. */
+  researchRecords: (logJson: string, itemsJson: string): string =>
+    JSON.stringify(researchRecords(JSON.parse(logJson) as HistoryLog, JSON.parse(itemsJson) as Array<(ScreenItem | AuthResult) & { seenAt: string }>)),
   /** The inventory with proposals for the log's entries added to its review inbox (nothing applied). */
   proposeFromHistory: (dataJson: string, logJson: string): string => {
     const d = data(dataJson), log = JSON.parse(logJson) as HistoryLog;

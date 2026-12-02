@@ -125,7 +125,7 @@ public enum DeliveryResult { NothingNew, Delivered, NoCloudCopy, NewerSchema, Ke
 /// or an item read in full) are applied by the website's own proposeAll, each with an Undo on the
 /// phone, unless the owner turned that off; everything else is added for the owner to review.
 /// </summary>
-public sealed class ProposalDelivery(SharedCore core, CloudInventory cloud, PushNotifier? notifier = null)
+public sealed class ProposalDelivery(SharedCore core, CloudInventory cloud, PushNotifier? notifier = null, ResearchUpload? research = null)
 {
     public async Task<DeliveryResult> DeliverAsync(string historyLogJson, CancellationToken ct = default) => await DeliverAsync(historyLogJson, "[]", ct);
 
@@ -148,6 +148,14 @@ public sealed class ProposalDelivery(SharedCore core, CloudInventory cloud, Push
             }
         }
         return DeliveryResult.KeptChanging;
+    }
+
+    /// <summary>Sends new research evidence. Never throws: research never blocks syncing.</summary>
+    public async Task<int> RecordResearchAsync(string historyLogJson, string screenItemsJson, CancellationToken ct = default)
+    {
+        if (research is null) return 0;
+        try { return await research.UploadAsync(core, historyLogJson, screenItemsJson, ct); }
+        catch (Exception e) when (e is HttpRequestException or CloudException or TaskCanceledException) { return 0; }
     }
 
     /// <summary>A notification that is not about a delivery (the daily Item History catch-up). Never throws.</summary>
@@ -194,5 +202,62 @@ public sealed class PushNotifier(HttpClient http, CloudProject project, Func<Clo
         var text = await response.Content.ReadAsStringAsync(ct);
         if (!response.IsSuccessStatusCode) throw new CloudException((int)response.StatusCode, CloudAuth.Message(text) ?? "Notification failed");
         return JsonNode.Parse(text)?["sent"]?.GetValue<int>() ?? 0;
+    }
+}
+
+/// <summary>Which research records were already uploaded, kept on disk so a restart sends nothing twice.</summary>
+public sealed class ResearchLedger(string? file = null)
+{
+    private const int Keep = 20000;
+    private readonly List<string> _order = file is not null && File.Exists(file) ? [.. File.ReadAllLines(file)] : [];
+    private HashSet<string>? _sent;
+    private HashSet<string> Sent => _sent ??= [.. _order];
+
+    public bool Has(string key) => Sent.Contains(key);
+
+    public void Add(IEnumerable<string> keys)
+    {
+        foreach (var k in keys) if (Sent.Add(k)) _order.Add(k);
+        if (_order.Count > Keep) { _order.RemoveRange(0, _order.Count - Keep); _sent = null; }
+        if (file is null) return;
+        Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+        File.WriteAllLines(file + ".tmp", _order);
+        File.Move(file + ".tmp", file, overwrite: true);
+    }
+}
+
+/// <summary>
+/// Uploads research evidence (the website's researchRecords) to sh_research_observations, own rows
+/// only. Each record is sent once; the table ignores a key it already has.
+/// </summary>
+public sealed class ResearchUpload(HttpClient http, CloudProject project, Func<CloudSession> session, ResearchLedger ledger)
+{
+    private const int Batch = 200;
+
+    /// <summary>Returns how many records were sent.</summary>
+    public async Task<int> UploadAsync(SharedCore core, string logJson, string itemsJson, CancellationToken ct = default)
+    {
+        var fresh = JsonNode.Parse(core.Call("researchRecords", logJson, itemsJson))!.AsArray()
+            .Where(r => !ledger.Has(r!["key"]!.GetValue<string>())).ToList();
+        var sent = 0;
+        foreach (var chunk in fresh.Chunk(Batch))
+        {
+            var rows = new JsonArray(chunk.Select(r => (JsonNode)new JsonObject
+            {
+                ["key"] = r!["key"]!.GetValue<string>(), ["kind"] = r["kind"]!.GetValue<string>(),
+                ["observed_at"] = r["observedAt"]!.GetValue<string>(), ["data"] = r["data"]!.DeepClone(), ["source"] = "ally-companion"
+            }).ToArray());
+            var s = session();
+            using var request = new HttpRequestMessage(HttpMethod.Post, $"{project.Url}/rest/v1/sh_research_observations?on_conflict=user_id,key")
+            { Content = new StringContent(rows.ToJsonString(), Encoding.UTF8, "application/json") };
+            request.Headers.Add("apikey", project.PublishableKey);
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", s.AccessToken);
+            request.Headers.Add("Prefer", "resolution=ignore-duplicates,return=minimal");
+            using var response = await http.SendAsync(request, ct);
+            if (!response.IsSuccessStatusCode) throw new CloudException((int)response.StatusCode, CloudAuth.Message(await response.Content.ReadAsStringAsync(ct)) ?? "Research upload failed");
+            ledger.Add(chunk.Select(r => r!["key"]!.GetValue<string>()));
+            sent += chunk.Length;
+        }
+        return sent;
     }
 }

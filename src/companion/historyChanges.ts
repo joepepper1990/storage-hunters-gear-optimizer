@@ -9,7 +9,7 @@
  * "matched"; several are "ambiguous" (the owner picks); none is "not owned". Moves between
  * inventory, storage and shelves change nothing the optimiser uses, so they are not proposed.
  */
-import type { AppData, GavelCharm, GavelTrophy, GearItem, OwnedCertificate, Slot } from '../types';
+import type { AppData, GavelCharm, GavelTrophy, GearItem, ItemLocation, OwnedCertificate, Slot } from '../types';
 import { applyRecordedCertificateRoll, applyRollToItem, authModelTypeForOwnedCertificate, buildRecordedRoll } from '../engine/certificateRolls';
 import { plausibleRoll, type AuthResult } from './authResults';
 import type { PanelScan } from '../scanner/panel';
@@ -18,7 +18,7 @@ import { generateGearName } from '../naming';
 import { snapName, type ScreenItem } from './screenReads';
 import { KNOWN_TAGS, type HistoryEntry } from './itemHistory';
 
-export type ProposalKind = 'remove' | 'grade' | 'new-item' | 'item' | 'authenticate';
+export type ProposalKind = 'remove' | 'grade' | 'new-item' | 'item' | 'authenticate' | 'move';
 export type ProposalTarget = 'gear' | 'gavel' | 'charm' | 'certificate';
 /** For an 'item' (read from a label or panel): matched = new, ambiguous = like one already recorded, needs-slot = slot unknown. */
 export type MatchStatus = 'matched' | 'ambiguous' | 'not-owned' | 'needs-slot';
@@ -48,6 +48,9 @@ export interface CompanionProposal {
    * time, so the record may be older): the owner confirms which copy, nothing is automatic.
    */
   conditionDiffers?: boolean;
+  /** For 'move': where the item went, and its condition after washing. */
+  location?: ItemLocation;
+  newCondition?: number;
   /** For 'authenticate': the result read on screen, and the certificate stack to take one from. */
   auth?: { effect: string; value: number; certificateType: OwnedCertificate['type'] };
   certificateId?: string;
@@ -56,6 +59,16 @@ export interface CompanionProposal {
 const REMOVING = (e: HistoryEntry) =>
   e.action === 'Sold' || e.action === 'Handed in' || (e.action === 'Used' && /authentication/i.test(e.detail));
 const ARRIVING = (e: HistoryEntry) => /Unloaded to inventory|Picked up/i.test(e.detail);
+/** Where an Item History action puts an item (moves only change where it is, never what it is). */
+export function locationAfter(e: HistoryEntry): ItemLocation | undefined {
+  if (/Moved to storage box/i.test(e.detail)) return 'storage';
+  if (/Moved to Lost/i.test(e.detail)) return 'lost-found';
+  if (/Listed on shelf/i.test(e.detail)) return 'shelf';
+  if (/Returned from (storage box|washing)|Picked up from plot/i.test(e.detail)) return 'inventory';
+  return undefined;
+}
+const WASHED = (e: HistoryEntry) => /Returned from washing/i.test(e.detail);
+const LOCATION_WORDS: Record<ItemLocation, string> = { inventory: 'back in your inventory', storage: 'moved to a storage box', shelf: 'listed on your shelf', 'lost-found': 'moved to Lost & Found' };
 const GRADED = (e: HistoryEntry) => /Returned from grading/i.test(e.detail) && e.stars !== undefined;
 
 const lower = (s: string) => s.trim().toLowerCase();
@@ -112,7 +125,7 @@ export function proposalBase(e: HistoryEntry): string {
 
 const CERTIFICATE_TYPES: OwnedCertificate['type'][] = ['Wooden Certificate of Authenticity', 'Ripped Certificate of Authenticity',
   'Premium Certificate of Authenticity', 'Limited Certificate of Authenticity', 'Certificate of Clownticity'];
-const certificateType = (name: string) => CERTIFICATE_TYPES.find(t => t.toLowerCase() === name.trim().toLowerCase());
+export const certificateType = (name: string) => CERTIFICATE_TYPES.find(t => t.toLowerCase() === name.trim().toLowerCase());
 const minutes = (utcMinute: string) => Date.parse(utcMinute.replace('Z', ':00Z')) / 60000;
 const certName = (t: string) => t.replace(' Certificate of Authenticity', ' certificate').replace('Certificate of Clownticity', 'Clownticity certificate');
 
@@ -159,17 +172,19 @@ export function proposeChanges(data: AppData, entries: Array<{ entry: HistoryEnt
   const gearNames = new Set(data.gear.map(g => lower(g.baseName)));
   for (const { entry: e, count } of entries) {
     if (e.issues.length) continue;
-    const kind: ProposalKind | undefined = REMOVING(e) ? 'remove' : GRADED(e) ? 'grade' : ARRIVING(e) ? 'new-item' : undefined;
+    let kind: ProposalKind | undefined = REMOVING(e) ? 'remove' : GRADED(e) ? 'grade' : ARRIVING(e) ? 'new-item' : locationAfter(e) ? 'move' : undefined;
     if (!kind) continue;
 
     let target: ProposalTarget, candidates: string[];
     let conditionOf: (id: string) => number | undefined = () => undefined;
+    let locationOf: (id: string) => ItemLocation | undefined = () => undefined;
     const charm = charmType(e.name);
     if (lower(e.name) === 'gavel trophy') {
       target = 'gavel';
       const tags = tagSet(e.mutations);
       candidates = data.trophies.filter((t: GavelTrophy) => (e.mutationsUnknown || tagSet(t.modifiers.map(m => m.mutation)) === tags)
         && fits(e, t.gradeStars, undefined, kind !== 'grade')).map(t => t.id);
+      locationOf = id => data.trophies.find(t => t.id === id)?.location;
       conditionOf = id => data.trophies.find(t => t.id === id)?.conditionPct;
     } else if (charm) {
       target = 'charm';
@@ -179,8 +194,27 @@ export function proposeChanges(data: AppData, entries: Array<{ entry: HistoryEnt
       const tags = tagSet(e.mutations);
       candidates = data.gear.filter(g => lower(g.baseName) === lower(e.name) && (e.mutationsUnknown || gearTags(g) === tags)
         && fits(e, g.gradeStars, undefined, kind !== 'grade')).map(g => g.id);
+      locationOf = id => data.gear.find(g => g.id === id)?.location;
       conditionOf = id => data.gear.find(g => g.id === id)?.conditionPct;
     } else continue; // not an accessory, Gavel or charm this inventory knows
+    // A plot pickup of an item already recorded (same condition) is a move back to the inventory, not a new item.
+    if (kind === 'new-item' && /Picked up from plot/i.test(e.detail) && e.conditionPct !== undefined
+      && candidates.some(id => conditionOf(id) === e.conditionPct)) kind = 'move';
+    if (kind === 'move') {
+      // Washing raises condition, so the washed copy is one recorded at or below the new condition.
+      const fitting = candidates.filter(id => { const c = conditionOf(id); return WASHED(e) ? c === undefined || e.conditionPct === undefined || c <= e.conditionPct : c === e.conditionPct; });
+      const to = locationAfter(e)!;
+      // Identical copies are interchangeable: move one that is not already there. Unclear moves are not worth asking about.
+      const movable = fitting.filter(id => (locationOf(id) ?? 'inventory') !== to || (WASHED(e) && conditionOf(id) !== e.conditionPct));
+      if (target === 'charm' || !movable.length || e.conditionPct === undefined || e.mutationsUnknown) continue;
+      for (let n = 0; n < count; n++) {
+        const id = `${proposalBase(e)}#${n}`;
+        if (resolved.has(id) || !movable[n]) continue;
+        out.push({ id, kind: 'move', target, status: 'matched', candidateIds: [movable[n]], location: to, ...(WASHED(e) ? { newCondition: e.conditionPct } : {}), entry: e,
+          summary: `${describe(e)}: ${WASHED(e) ? `washed, now ${e.conditionPct}% condition` : LOCATION_WORDS[to]}.` });
+      }
+      continue;
+    }
     // Same condition is the sure match. Otherwise the copies that fit by name, mutation and stars are
     // offered for the owner to confirm, since condition wears down after it was recorded.
     let conditionDiffers = false;
@@ -221,6 +255,12 @@ export function applyProposal(data: AppData, p: CompanionProposal, now: string, 
     return { ...data, ownedCertificates: data.ownedCertificates.map(c => c.id === id ? { ...c, quantity: c.quantity - 1 } : c) };
   }
   if (p.kind === 'item') return applyItem(data, p, now, chosenId, makeId);
+  if (p.kind === 'move') {
+    const id = p.candidateIds[0], at = { location: p.location, ...(p.newCondition !== undefined ? { conditionPct: p.newCondition } : {}), updatedAt: now };
+    if (p.target === 'gear' && data.gear.some(g => g.id === id)) return { ...data, gear: data.gear.map(g => g.id === id ? { ...g, ...at } : g) };
+    if (p.target === 'gavel' && data.trophies.some(t => t.id === id)) return { ...data, trophies: data.trophies.map(t => t.id === id ? { ...t, ...at } : t) };
+    return data;
+  }
   const id = chosenId ?? (p.status === 'matched' ? p.candidateIds[0] : undefined);
   if (!id || !p.candidateIds.includes(id)) return data;
   if (p.target === 'gear') {

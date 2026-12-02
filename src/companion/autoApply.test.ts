@@ -101,3 +101,34 @@ describe('automatic changes', () => {
     expect(undoApplied(loaded, loaded.companionInbox!.applied![0].id).gear.map(g => g.id)).toEqual(['a']);
   });
 });
+
+describe('where items are', () => {
+  it('records moves to a storage box, the shelf and back, and washing', () => {
+    let d = inventory([gear('a', 'Medic Backpack', { conditionPct: 57 }), gear('b', 'Medic Backpack', { conditionPct: 57 })]);
+    const step = (e: Partial<HistoryEntry>) => { d = autoApply(addToInbox(d, proposeChanges(d, one(entry(e)), new Set(d.companionInbox?.resolved))), NOW); };
+    step({ action: 'Moved', detail: 'Moved to storage box', conditionPct: 57 });
+    expect(d.gear.map(g => g.location)).toEqual(['storage', undefined]);
+    // The second identical copy moves next, not the same one again.
+    step({ action: 'Moved', detail: 'Moved to storage box', conditionPct: 57, utcMinute: '2026-12-01T20:05Z' });
+    expect(d.gear.map(g => g.location)).toEqual(['storage', 'storage']);
+    step({ action: 'Returned', detail: 'Returned from storage box', conditionPct: 57, utcMinute: '2026-12-01T20:06Z' });
+    expect(d.gear.map(g => g.location)).toEqual(['inventory', 'storage']);
+    step({ action: 'Returned', detail: 'Returned from washing', conditionPct: 100, utcMinute: '2026-12-01T20:07Z' });
+    expect(d.gear.filter(g => g.conditionPct === 100)).toHaveLength(1);
+    expect(d.companionInbox!.applied!.map(a => a.summary)).toContain('Medic Backpack: washed, now 100% condition.');
+    expect(d.companionInbox!.proposals).toEqual([]);
+  });
+
+  it('treats a plot pickup of a recorded item as a move, and of anything else as new', () => {
+    const d = inventory([gear('a', 'Medic Backpack', { conditionPct: 57, location: 'shelf' })]);
+    const [move] = proposeChanges(d, one(entry({ action: 'Returned', detail: 'Picked up from plot', conditionPct: 57 })));
+    expect(move).toMatchObject({ kind: 'move', location: 'inventory', candidateIds: ['a'] });
+    expect(proposeChanges(d, one(entry({ action: 'Returned', detail: 'Picked up from plot', conditionPct: 31 })))[0].kind).toBe('new-item');
+  });
+
+  it('keeps the location through saving and loading', () => {
+    const d = inventory([gear('a', 'Medic Backpack', { location: 'storage' })]);
+    expect(importJson(JSON.stringify(d)).gear[0].location).toBe('storage');
+    expect(importJson(JSON.stringify({ ...d, gear: [{ ...d.gear[0], location: 'moon' }] })).gear[0].location).toBeUndefined();
+  });
+});

@@ -36,7 +36,12 @@ export function keyStats(item: GearItem): string {
 }
 
 export function itemDetail(item: GearItem): string {
-  return [item.mutation && item.mutation !== 'None' ? item.mutation : '', item.gradeStars ? `${item.gradeStars}★` : '', authSummary(item)].filter(Boolean).join(' · ');
+  return [item.mutation && item.mutation !== 'None' ? item.mutation : '', item.gradeStars ? `${item.gradeStars}★` : '', authSummary(item), placeLabel(item.location)].filter(Boolean).join(' · ');
+}
+
+/** Where the item is, when it is not simply in the inventory (from Item History via the Ally). */
+export function placeLabel(location: GearItem['location']): string {
+  return location === 'storage' ? 'in a storage box' : location === 'shelf' ? 'on your shelf' : location === 'lost-found' ? 'at Lost & Found' : '';
 }
 
 function gavelLabel(t: GavelTrophy): string {
@@ -175,7 +180,7 @@ export function Equipment({ data, setData, best, view }: { data: AppData; setDat
       <summary>All Gavels ({data.trophies.length})</summary>
 
       <div className="rowList">{data.trophies.map(t => <button className="itemRow" key={t.id} onClick={() => setGavel(structuredClone(t))}>
-        <strong>{t.name}</strong><small>{gavelLabel(t)}</small><small>{charmLabel(t)}</small>{t.gradeStars ? <small>{t.gradeStars}★</small> : null}
+        <strong>{t.name}</strong><small>{gavelLabel(t)}</small><small>{charmLabel(t)}</small>{t.gradeStars ? <small>{t.gradeStars}★</small> : null}{placeLabel(t.location) ? <small>{placeLabel(t.location)}</small> : null}
       </button>)}</div>
       {!data.trophies.length && <Empty>No Gavels</Empty>}
     </details>

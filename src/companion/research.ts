@@ -1,0 +1,44 @@
+/**
+ * Evidence for the research studies, from everything the companion saw: every Item History
+ * action (non-wearables too, so mutation frequencies are not biased towards what is kept), items
+ * read in full on screen, and authentication results paired with the certificate Item History
+ * says was used. Records hold game data only: no player names (sale buyers are NPC types).
+ */
+import { plausibleRoll, type AuthResult } from './authResults';
+import { certificateType } from './historyChanges';
+import type { HistoryEntry, HistoryLog } from './itemHistory';
+import type { ScreenItem } from './screenReads';
+
+export interface ResearchRecord { key: string; kind: 'history' | 'item' | 'auth'; observedAt: string; data: Record<string, unknown> }
+
+const iso = (utcMinute: string) => utcMinute.length === 17 ? utcMinute.replace('Z', ':00Z') : utcMinute;
+const minutes = (utcMinute: string) => Date.parse(iso(utcMinute)) / 60000;
+const ARRIVAL = /Unloaded to inventory|Picked up/i;
+
+function historyData(e: HistoryEntry): Record<string, unknown> {
+  const { key: _key, agoSeconds: _ago, ...rest } = e;
+  return { ...rest, arrival: ARRIVAL.test(e.detail) };
+}
+
+export function researchRecords(log: HistoryLog, items: Array<(ScreenItem | AuthResult) & { seenAt: string }>): ResearchRecord[] {
+  const out: ResearchRecord[] = [];
+  const entries = Object.values(log.entries);
+  for (const { entry, count } of entries)
+    for (let n = 0; n < count; n++) out.push({ key: `h|${entry.key}#${n}`, kind: 'history', observedAt: iso(entry.utcMinute), data: historyData(entry) });
+  const uses = entries.map(x => x.entry).filter(e => e.action === 'Used' && certificateType(e.name) && /Used to authenticate/i.test(e.detail));
+  for (const item of items) {
+    if (item.source === 'auth-result') {
+      const near = uses.filter(u => Math.abs(minutes(u.utcMinute) - minutes(item.seenAt)) <= 2);
+      const use = near.length === 1 ? near[0] : undefined;
+      const type = use ? certificateType(use.name) : undefined;
+      if (type && !plausibleRoll(type, item.effect, item.value)) continue; // a misread, not evidence
+      out.push({ key: `a|${item.key}`, kind: 'auth', observedAt: iso(item.seenAt), data: { effect: item.effect, value: item.value,
+        ...(type ? { certificate: type, certificateStars: use!.stars, item: /Used to authenticate (.+)$/i.exec(use!.detail)?.[1]?.trim() } : {}) } });
+    } else {
+      const { key, seenAt, ...rest } = item as ScreenItem & { seenAt: string; key?: string };
+      if (!key) continue;
+      out.push({ key: `i|${key}`, kind: 'item', observedAt: iso(seenAt), data: rest as Record<string, unknown> });
+    }
+  }
+  return out;
+}

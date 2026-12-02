@@ -47,6 +47,7 @@ export function isConfident(p: CompanionProposal): boolean {
       return p.entry.source !== 'toast' && !p.entry.mutationsUnknown && p.candidateIds.length === 1
         && (p.target === 'charm' || p.entry.conditionPct !== undefined);
     case 'item': return Boolean(p.draft);
+    case 'move': return p.candidateIds.length === 1;
     case 'authenticate': return p.candidateIds.length === 1 && Boolean(p.certificateId);
     default: return false;
   }
@@ -119,6 +120,7 @@ export function autoApply(data: AppData, now: string): AppData {
 function doneSummary(p: CompanionProposal): string {
   // The summary without its closing question ("Remove it from your inventory?", "Update its stars? Open…").
   const s = p.summary.replace(/\s*[^.?]*\?.*$/, '').trim();
+  if (p.kind === 'move') return p.summary;
   const what = p.kind === 'remove' ? 'Removed' : p.kind === 'grade' ? 'Stars updated' : p.kind === 'authenticate' ? 'Authentication recorded'
     : p.refresh ? 'Stats updated' : 'Added';
   return `${what}: ${s.replace(/^New: /, '')}`;

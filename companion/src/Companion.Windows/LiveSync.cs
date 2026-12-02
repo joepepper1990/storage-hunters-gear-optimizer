@@ -92,6 +92,7 @@ internal sealed class LiveSync(SharedCore core, HistoryTracker tracker, Func<Tas
             try
             {
                 var result = await d.DeliverAsync(tracker.LogJson, tracker.ItemsJson, stop);
+                await d.RecordResearchAsync(tracker.LogJson, tracker.ItemsJson, stop);
                 status(result switch
                 {
                     DeliveryResult.Delivered => new($"{DateTime.Now:HH:mm} Updated your inventory; anything unsure is on your phone to check.", Important: true),
