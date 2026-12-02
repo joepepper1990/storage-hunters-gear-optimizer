@@ -46,6 +46,48 @@ public class HistoryTrackerTests
     }
 
     [Fact]
+    public void Says_caught_up_when_a_page_shows_nothing_new_and_remembers_when()
+    {
+        var tracker = new HistoryTracker(Fixtures.Core);
+        var frames = Fixtures.HistoryFrames().ToList();
+        Assert.False(tracker.Add(frames[0].Lines)!.CaughtUp); // first reading: everything is new
+        foreach (var (_, lines) in frames.Skip(1)) tracker.Add(lines);
+        var again = tracker.Add(frames[0].Lines)!;
+        Assert.True(again.CaughtUp);
+        Assert.Equal(0, again.Added);
+        Assert.NotNull(tracker.LastCaughtUp);
+    }
+
+    [Fact]
+    public void Logs_a_named_sale_toast_once_however_many_frames_show_it()
+    {
+        var toasts = JsonNode.Parse(File.ReadAllText(Path.Combine(Fixtures.Repo(), "src", "test", "saleToastReads.json")))!["frames"]!.AsArray();
+        List<OcrText> Lines(string frame) => toasts.First(f => f!["frame"]!.GetValue<string>() == frame)!["lines"]!.AsArray().Select(l => new OcrText(
+            l!["Text"]!.GetValue<string>(), l["X"]!.GetValue<int>(), l["Y"]!.GetValue<int>(), l["Width"]!.GetValue<int>(), l["Height"]!.GetValue<int>())).ToList();
+        var tracker = new HistoryTracker(Fixtures.Core);
+        var now = new DateTimeOffset(2026, 12, 1, 20, 29, 50, TimeSpan.Zero);
+        Assert.Equal(1, tracker.AddToasts(Lines("run1-f0244"), now));
+        Assert.Equal(0, tracker.AddToasts(Lines("run1-f0245"), now.AddSeconds(20))); // next minute, same toast
+        Assert.Equal(0, tracker.AddToasts(Lines("run1-f0140"), now)); // "Sold item for …" has no name
+        Assert.Equal(1, tracker.Entries);
+    }
+
+    [Fact]
+    public void Keeps_each_item_read_on_screen_once_and_sends_it_to_the_phone()
+    {
+        var screens = JsonNode.Parse(File.ReadAllText(Path.Combine(Fixtures.Repo(), "src", "test", "itemScreenReads.json")))!;
+        var sash = screens["labels"]!.AsArray().First(f => f!["frame"]!.GetValue<string>() == "run2-f0359")!["lines"]!.ToJsonString();
+        var items = Fixtures.Core.Call("readItemLabels", sash);
+        var tracker = new HistoryTracker(Fixtures.Core);
+        Assert.Equal(1, tracker.AddScreenItems(items, DateTimeOffset.UtcNow));
+        Assert.Equal(0, tracker.AddScreenItems(items, DateTimeOffset.UtcNow)); // the same label on the next frame
+        var data = Fixtures.Core.Call("proposeAll", Fixtures.Core.Normalise(Fixtures.Data), tracker.LogJson, tracker.ItemsJson);
+        var proposals = JsonNode.Parse(data)!["companionInbox"]!["proposals"]!.AsArray().Where(p => p!["kind"]!.GetValue<string>() == "item").ToList();
+        Assert.Single(proposals);
+        Assert.StartsWith("New: Bullet Sash (75% condition)", proposals[0]!["summary"]!.GetValue<string>());
+    }
+
+    [Fact]
     public void Ignores_screens_that_are_not_Item_History()
     {
         var tracker = new HistoryTracker(Fixtures.Core);

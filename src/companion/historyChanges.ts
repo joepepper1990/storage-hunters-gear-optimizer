@@ -9,12 +9,19 @@
  * "matched"; several are "ambiguous" (the owner picks); none is "not owned". Moves between
  * inventory, storage and shelves change nothing the optimiser uses, so they are not proposed.
  */
-import type { AppData, GavelCharm, GavelTrophy, GearItem } from '../types';
+import type { AppData, GavelCharm, GavelTrophy, GearItem, OwnedCertificate, Slot } from '../types';
+import { applyRecordedCertificateRoll, applyRollToItem, authModelTypeForOwnedCertificate, buildRecordedRoll } from '../engine/certificateRolls';
+import { plausibleRoll, type AuthResult } from './authResults';
+import type { PanelScan } from '../scanner/panel';
+import { applyDraft, knownSlots, matchDraft } from '../data/screenshotImport';
+import { generateGearName } from '../naming';
+import { snapName, type ScreenItem } from './screenReads';
 import type { HistoryEntry } from './itemHistory';
 
-export type ProposalKind = 'remove' | 'grade' | 'new-item';
-export type ProposalTarget = 'gear' | 'gavel' | 'charm';
-export type MatchStatus = 'matched' | 'ambiguous' | 'not-owned';
+export type ProposalKind = 'remove' | 'grade' | 'new-item' | 'item' | 'authenticate';
+export type ProposalTarget = 'gear' | 'gavel' | 'charm' | 'certificate';
+/** For an 'item' (read from a label or panel): matched = new, ambiguous = like one already recorded, needs-slot = slot unknown. */
+export type MatchStatus = 'matched' | 'ambiguous' | 'not-owned' | 'needs-slot';
 
 export interface CompanionProposal {
   /** Stable: the history key plus an index for identical actions in the same minute. */
@@ -29,6 +36,16 @@ export interface CompanionProposal {
   /** One plain line for the review list. */
   summary: string;
   entry: HistoryEntry;
+  /** For an 'item': the item as read, in the website's screenshot-import form. */
+  draft?: PanelScan;
+  /** For an 'item' like one already recorded: that record and what would change. */
+  existingId?: string;
+  changes?: string[];
+  /** A tooltip showed new stats for a recorded item (after grading): only its stats change. */
+  refresh?: boolean;
+  /** For 'authenticate': the result read on screen, and the certificate stack to take one from. */
+  auth?: { effect: string; value: number; certificateType: OwnedCertificate['type'] };
+  certificateId?: string;
 }
 
 const REMOVING = (e: HistoryEntry) =>
@@ -61,6 +78,58 @@ function money(v: number | undefined): string {
   return v === undefined ? '' : ` for $${v.toLocaleString('en-GB', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
 }
 
+/**
+ * Identity of the real-world action behind an entry. A sale is identified by item name and exact
+ * price, so the toast seen while playing and the Item History row read later are the same proposal.
+ */
+export function proposalBase(e: HistoryEntry): string {
+  if (e.action === 'Sold' && e.price !== undefined) return `sale|${lower(e.name).replace(/\s+/g, '')}|${e.price.toFixed(2)}`;
+  return e.key;
+}
+
+const CERTIFICATE_TYPES: OwnedCertificate['type'][] = ['Wooden Certificate of Authenticity', 'Ripped Certificate of Authenticity',
+  'Premium Certificate of Authenticity', 'Limited Certificate of Authenticity', 'Certificate of Clownticity'];
+const certificateType = (name: string) => CERTIFICATE_TYPES.find(t => t.toLowerCase() === name.trim().toLowerCase());
+const minutes = (utcMinute: string) => Date.parse(utcMinute.replace('Z', ':00Z')) / 60000;
+const certName = (t: string) => t.replace(' Certificate of Authenticity', ' certificate').replace('Certificate of Clownticity', 'Clownticity certificate');
+
+/**
+ * A certificate "Used to authenticate <item>" in Item History. With the result read on screen
+ * within two minutes (one reading, plausible for that certificate), it becomes "update the item's
+ * authentication, take one certificate off and log the roll"; without one, just "take one off".
+ */
+export function proposeAuthentications(data: AppData, entries: Array<{ entry: HistoryEntry; count: number }>, results: Array<AuthResult & { seenAt: string }>,
+  resolved: ReadonlySet<string> = new Set()): CompanionProposal[] {
+  const out: CompanionProposal[] = [];
+  for (const { entry: e, count } of entries) {
+    const type = certificateType(e.name);
+    const target = /Used to authenticate (.+)$/i.exec(e.detail)?.[1]?.trim();
+    if (!type || e.action !== 'Used' || !target || e.issues.length) continue;
+    const stacks = data.ownedCertificates.filter(c => c.type === type && c.quantity > 0 && (e.stars === undefined || (c.gradeStars ?? 0) === e.stars));
+    const at = minutes(e.utcMinute);
+    const seen = results.filter(r => Math.abs(minutes(r.seenAt) - at) <= 2 && plausibleRoll(type, r.effect, r.value));
+    const distinct = [...new Map(seen.map(r => [`${r.effect}|${r.value}`, r])).values()];
+    const copies = data.gear.filter(g => g.baseName.toLowerCase() === target.toLowerCase()).map(g => g.id);
+    const stars = e.stars ? ` (${e.stars}★)` : '';
+    for (let n = 0; n < count; n++) {
+      const id = `${proposalBase(e)}#${n}`;
+      if (resolved.has(id)) continue;
+      if (distinct.length === 1 && n === 0) {
+        const r = distinct[0];
+        out.push({ id, kind: 'authenticate', target: 'gear', status: status(copies), candidateIds: copies, entry: e,
+          auth: { effect: r.effect, value: r.value, certificateType: type }, ...(stacks.length === 1 ? { certificateId: stacks[0].id } : {}),
+          summary: `${target} authenticated with a ${certName(type)}${stars}: ${r.value > 0 ? '+' : ''}${r.value}% ${r.effect}. ` +
+            (stacks.length === 1 ? `Update its authentication, take one ${certName(type)} off and log the roll?` : 'Update its authentication? (No single matching certificate is recorded, so none is taken off.)') });
+      } else {
+        out.push({ id, kind: 'remove', target: 'certificate', status: status(stacks.map(s => s.id)), candidateIds: stacks.map(s => s.id), entry: e,
+          summary: `${certName(type)[0].toUpperCase()}${certName(type).slice(1)}${stars} used to authenticate ${target}. Take one off your certificates? ` +
+            (distinct.length > 1 ? 'The result was read in more than one way, so record it on the Certificates screen.' : 'Its result was not seen, so record it on the Certificates screen.') });
+      }
+    }
+  }
+  return out;
+}
+
 /** Proposals for entries not yet resolved. `resolved` holds ids the owner confirmed or dismissed. */
 export function proposeChanges(data: AppData, entries: Array<{ entry: HistoryEntry; count: number }>, resolved: ReadonlySet<string> = new Set()): CompanionProposal[] {
   const out: CompanionProposal[] = [];
@@ -75,7 +144,7 @@ export function proposeChanges(data: AppData, entries: Array<{ entry: HistoryEnt
     if (lower(e.name) === 'gavel trophy') {
       target = 'gavel';
       const tags = tagSet(e.mutations);
-      candidates = data.trophies.filter((t: GavelTrophy) => tagSet(t.modifiers.map(m => m.mutation)) === tags
+      candidates = data.trophies.filter((t: GavelTrophy) => (e.mutationsUnknown || tagSet(t.modifiers.map(m => m.mutation)) === tags)
         && fits(e, t.gradeStars, t.conditionPct, kind !== 'grade')).map(t => t.id);
     } else if (charm) {
       target = 'charm';
@@ -83,12 +152,12 @@ export function proposeChanges(data: AppData, entries: Array<{ entry: HistoryEnt
     } else if (gearNames.has(lower(e.name))) {
       target = 'gear';
       const tags = tagSet(e.mutations);
-      candidates = data.gear.filter(g => lower(g.baseName) === lower(e.name) && gearTags(g) === tags
+      candidates = data.gear.filter(g => lower(g.baseName) === lower(e.name) && (e.mutationsUnknown || gearTags(g) === tags)
         && fits(e, g.gradeStars, g.conditionPct, kind !== 'grade')).map(g => g.id);
     } else continue; // not an accessory, Gavel or charm this inventory knows
 
     for (let n = 0; n < count; n++) {
-      const id = `${e.key}#${n}`;
+      const id = `${proposalBase(e)}#${n}`;
       if (resolved.has(id)) continue;
       const name = describe(e);
       const summary = kind === 'remove' ? `${name}: ${e.action === 'Sold' ? `sold${money(e.price)}` : e.detail.toLowerCase()}. Remove it from your inventory?`
@@ -109,13 +178,20 @@ export function proposeChanges(data: AppData, entries: Array<{ entry: HistoryEnt
  */
 export function applyProposal(data: AppData, p: CompanionProposal, now: string, chosenId?: string): AppData {
   if (p.kind === 'new-item') return data; // details come from reading the item's panel
+  if (p.kind === 'authenticate') return applyAuthentication(data, p, now, chosenId);
+  if (p.target === 'certificate') {
+    const id = chosenId ?? (p.status === 'matched' ? p.candidateIds[0] : undefined);
+    if (!id || !p.candidateIds.includes(id) || !data.ownedCertificates.some(c => c.id === id && c.quantity > 0)) return data;
+    return { ...data, ownedCertificates: data.ownedCertificates.map(c => c.id === id ? { ...c, quantity: c.quantity - 1 } : c) };
+  }
+  if (p.kind === 'item') return applyItem(data, p, now, chosenId);
   const id = chosenId ?? (p.status === 'matched' ? p.candidateIds[0] : undefined);
   if (!id || !p.candidateIds.includes(id)) return data;
   if (p.target === 'gear') {
     if (!data.gear.some(g => g.id === id)) return data;
     if (p.kind === 'remove') return { ...data, gear: data.gear.filter(g => g.id !== id) };
     return { ...data, gear: data.gear.map(g => g.id === id ? { ...g, gradeStars: p.stars, updatedAt: now,
-      reviewNotes: [g.reviewNotes, `Regraded to ${p.stars}★ (Item History ${p.entry.utcMinute}); stats not yet re-read.`].filter(Boolean).join(' ') } : g) };
+      reviewNotes: [g.reviewNotes, `Regraded from ${g.gradeStars ?? 0}★ to ${p.stars}★ (Item History ${p.entry.utcMinute}); stats not yet re-read.`].filter(Boolean).join(' ') } : g) };
   }
   if (p.target === 'gavel') {
     if (!data.trophies.some(t => t.id === id)) return data;
@@ -128,15 +204,171 @@ export function applyProposal(data: AppData, p: CompanionProposal, now: string, 
   return index < 0 ? data : { ...data, looseCharms: charms.filter((_, i) => i !== index) };
 }
 
+const pct = (v: number) => `${v > 0 ? '+' : ''}${Math.round(v * 10) / 10}%`;
+const STAT_LABEL: Record<string, string> = { luck: 'Luck', energy: 'Energy Drink Time', tip: 'Tip Chance', walk: 'Walkspeed', vehicle: 'Vehicle Speed',
+  recovery: 'Bid Recovery', zone: 'Bid Zone Width', arrowReduction: 'Bid Arrow reduction', npc: 'NPC Offers Bonus' };
+
+/** "−28% Bid Arrow Speed · +19% Energy Drink Time" style summary of a read item. */
+export function describeDraft(d: PanelScan): string {
+  if (d.kind === 'gavel') return d.modifiers.map(m => `${m.mutation} +${m.boostPct}%`).join(' · ');
+  if (d.kind !== 'gear') return '';
+  const stats = Object.entries(d.stats).filter(([, v]) => v !== 0).map(([k, v]) => `${pct(v)} ${STAT_LABEL[k] ?? k}`);
+  if (d.authentication.kind !== 'None' && d.authentication.effect) stats.push(`${d.authentication.effect} ${d.authentication.value}%`);
+  return stats.join(' · ');
+}
+
+/** Identity of a read item: the same item seen again on another frame or day gives the same id. */
+export function screenItemKey(item: ScreenItem): string {
+  const d = item.draft;
+  if (d.kind === 'gear' && item.source === 'tooltip') return `item|tooltip|${d.baseName.toLowerCase()}|${Object.values(d.stats).join(',')}|${d.authentication.effect}:${d.authentication.value}`;
+  if (d.kind === 'gear') return `item|gear|${d.baseName.toLowerCase()}|${d.mutation}|${d.conditionPct ?? ''}|${Object.values(d.stats).join(',')}|${d.authentication.effect}:${d.authentication.value}`;
+  if (d.kind === 'gavel') return `item|gavel|${d.modifiers.map(m => `${m.mutation}:${m.boostPct}`).sort().join(',')}|${d.conditionPct ?? ''}|${d.stars}`;
+  return `item|other|${JSON.stringify(d)}`;
+}
+
+/**
+ * Proposals for accessories and Gavels read from item labels and detail panels. A new item is
+ * offered to add; one that differs from a recorded copy is offered as "another copy or this one
+ * changed?"; one already recorded exactly is skipped.
+ */
+export function proposeScreenItems(data: AppData, items: Array<ScreenItem & { seenAt: string }>): CompanionProposal[] {
+  const out: CompanionProposal[] = [];
+  const slots = knownSlots(data), names = data.gear.map(g => g.baseName);
+  for (const item of items) {
+    let d = item.draft;
+    if (d.kind !== 'gear' && d.kind !== 'gavel') continue;
+    const id = screenItemKey(item);
+    if (item.source === 'tooltip') { const r = proposeStatRefresh(data, item, names); if (r) out.push(r); continue; }
+    // A label read before the companion had the inventory: use the known name and slot now.
+    if (d.kind === 'gear') {
+      const baseName = snapName(d.baseName, names);
+      d = { ...d, baseName, slot: d.slot ?? slots.get(baseName.toLowerCase()) };
+    }
+    let match = d.kind === 'gear' && !d.slot ? undefined : matchDraft(data, d);
+    // A label never shows the grade. When it matches a recorded copy, keep that copy's stars rather
+    // than reporting "Stars: 2 → 0" or resetting them (fresh auction pickups are ungraded, so a new copy keeps 0).
+    if (d.kind === 'gear' && item.source === 'label' && match?.status === 'update') {
+      const found = data.gear.find(g => g.id === (match as { id: string }).id);
+      d = { ...d, stars: found?.gradeStars ?? 0 };
+      match = matchDraft(data, d);
+    }
+    const name = d.kind === 'gear' ? `${d.mutation && d.mutation !== 'None' ? `[${d.mutation.split(' + ').join('] [')}] ` : ''}${d.baseName}` : 'Gavel Trophy';
+    const facts = [d.kind === 'gear' && d.stars ? `${d.stars}★` : d.kind === 'gavel' ? `${d.stars}★` : undefined,
+      d.conditionPct !== undefined ? `${d.conditionPct}% condition` : undefined].filter(Boolean).join(', ');
+    const entry: HistoryEntry = { key: id, utcMinute: item.seenAt, name: d.kind === 'gear' ? d.baseName : 'Gavel Trophy',
+      mutations: d.kind === 'gear' ? (d.mutation === 'None' ? [] : d.mutation.split(' + ')) : d.modifiers.map(m => m.mutation),
+      action: 'Updated', detail: item.source === 'label' ? 'Seen on an item label' : 'Seen in your inventory', issues: [], source: 'history' };
+    const base = { id, kind: 'item' as const, target: d.kind, candidateIds: [] as string[], entry, draft: d };
+    const line = `${name}${facts ? ` (${facts})` : ''}: ${describeDraft(d)}`;
+    if (d.kind === 'gear' && !d.slot) { out.push({ ...base, status: 'needs-slot', summary: `New: ${line}. Which slot is it?` }); continue; }
+    if (!match || match.status === 'invalid' || match.status === 'add-one') continue;
+    if (match.status === 'new') { out.push({ ...base, status: 'matched', summary: `New: ${line}. Add it to your inventory?` }); continue; }
+    if (!match.changes.length) continue; // already recorded exactly
+    out.push({ ...base, status: 'ambiguous', existingId: match.id, changes: match.changes,
+      summary: `${line}. This looks like a ${match.name} you already have (${match.changes.join('; ')}). Is it another copy, or has yours changed?` });
+  }
+  return out;
+}
+
+const STAT_KEYS = ['luck', 'energy', 'tip', 'walk', 'vehicle', 'recovery', 'zone', 'arrowReduction', 'npc'] as const;
+
+/**
+ * A tooltip whose stats differ from the one recorded copy that fits by a single common factor
+ * (as grading does) becomes "stats changed, update them?". Nothing is proposed when a recorded
+ * copy already shows exactly these stats, when the change is not one common factor, or when
+ * more than one copy could be the one.
+ */
+function proposeStatRefresh(data: AppData, item: ScreenItem & { seenAt: string }, names: string[]): CompanionProposal | undefined {
+  const d = item.draft;
+  if (d.kind !== 'gear') return undefined;
+  const baseName = snapName(d.baseName, names);
+  const keys = STAT_KEYS.filter(k => d.stats[k] !== 0);
+  const effect = (e: string) => e.toLowerCase().replace(/\s+/g, '');
+  const copies = data.gear.filter(g => g.baseName.toLowerCase() === baseName.toLowerCase()
+    && (!item.mutationHint || (g.mutation ?? '').toLowerCase().includes(item.mutationHint.toLowerCase()))
+    && STAT_KEYS.filter(k => (g.stats[k] ?? 0) !== 0).join() === keys.join()
+    && effect(g.authenticated ? g.authentication.effect : '') === effect(d.authentication.effect));
+  if (copies.some(g => keys.every(k => Math.abs(g.stats[k] - d.stats[k]) < 1e-6))) return undefined; // recorded exactly
+  const fits = copies.filter(g => {
+    const ratios = keys.map(k => d.stats[k] / g.stats[k]);
+    const r = ratios.slice().sort((a, b) => a - b)[ratios.length >> 1];
+    return r > 0.5 && r < 2.5 && ratios.every(x => x > 0) && keys.every(k => Math.abs(d.stats[k] - g.stats[k] * r) <= Math.max(0.6, Math.abs(d.stats[k]) * 0.03));
+  });
+  if (fits.length !== 1) return undefined;
+  const g = fits[0];
+  const changes = keys.filter(k => Math.abs(g.stats[k] - d.stats[k]) >= 1e-6).map(k => `${STAT_LABEL[k]} ${pct(g.stats[k])} → ${pct(d.stats[k])}`);
+  const entry: HistoryEntry = { key: screenItemKey(item), utcMinute: item.seenAt, name: baseName, mutations: [], action: 'Updated', detail: 'Seen in an inventory tooltip', issues: [], source: 'history' };
+  return { id: `${screenItemKey(item)}|${g.id}`, kind: 'item', target: 'gear', status: 'matched', candidateIds: [g.id], existingId: g.id, refresh: true, changes,
+    draft: { ...d, baseName, slot: g.slot }, entry,
+    summary: `${baseName}${g.gradeStars ? ` (${g.gradeStars}★)` : ''}: stats changed, as after grading (${changes.join('; ')}). Update them?` };
+}
+
+function applyAuthentication(data: AppData, p: CompanionProposal, now: string, chosenId?: string): AppData {
+  const id = chosenId ?? (p.status === 'matched' ? p.candidateIds[0] : undefined);
+  const item = data.gear.find(g => g.id === id);
+  if (!item || !p.auth || !p.candidateIds.includes(item.id)) return data;
+  const certificate = data.ownedCertificates.find(c => c.id === p.certificateId && c.quantity > 0);
+  const modelType = authModelTypeForOwnedCertificate(certificate ?? ({ type: p.auth.certificateType } as OwnedCertificate));
+  const updated = { ...applyRollToItem(item, p.auth.effect, p.auth.value, modelType), updatedAt: now };
+  if (!certificate) return { ...data, gear: data.gear.map(g => g.id === item.id ? updated : g) };
+  const roll = buildRecordedRoll(data, certificate, item, updated, p.auth.effect, p.auth.value, now, crypto.randomUUID());
+  return applyRecordedCertificateRoll(data, certificate.id, roll, updated);
+}
+
+/**
+ * Adds or updates the item a proposal read. chosenId: a slot for needs-slot ("Head", "Back",
+ * "Wrist"); "new" or "update" for an item like a recorded one. Anything else changes nothing.
+ */
+function applyItem(data: AppData, p: CompanionProposal, now: string, chosenId?: string): AppData {
+  let draft = p.draft;
+  if (!draft || (draft.kind !== 'gear' && draft.kind !== 'gavel')) return data;
+  if (p.refresh) {
+    const stats = draft.kind === 'gear' ? draft.stats : undefined;
+    const old = data.gear.find(g => g.id === p.existingId);
+    if (!stats || !old) return data;
+    // After a regrade confirmed from Item History, the new stats are the evidence of what the stars did.
+    const note = /Regraded from (\d)★ to (\d)★ \(Item History [^)]*\); stats not yet re-read\./.exec(old.reviewNotes ?? '');
+    const keys = STAT_KEYS.filter(k => old.stats[k] !== 0 && stats[k] !== 0);
+    const ratios = keys.map(k => stats[k] / old.stats[k]).sort((a, b) => a - b);
+    const ratio = ratios[ratios.length >> 1];
+    const observations = note && ratio && Number(note[1]) !== Number(note[2])
+      ? [...(data.gradeObservations ?? []), { id: crypto.randomUUID(), date: now, itemName: old.baseName, fromStars: Number(note[1]), toStars: Number(note[2]), ratio }]
+      : data.gradeObservations;
+    const reviewNotes = note ? old.reviewNotes!.replace(note[0], '').replace(/\s+/g, ' ').trim() || undefined : old.reviewNotes;
+    return { ...data, gradeObservations: observations, gear: data.gear.map(g => g.id === p.existingId ? { ...g, stats: { ...g.stats, ...stats }, updatedAt: now, reviewNotes,
+      name: generateGearName(g.baseName, { ...g.stats, ...stats }, g.authenticated, g.authentication) } : g) };
+  }
+  if (p.status === 'needs-slot') {
+    if (draft.kind !== 'gear' || !['Head', 'Back', 'Wrist'].includes(chosenId ?? '')) return data;
+    draft = { ...draft, slot: chosenId as Slot };
+  } else if (p.status === 'ambiguous' && chosenId !== 'new' && chosenId !== 'update') return data;
+  if (draft.kind === 'gear' && !draft.slot) draft = { ...draft, slot: knownSlots(data).get(draft.baseName.toLowerCase()) };
+  // Another copy seen on a label is a fresh pickup: ungraded, whatever the similar recorded copy has.
+  if (chosenId === 'new' && draft.kind === 'gear' && p.entry.detail === 'Seen on an item label') draft = { ...draft, stars: 0 };
+  const match = matchDraft(data, draft);
+  if (match.status === 'invalid') return data;
+  // The owner's "update" only applies to the copy the proposal named; if it is gone, nothing changes.
+  if (p.status === 'ambiguous' && chosenId === 'update' && !(match.status === 'update' && match.id === p.existingId)) return data;
+  return applyDraft(data, draft, now, crypto.randomUUID(), { asNew: chosenId === 'new' });
+}
+
 /** Most recent resolved ids kept, so a re-read Item History never re-proposes them. */
 export const RESOLVED_LIMIT = 5000;
 
 /** Adds new proposals to the data's inbox, skipping ones already pending or resolved. */
 export function addToInbox(data: AppData, proposals: CompanionProposal[]): AppData {
   const inbox = data.companionInbox ?? { proposals: [], resolved: [] };
-  const known = new Set([...inbox.proposals.map(p => p.id), ...inbox.resolved]);
-  const fresh = proposals.filter(p => !known.has(p.id));
-  return fresh.length ? { ...data, companionInbox: { ...inbox, proposals: [...inbox.proposals, ...fresh] } } : data;
+  const resolved = new Set(inbox.resolved);
+  const rank = (p: CompanionProposal) => (p.status === 'matched' ? 2 : p.status === 'ambiguous' ? 1 : 0) + (p.entry.mutationsUnknown ? 0 : 0.5);
+  let changed = false;
+  const pending = new Map(inbox.proposals.map(p => [p.id, p]));
+  for (const p of proposals) {
+    if (resolved.has(p.id)) continue;
+    const have = pending.get(p.id);
+    // The same action read again with more detail (Item History after a toast) replaces the vaguer pending copy.
+    if (!have || rank(p) > rank(have)) { pending.set(p.id, p); changed = true; }
+  }
+  return changed ? { ...data, companionInbox: { ...inbox, proposals: [...pending.values()] } } : data;
 }
 
 /**

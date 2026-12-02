@@ -1,7 +1,11 @@
 import type { AppData, AuthModelEntry, CertificateRollLog, GearItem, GearStats, OwnedCertificate } from '../types';
 import { effectiveItemStats } from './scoring';
 import { empiricalConfidenceForCount } from './authModel';
-import { canonicalEffect } from '../authentication';
+import { canonicalEffect, certificateFamily } from '../authentication';
+import { addOutcomeToItem, removeNumericAuthentication } from './dominance';
+import { optimise } from './optimizer';
+import { arrowDistance } from './gearLoadouts';
+import { generateGearName } from '../naming';
 
 export function authModelTypeForOwnedCertificate(cert:OwnedCertificate):AuthModelEntry['certificateType'] {
   if(cert.type==='Certificate of Clownticity')return 'Certificate of Clownticity';
@@ -164,4 +168,31 @@ export function editAuthentication(current:GearItem['authentication'],patch:Part
   const next={...current,...patch};
   if(next.kind!==current.kind||next.effect!==current.effect||next.value!==current.value)delete next.statDeltas;
   return next;
+}
+
+/** The item after a certificate roll: the old numeric authentication removed, the new outcome added. */
+export function applyRollToItem(item: GearItem, effect: string, value: number, type: AuthModelEntry['certificateType']): GearItem {
+  let base = removeNumericAuthentication(item);
+  if (base.authenticated) { base = structuredClone(base); base.authenticated = false; base.authentication = { kind: 'None', effect: '', value: 0 }; }
+  const updated = addOutcomeToItem(base, effect, value);
+  updated.authentication.kind = certificateFamily(type);
+  updated.name = generateGearName(updated.baseName, updated.stats, updated.authenticated, updated.authentication);
+  updated.updatedAt = new Date().toISOString();
+  return updated;
+}
+
+/**
+ * The roll record for one certificate used on one item, scored the same way as Best setup
+ * (distance to the Arrow minimum first, then the score). Used by the Record result editor and by
+ * results the Ally companion read on screen.
+ */
+export function buildRecordedRoll(data: AppData, certificate: OwnedCertificate, item: GearItem, updated: GearItem, effect: string, value: number, now: string, id: string): CertificateRollLog {
+  const type = authModelTypeForOwnedCertificate(certificate);
+  const best = (gear: GearItem[]) => { const top = optimise(gear, data.settings, 1)[0]; return { distance: top ? arrowDistance(top.stats, data.settings) : Infinity, score: top?.score.total ?? 0 }; };
+  const was = best(data.gear), after = best(data.gear.map(g => g.id === updated.id ? updated : g));
+  const improved = after.distance < was.distance || (after.distance === was.distance && after.score > was.score);
+  return { id, date: now, certificateType: type, itemId: item.id, itemName: item.name, slot: item.slot,
+    previousAuthentication: item.authentication.effect, previousValue: item.authentication.value, newAuthentication: effect, newValue: value,
+    improvedBestSet: improved, bestScoreBefore: was.score, bestScoreAfter: after.score, certificateId: certificate.id,
+    certificateGradeStars: certificate.gradeStars, certificateMutation: certificate.mutation, certificateInventoryType: certificate.type };
 }

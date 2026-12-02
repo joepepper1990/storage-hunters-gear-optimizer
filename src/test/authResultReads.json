@@ -1,0 +1,385 @@
+{
+"source": "Windows OCR lines from probe run 2 on the ROG Ally: authenticating a Military Bullet Wristband with a Wooden certificate (recording started 2026-12-01 20:38:59 UTC).",
+"frames": [
+{
+"frame": "run2-f0029",
+"seconds": 321.86,
+"lines": [
+{
+"Text": "AUTHENTICATING",
+"X": 647,
+"Y": 305,
+"Width": 622,
+"Height": 48
+},
+{
+"Text": "onnec e",
+"X": 834,
+"Y": 477,
+"Width": 255,
+"Height": 33
+},
+{
+"Text": "-48% Fish Speed",
+"X": 872,
+"Y": 711,
+"Width": 237,
+"Height": 26
+},
+{
+"Text": "+40% Bar Width",
+"X": 872,
+"Y": 749,
+"Width": 234,
+"Height": 21
+},
+{
+"Text": "+59% Luck",
+"X": 872,
+"Y": 787,
+"Width": 151,
+"Height": 21
+},
+{
+"Text": "Moon Lure + o",
+"X": 872,
+"Y": 825,
+"Width": 228,
+"Height": 21
+},
+{
+"Text": "0 night luck",
+"X": 1104,
+"Y": 825,
+"Width": 167,
+"Height": 26
+}
+]
+},
+{
+"frame": "run2-f0030",
+"seconds": 324.36,
+"lines": [
+{
+"Text": "AUTHENTICATING",
+"X": 647,
+"Y": 305,
+"Width": 622,
+"Height": 48
+},
+{
+"Text": "IP ance",
+"X": 826,
+"Y": 475,
+"Width": 307,
+"Height": 45
+},
+{
+"Text": "onnec e",
+"X": 847,
+"Y": 545,
+"Width": 227,
+"Height": 29
+}
+]
+},
+{
+"frame": "run2-f0031",
+"seconds": 331.09,
+"lines": [
+{
+"Text": "AUTHENTICATED!",
+"X": 651,
+"Y": 305,
+"Width": 614,
+"Height": 48
+},
+{
+"Text": "Recovery",
+"X": 894,
+"Y": 420,
+"Width": 239,
+"Height": 44
+},
+{
+"Text": "Bid Arrow Speed",
+"X": 687,
+"Y": 477,
+"Width": 546,
+"Height": 61
+},
+{
+"Text": "7% Bid Arrow Speed",
+"X": 674,
+"Y": 735,
+"Width": 623,
+"Height": 59
+},
+{
+"Text": "REROLL",
+"X": 906,
+"Y": 833,
+"Width": 111,
+"Height": 19
+},
+{
+"Text": "REROLL @ 199",
+"X": 550,
+"Y": 843,
+"Width": 237,
+"Height": 28
+},
+{
+"Text": "NUMBER @ 199",
+"X": 847,
+"Y": 860,
+"Width": 228,
+"Height": 26
+},
+{
+"Text": "CLAIM",
+"X": 1197,
+"Y": 848,
+"Width": 110,
+"Height": 23
+}
+]
+},
+{
+"frame": "run2-f0032",
+"seconds": 335.46,
+"lines": [
+{
+"Text": "AUTHENTICATED!",
+"X": 651,
+"Y": 305,
+"Width": 614,
+"Height": 48
+},
+{
+"Text": "Recovery",
+"X": 894,
+"Y": 420,
+"Width": 239,
+"Height": 44
+},
+{
+"Text": "Bid Arrow Speed",
+"X": 687,
+"Y": 477,
+"Width": 546,
+"Height": 61
+},
+{
+"Text": "-17% Bid Arrow Speed",
+"X": 625,
+"Y": 736,
+"Width": 668,
+"Height": 59
+},
+{
+"Text": "REROLL",
+"X": 906,
+"Y": 833,
+"Width": 111,
+"Height": 19
+},
+{
+"Text": "REROLL @ 199",
+"X": 550,
+"Y": 843,
+"Width": 237,
+"Height": 28
+},
+{
+"Text": "NUMBER @ 199",
+"X": 847,
+"Y": 860,
+"Width": 228,
+"Height": 26
+}
+]
+},
+{
+"frame": "run2-f0033",
+"seconds": 337.08,
+"lines": [
+{
+"Text": "AUTHENTICATION",
+"X": 468,
+"Y": 284,
+"Width": 314,
+"Height": 23
+},
+{
+"Text": "CERTIFICATES (0)",
+"X": 484,
+"Y": 362,
+"Width": 258,
+"Height": 27
+},
+{
+"Text": "No certificates yet. Find them in",
+"X": 532,
+"Y": 426,
+"Width": 250,
+"Height": 14
+},
+{
+"Text": "auctions!",
+"X": 622,
+"Y": 444,
+"Width": 70,
+"Height": 11
+},
+{
+"Text": "ACCESSORIES (19)",
+"X": 889,
+"Y": 362,
+"Width": 267,
+"Height": 27
+},
+{
+"Text": "x",
+"X": 1425,
+"Y": 283,
+"Width": 21,
+"Height": 22
+},
+{
+"Text": "WORN",
+"X": 902,
+"Y": 432,
+"Width": 48,
+"Height": 10
+},
+{
+"Text": "Spec Ops Dominus",
+"X": 900,
+"Y": 531,
+"Width": 156,
+"Height": 15
+},
+{
+"Text": "$965,120",
+"X": 948,
+"Y": 564,
+"Width": 59,
+"Height": 14
+},
+{
+"Text": "Cow Dominus",
+"X": 899,
+"Y": 706,
+"Width": 156,
+"Height": 17
+},
+{
+"Text": "$73,800",
+"X": 950,
+"Y": 742,
+"Width": 56,
+"Height": 14
+},
+{
+"Text": "[Limitedl",
+"X": 1127,
+"Y": 521,
+"Width": 64,
+"Height": 15
+},
+{
+"Text": "War Bonnet",
+"X": 1102,
+"Y": 540,
+"Width": 114,
+"Height": 13
+},
+{
+"Text": "$157,760",
+"X": 1131,
+"Y": 568,
+"Width": 58,
+"Height": 14
+},
+{
+"Text": "[Corrupted]",
+"X": 1117,
+"Y": 701,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "Tactical Vest",
+"X": 1101,
+"Y": 718,
+"Width": 117,
+"Height": 14
+},
+{
+"Text": "$70,204.80",
+"X": 1121,
+"Y": 747,
+"Width": 78,
+"Height": 14
+},
+{
+"Text": "AUTHENTICATE",
+"X": 803,
+"Y": 865,
+"Width": 312,
+"Height": 27
+},
+{
+"Text": "[Firefly] [Spotless]",
+"X": 1276,
+"Y": 516,
+"Width": 129,
+"Height": 15
+},
+{
+"Text": "Medic Backpack",
+"X": 1267,
+"Y": 538,
+"Width": 148,
+"Height": 18
+},
+{
+"Text": "$126,441",
+"X": 1312,
+"Y": 568,
+"Width": 58,
+"Height": 14
+},
+{
+"Text": "[Corrupted]",
+"X": 1298,
+"Y": 701,
+"Width": 84,
+"Height": 14
+},
+{
+"Text": "Military Radio Backpack",
+"X": 1268,
+"Y": 720,
+"Width": 144,
+"Height": 13
+},
+{
+"Text": "$69,667.20",
+"X": 1303,
+"Y": 747,
+"Width": 76,
+"Height": 14
+},
+{
+"Text": "ilitary Bullet",
+"X": 1405,
+"Y": 890,
+"Width": 240,
+"Height": 40
+}
+]
+}
+]
+}

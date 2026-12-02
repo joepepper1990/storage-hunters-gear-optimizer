@@ -38,6 +38,10 @@ export interface HistoryEntry {
   conditionPct?: number;
   /** Fields that were present but could not be read reliably. */
   issues: string[];
+  /** The screen showed no mutation information (sale toasts), so tags must not be used to match. */
+  mutationsUnknown?: boolean;
+  /** Where the entry was read; Item History when absent. */
+  source?: 'history' | 'toast';
 }
 
 export interface HistoryReading {

@@ -44,6 +44,24 @@ describe('companion link', () => {
     expect(ally.pinged).toEqual(['iPhone']);
     expect(a.deviceId).not.toBe(b.deviceId);
   });
+  it('shows what the Ally companion is doing and sends it pause / resume', () => {
+    const { client } = hub();
+    let devices: LinkDevice[] = []; const acks: string[] = [];
+    const phone = openLink(client(), 'user-1', { devices: list => { devices = list; }, pinged: () => {}, answered: () => {}, state: () => {}, acknowledged: a => acks.push(a) }, 'iPhone');
+    // The companion (C#) joins the same channel with role/state in its presence and answers commands.
+    const received: Array<Record<string, unknown>> = [];
+    const companion = (client() as unknown as { channel: (n: string, o: unknown) => {
+      on: (t: string, f: { event: string }, h: (m: { payload: Record<string, unknown> }) => void) => unknown; subscribe: (c: (s: string) => void) => unknown;
+      track: (m: Record<string, unknown>) => Promise<unknown>; send: (m: { type: string; event: string; payload: Record<string, unknown> }) => Promise<unknown> } })
+      .channel('sh-link:user-1', { config: { presence: { key: 'ally-companion-1' } } });
+    companion.on('broadcast', { event: 'command' }, ({ payload }) => { received.push(payload); void companion.send({ type: 'broadcast', event: 'command-ack', payload: { id: payload.id, action: payload.action } }); });
+    companion.subscribe(() => {});
+    void companion.track({ label: 'Ally companion', role: 'companion', state: 'watching', detail: '42 actions logged' });
+    expect(devices.find(d => d.role === 'companion')).toMatchObject({ label: 'Ally companion', state: 'watching', detail: '42 actions logged' });
+    phone.command('pause');
+    expect(received).toMatchObject([{ action: 'pause' }]);
+    expect(acks).toEqual(['pause']);
+  });
   it('names the device from its browser', () => {
     expect(deviceLabel('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)')).toBe('iPhone');
     expect(deviceLabel('Mozilla/5.0 (Windows NT 10.0; Win64; x64)')).toBe('Windows PC');

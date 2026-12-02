@@ -1,0 +1,276 @@
+{
+"source": "Windows OCR lines from probe runs 1 and 2 on the ROG Ally, bottom-right toast region only (other players' names replaced).",
+"frames": [
+{
+"frame": "run1-f0140",
+"lines": [
+{
+"Text": "Sold item for $5,720.58",
+"X": 1365,
+"Y": 983,
+"Width": 483,
+"Height": 40
+},
+{
+"Text": "\u00af05/Y7",
+"X": 1500,
+"Y": 1040,
+"Width": 98,
+"Height": 18
+},
+{
+"Text": "Leaves in 3:36",
+"X": 1763,
+"Y": 1040,
+"Width": 99,
+"Height": 11
+}
+]
+},
+{
+"frame": "run1-f0141",
+"lines": [
+{
+"Text": "Sold item for $5,720.58",
+"X": 1365,
+"Y": 983,
+"Width": 483,
+"Height": 40
+},
+{
+"Text": "$6,901.20",
+"X": 1362,
+"Y": 1040,
+"Width": 104,
+"Height": 23
+},
+{
+"Text": "Leaves in 3:3W",
+"X": 1763,
+"Y": 1040,
+"Width": 115,
+"Height": 11
+}
+]
+},
+{
+"frame": "run1-f0244",
+"lines": [
+{
+"Text": "Sold Kevlar Shield for",
+"X": 1365,
+"Y": 943,
+"Width": 428,
+"Height": 32
+},
+{
+"Text": "$123,249.09 (+65%)!",
+"X": 1365,
+"Y": 989,
+"Width": 381,
+"Height": 42
+},
+{
+"Text": "$6,901.20",
+"X": 1362,
+"Y": 1040,
+"Width": 104,
+"Height": 22
+},
+{
+"Text": "\u2014OO)'Y/\u2014",
+"X": 1500,
+"Y": 1040,
+"Width": 128,
+"Height": 18
+},
+{
+"Text": "Ends in 0:24",
+"X": 1763,
+"Y": 1040,
+"Width": 88,
+"Height": 11
+}
+]
+},
+{
+"frame": "run1-f0245",
+"lines": [
+{
+"Text": "0 100",
+"X": 1417,
+"Y": 874,
+"Width": 91,
+"Height": 33
+},
+{
+"Text": "Sold Kevlar Shield for",
+"X": 1377,
+"Y": 943,
+"Width": 428,
+"Height": 32
+},
+{
+"Text": "$123,249.09 (+65%)!",
+"X": 1377,
+"Y": 989,
+"Width": 381,
+"Height": 42
+},
+{
+"Text": "$6,901.20",
+"X": 1362,
+"Y": 1040,
+"Width": 104,
+"Height": 22
+},
+{
+"Text": "\u2014OO)'Y/\u2014",
+"X": 1500,
+"Y": 1040,
+"Width": 128,
+"Height": 18
+},
+{
+"Text": "Ends in",
+"X": 1763,
+"Y": 1040,
+"Width": 52,
+"Height": 11
+}
+]
+},
+{
+"frame": "run1-f0111",
+"lines": [
+{
+"Text": "[Limitedl",
+"X": 1362,
+"Y": 1011,
+"Width": 106,
+"Height": 24
+},
+{
+"Text": "$6,901.20",
+"X": 1362,
+"Y": 1040,
+"Width": 104,
+"Height": 23
+},
+{
+"Text": "66/97",
+"X": 1531,
+"Y": 1033,
+"Width": 68,
+"Height": 25
+},
+{
+"Text": "+1",
+"X": 1688,
+"Y": 1021,
+"Width": 25,
+"Height": 21
+},
+{
+"Text": "Cargo Train",
+"X": 1763,
+"Y": 1013,
+"Width": 120,
+"Height": 20
+},
+{
+"Text": "Leaves in 5:02",
+"X": 1763,
+"Y": 1039,
+"Width": 99,
+"Height": 12
+}
+]
+},
+{
+"frame": "run2-f0344",
+"lines": [
+{
+"Text": "Sold Military Desert",
+"X": 1365,
+"Y": 890,
+"Width": 396,
+"Height": 40
+},
+{
+"Text": "Cru iser for",
+"X": 1366,
+"Y": 938,
+"Width": 209,
+"Height": 32
+},
+{
+"Text": "Leaves in 8:55",
+"X": 1763,
+"Y": 1040,
+"Width": 99,
+"Height": 11
+}
+]
+},
+{
+"frame": "run2-f0266",
+"lines": [
+{
+"Text": "wearable.",
+"X": 1364,
+"Y": 816,
+"Width": 193,
+"Height": 31
+},
+{
+"Text": "Added to vehicle!",
+"X": 1364,
+"Y": 897,
+"Width": 351,
+"Height": 32
+},
+{
+"Text": "Added to vehicle!",
+"X": 1364,
+"Y": 985,
+"Width": 351,
+"Height": 32
+},
+{
+"Text": "Ends in 358",
+"X": 1763,
+"Y": 1040,
+"Width": 87,
+"Height": 11
+}
+]
+},
+{
+"frame": "run2-f0300",
+"lines": [
+{
+"Text": "Added to vehicle!",
+"X": 1364,
+"Y": 897,
+"Width": 351,
+"Height": 32
+},
+{
+"Text": "Added to vehicle!",
+"X": 1364,
+"Y": 985,
+"Width": 351,
+"Height": 32
+},
+{
+"Text": "Ends in 8:4V",
+"X": 1763,
+"Y": 1040,
+"Width": 94,
+"Height": 11
+}
+]
+}
+]
+}

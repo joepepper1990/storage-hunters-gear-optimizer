@@ -117,9 +117,11 @@ export function matchDraft(data: AppData, draft: ImportDraft): ImportMatch {
  * ID, favourite and history) with what the screenshot shows: condition, stars, mutation and
  * authentication. Otherwise a new record is added. A certificate always adds one.
  */
-export function applyDraft(data: AppData, draft: ImportDraft, now = new Date().toISOString(), id: string = crypto.randomUUID()): AppData {
-  const match = matchDraft(data, draft);
-  if (match.status === 'invalid') throw new Error(match.reason);
+export function applyDraft(data: AppData, draft: ImportDraft, now = new Date().toISOString(), id: string = crypto.randomUUID(), options: { asNew?: boolean } = {}): AppData {
+  const checked = matchDraft(data, draft);
+  if (checked.status === 'invalid') throw new Error(checked.reason);
+  // asNew: the owner says this is another copy, not the matching one already recorded.
+  const match: ImportMatch = options.asNew && checked.status === 'update' ? { status: 'new' } : checked;
   if (draft.kind === 'gear') {
     const authenticated = draft.authentication.kind !== 'None' && Boolean(draft.authentication.effect);
     const authentication = authenticated ? { ...draft.authentication, effect: canonicalEffect(draft.authentication.effect) } : { kind: 'None' as const, effect: '', value: 0 };

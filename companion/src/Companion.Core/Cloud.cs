@@ -127,7 +127,10 @@ public enum DeliveryResult { NothingNew, Delivered, NoCloudCopy, NewerSchema, Ke
 /// </summary>
 public sealed class ProposalDelivery(SharedCore core, CloudInventory cloud)
 {
-    public async Task<DeliveryResult> DeliverAsync(string historyLogJson, CancellationToken ct = default)
+    public async Task<DeliveryResult> DeliverAsync(string historyLogJson, CancellationToken ct = default) => await DeliverAsync(historyLogJson, "[]", ct);
+
+    /// <summary>History, sale toasts and items read on screen, all at once.</summary>
+    public async Task<DeliveryResult> DeliverAsync(string historyLogJson, string screenItemsJson, CancellationToken ct = default)
     {
         for (var attempt = 0; attempt < 3; attempt++)
         {
@@ -136,7 +139,7 @@ public sealed class ProposalDelivery(SharedCore core, CloudInventory cloud)
             var schema = JsonNode.Parse(row.DataJson)?["schemaVersion"]?.GetValue<int>() ?? 0;
             if (schema > core.SchemaVersion) return DeliveryResult.NewerSchema; // never write data this bundle does not understand
             var current = core.Normalise(row.DataJson);
-            var next = core.Call("proposeFromHistory", current, historyLogJson);
+            var next = core.Call("proposeAll", current, historyLogJson, screenItemsJson);
             if (core.Fingerprint(next) == core.Fingerprint(current)) return DeliveryResult.NothingNew;
             if (await cloud.TryWriteAsync(next, row.Revision, ct)) return DeliveryResult.Delivered;
         }

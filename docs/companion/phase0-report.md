@@ -293,3 +293,79 @@ Tested on all 60 Item History frames from run 2 (`src/test/itemHistoryReads.json
   - remote Start and Stop;
   - a tray icon.
 - **Not yet run on the Ally:** everything live in v0.1 is untested on the device until the owner runs it.
+
+## Companion v0.2: hands-off
+
+- **Runs in the tray:**
+  - The first manual start adds a start-with-Windows entry (HKCU Run, `--tray`); the tray menu can turn it off.
+  - Closing the window keeps the companion running; Quit is in the tray menu.
+  - Only one copy runs at a time.
+- **Watches by itself** whenever Roblox is open; there is no Start button. Pause and Resume are on the tray menu and the window.
+- **Sales while playing:**
+  - The bottom-right toast region is read when it changes and settles (`readSaleToasts`).
+  - A named sale ("Sold Kevlar Shield for $123,249.09 (+65%)!") becomes a removal proposal, matched by name only because toasts show no mutation.
+  - The Item History row for the same sale has the same proposal id (item name plus exact price). While the proposal is pending, that row replaces the toast's version with the exact copy. Once resolved, neither source proposes it again.
+  - Nameless sales ("Sold 1 item…") and toasts whose price was not read are skipped.
+- **Item History is now a short catch-up:**
+  - "You're caught up" appears as soon as a page shows readable rows that were all logged already. The time is saved.
+  - A reminder appears when the last catch-up is older than 20 hours, because the game keeps only 600 actions.
+- **The window fits the screen**, fixing the cut-off seen on the Ally at 150% scaling.
+- **Tests:**
+  - sale toasts against the real Ally OCR from runs 1 and 2;
+  - toast and Item History merging into one proposal;
+  - caught-up detection;
+  - CI replays three recorded toast crops through Windows OCR.
+- **Still manual:** opening Item History. The companion never presses anything in the game.
+- **Not yet run on the Ally.**
+
+## Companion v0.3: items straight from the screen
+
+- **Auction pickups and other item labels.** A wearable's label shows its stats in a box above the name: for example "-28% Bid Arrow Speed" over "Bullet Sash / 2kg / Condition: 75% / Epic / $9,000".
+  - `readItemLabels` reads each label through the website's `parsePanel`. The line colour gives the sign: green helps, red hurts. A name clipped by the icon ("Military Radio Backpac•") snaps to a known name.
+  - The companion reads the whole frame when it settles, at most every 1.5 s, and measures each line's colour from the pixels.
+  - Run 2 included 17 labels. Both wearables were read exactly. None of the 15 non-wearables (cases, drones, slime, lamps) was read as an item.
+- **Gavel detail panels in the inventory.** `readDetailPanel` reads every `[Mutation +N%]` boost, the condition and the stars. The stars are counted from pixels: bronze, silver and gold all count. All 5 recorded Gavels were exact, at 1★ and 2★.
+  - Certificates are not proposed, because seeing one again cannot tell whether it is new.
+- **On the phone.**
+  - A new item shows "New: Bullet Sash (75% condition): +28% Bid Arrow reduction. Add it to your inventory?", with a line that says whether it would go into the best set under the 120% rule.
+  - An unknown wearable asks which slot it is (Head, Back or Wrist).
+  - An item that matches a recorded copy but differs (for example in condition) asks "Another copy" or "Mine changed".
+  - An item already recorded exactly is not proposed.
+- **Still from Item History only:** grading results, because the grading result screen's item name is covered by other text, and Quick Sells.
+- **Not yet run on the Ally.**
+
+## Companion v0.4: live status and Pause/Resume from the phone
+
+- The companion joins the account's live channel (`sh-link:<user>`, Supabase Realtime, Phoenix JSON 1.0.0) using `RealtimeLink`. Its presence says what it is doing: watching, paused or waiting for Roblox, with the log count.
+- On the phone, Settings → **Ally companion** shows "Ally companion: watching · …" or "not running", with **Pause watching** or **Resume watching**. The companion acknowledges each command. Unknown commands are ignored, nothing is stored, and no inventory data uses this channel.
+- It reconnects after a drop and before the access token expires. Session refreshes are serialised, because refresh tokens rotate.
+- **Tested** against a fake socket (join, presence, commands, acknowledgement, a refused join) and a fake channel on the website side. **Not yet run against the live service from the Ally.**
+- **Fix:** a label never shows the grade. A label matched to a graded copy now keeps that copy's stars, and "Another copy" adds the new copy at 0★.
+
+## Companion v0.5: verdicts and stats after grading
+
+- **Verdict on new items.** Each new accessory card shows one line from the Equipment screen's own Keep analysis, run with the whole inventory and the item added (120% Arrow minimum, then Luck). The line is one of:
+  - "Equip: it goes into your best set."
+  - "Keep: <why>."
+  - "Safe to sell: <why>."
+- **Stats after grading.** `readTooltips` reads accessory hover tooltips in the inventory: name, stat lines with colour, and the authentication.
+  - When exactly one recorded copy has the same stats moved by one common factor, as grading does, the phone offers "<name>: stats changed, as after grading (Tip Chance +4% → +4.8%; …). Update them?". Only the stats change.
+  - Nothing is proposed when a copy already matches exactly, when copies cannot be told apart, or when the change is not one factor.
+  - Focused tooltips ("was +80%") are skipped, because they show boosted stats.
+  - Tested on 12 real Ally tooltips from run 1; CI replays one tooltip crop.
+- **Still not covered:**
+  - grading result screens: the item name is covered by other text;
+  - authentication results: the item is not named on that screen, so the research log gets no authentication evidence from the screen yet;
+  - certificates seen in panels;
+  - Quick Sells: Item History covers these.
+
+## Companion v0.6: authentications and certificates
+
+- `readAuthResult` reads the authentication result screen ("AUTHENTICATED!" … "-17% Bid Arrow Speed").
+  - A reading is used only when its sign is shown. In run 2 the cursor hid the minus sign and a digit on one frame ("7%"), and the next frame read "−17%".
+  - It must also fall inside the certificate's known range: a Wooden certificate rolls Bid Arrow Speed between −60% and −12%.
+- Item History names the certificate and the item ("Wooden Certificate Of Authenticity — Used to authenticate Military Bullet Wristband", with the certificate's stars). Paired with the result seen within 2 minutes, it becomes one proposal: "… authenticated with a Wooden certificate (3★): −17% Bid Arrow Speed. Update its authentication, take one Wooden certificate off and log the roll?"
+  - Confirming uses the Certificates screen's own code (`applyRollToItem`, `buildRecordedRoll`, `applyRecordedCertificateRoll`, now in `src/engine/certificateRolls.ts`). The roll therefore joins the history and the empirical model exactly as if entered by hand.
+  - When several copies fit, the owner chooses which.
+  - With no readable result, or two different readings, it only offers to take the certificate off and asks for the result to be recorded by hand.
+- Tested on the real run-2 authentication. CI replays the result screen crop through Windows OCR.
