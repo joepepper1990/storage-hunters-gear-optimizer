@@ -79,7 +79,7 @@ jobs:
             replay.json
 
       - name: Publish download (main only)
-        if: github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -89,7 +89,7 @@ jobs:
           gh release create $tag out/SH-Probe.exe --title 'Storage Hunters Probe v0.2 (Phase 0 test tool, run 2)' --notes 'One-off diagnostic tool for the ROG Ally. Download SH-Probe.exe, run it, follow the on-screen steps (run 2 covers only the screens run 1 missed), and attach the zip it leaves on your Desktop to a new release in this repository (releases accept files up to 2 GB).' --prerelease
 
       - name: Publish companion test build (main only)
-        if: github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
