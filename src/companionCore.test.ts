@@ -67,7 +67,7 @@ function cases(data: string) {
     const read = JSON.parse(call(`auth result: ${frame}`, 'readAuthResult', JSON.stringify(authReads.frames.find(f => f.frame === frame)!.lines), '2026-12-01T20:44Z')) as object | null;
     if (read) items.push({ ...read, seenAt: '2026-12-01T20:44Z' });
   }
-  call('propose all', 'proposeAll', data, log, JSON.stringify(items));
+  call('propose all', 'proposeAll', data, log, JSON.stringify(items), NOW);
   return out;
 }
 

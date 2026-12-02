@@ -1,4 +1,5 @@
 import type { CompanionProposal } from './companion/historyChanges';
+import type { AppliedChange } from './companion/autoApply';
 
 export type Slot = 'Head' | 'Back' | 'Wrist';
 export type AuthKind = 'None' | 'Normal' | 'Premium' | 'Limited' | 'Alien' | 'Carnival';
@@ -293,8 +294,11 @@ export interface AppData {
   looseCharms?: GavelCharm[];
   /** Stat change seen when an item was regraded, used to work out what a star is worth. */
   gradeObservations: GradeObservation[];
-  /** Changes the Ally companion found in Item History, waiting for the owner on the phone. */
-  companionInbox?: { proposals: CompanionProposal[]; resolved: string[] };
+  /**
+   * Changes the Ally companion found: `proposals` wait for the owner on the phone, `applied` were
+   * made automatically (each can be undone). `autoApply` false turns automatic changes off.
+   */
+  companionInbox?: { proposals: CompanionProposal[]; resolved: string[]; applied?: AppliedChange[]; autoApply?: boolean };
 }
 
 export interface GradeObservation {

@@ -31,7 +31,7 @@ export function Home({data,setData,best,view,queue,onOpen}: {
  const changeLuck=(v:number)=>setData({...data,settings:{...data.settings,goalMode:'luck',luckTarget:v}});
  return <section aria-labelledby="home-heading" className="homeScreen">
   <div className="pageHeading"><div><span className="eyebrow">Auction setup</span><h1 id="home-heading">Make every bid count.</h1></div><span className="livePill">Your gear</span></div>
-  {(data.companionInbox?.proposals.length??0)>0&&<div className="notice" role="status">{data.companionInbox!.proposals.length===1?'1 change':`${data.companionInbox!.proposals.length} changes`} from your Ally to review <button className="link" onClick={()=>onOpen('Settings')}>Review →</button></div>}
+  <AllyBanner data={data} onOpen={()=>onOpen('Settings')}/>
   <article className="heroStats" aria-label="Current auction stats">
    <div className="heroLuck"><span>Luck <small>gear + charms</small></span><strong>{num((best?.stats.luck??0)+charmLuck)}<em>%</em></strong></div>
    <div className="heroMetrics"><div><span>Arrow reduction</span><strong>{num(best?.stats.arrowReduction??0)}%</strong></div><div><span>Bid zone</span><strong>+{num(best?.stats.zone??0)}%</strong></div></div>
@@ -52,4 +52,14 @@ export function Home({data,setData,best,view,queue,onOpen}: {
   <NextCertificate row={queue?.rows[0]} computing={!queue} hasCertificates={data.ownedCertificates.some(c=>c.quantity>0)} more={<button className="link" onClick={()=>onOpen('Certificates')}>View certificates →</button>}/>
   <button className="inventoryShortcut" onClick={()=>onOpen('Equipment')}><span>Equipment <small>{data.gear.length} pieces · {data.trophies.length} gavels</small></span><strong>{view.ready?`${view.discard.length+view.gavelDiscard.length} discardable`:'Checking…'} →</strong></button>
  </section>;
+}
+
+/** What the Ally companion did by itself today and what still needs the owner. */
+function AllyBanner({data,onOpen}:{data:AppData;onOpen:()=>void}){
+  const pending=data.companionInbox?.proposals.length??0;
+  const since=Date.now()-24*3600e3;
+  const done=(data.companionInbox?.applied??[]).filter(a=>Date.parse(a.at)>=since).length;
+  if(!pending&&!done)return null;
+  const parts=[done?`${done===1?'1 change':`${done} changes`} made automatically today`:'',pending?`${pending===1?'1 needs':`${pending} need`} you`:''].filter(Boolean);
+  return <div className="notice" role="status">Ally: {parts.join(' · ')} <button className="link" onClick={onOpen}>{pending?'Review →':'See →'}</button></div>;
 }

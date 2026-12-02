@@ -3,6 +3,7 @@ import { validateStatDeltas } from './statDeltas';
 import { DEFAULT_TROPHY_SETTINGS, makeInitialData, LOCKED_DEFAULT_SETTINGS } from '../defaults';
 import { canonicalEffect, currentPool } from '../authentication';
 import { RESOLVED_LIMIT } from '../companion/historyChanges';
+import { APPLIED_LIMIT } from '../companion/autoApply';
 import { ARROW_MINIMUM } from '../engine/arrowMinimum';
 import type { AppData, CertificateRollLog, GavelTrophy, GearItem, TrophyOptimiserSettings } from '../types';
 import { generateGearName, generateTrophyName, inferBaseName } from '../naming';
@@ -323,7 +324,12 @@ function normalizeCompanionInbox(raw: AppData['companionInbox'] | undefined): Pi
     && typeof p.summary === 'string' && p.entry && typeof p.entry.name === 'string' && typeof p.entry.utcMinute === 'string'
     && (p.kind !== 'item' || (p.draft && (p.draft.kind === 'gear' || p.draft.kind === 'gavel')))) : [];
   const resolved = Array.isArray(raw.resolved) ? raw.resolved.filter((id): id is string => typeof id === 'string').slice(-RESOLVED_LIMIT) : [];
-  return proposals.length || resolved.length ? { companionInbox: { proposals, resolved } } : {};
+  const applied = Array.isArray(raw.applied) ? raw.applied.filter(a => a && typeof a.id === 'string' && typeof a.summary === 'string' && typeof a.at === 'string'
+    && a.undo && typeof a.undo === 'object' && a.undo.collections && typeof a.undo.collections === 'object'
+    && Object.values(a.undo.collections).every(c => c && Array.isArray(c.before) && Array.isArray(c.added))).slice(-APPLIED_LIMIT) : [];
+  const autoApply = raw.autoApply === false ? { autoApply: false } : {};
+  return proposals.length || resolved.length || applied.length || raw.autoApply === false
+    ? { companionInbox: { proposals, resolved, ...(applied.length ? { applied } : {}), ...autoApply } } : {};
 }
 
 

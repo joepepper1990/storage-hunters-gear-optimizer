@@ -1,0 +1,103 @@
+import { describe, expect, it } from 'vitest';
+import { makeEmptyData, ZERO_STATS } from '../defaults';
+import { importJson } from '../data/storage';
+import type { AppData, GearItem } from '../types';
+import { historyKey, type HistoryEntry } from './itemHistory';
+import { addToInbox, proposeChanges, proposeScreenItems, resolveProposal, splitMutation } from './historyChanges';
+import { autoApply, isConfident, undoApplied } from './autoApply';
+import type { ScreenItem } from './screenReads';
+
+const NOW = '2026-12-02T09:00:00.000Z';
+const gear = (id: string, baseName: string, extra: Partial<GearItem> = {}): GearItem => ({
+  id, baseName, name: baseName, slot: 'Back', stats: { ...ZERO_STATS }, authenticated: false,
+  authentication: { kind: 'None', effect: '', value: 0 }, favourite: false, createdAt: '', updatedAt: '', ...extra
+});
+const entry = (e: Partial<HistoryEntry>): HistoryEntry => {
+  const full: HistoryEntry = { key: '', utcMinute: '2026-12-01T20:00Z', name: 'Medic Backpack', mutations: [], action: 'Sold', detail: 'Sold - Quick Sell', issues: [], source: 'history', ...e };
+  return { ...full, key: historyKey(full) };
+};
+const one = (e: HistoryEntry) => [{ entry: e, count: 1 }];
+function inventory(items: GearItem[]): AppData { const d = makeEmptyData(); d.gear = items; return d; }
+
+describe('matching records written by hand', () => {
+  it('reads mutations written with "+", ";" or spaces as the same tags', () => {
+    expect(splitMutation('Secret; Silver; Mint')).toEqual(['Secret', 'Silver', 'Mint']);
+    expect(splitMutation('Firefly Spotless')).toEqual(['Firefly', 'Spotless']);
+    expect(splitMutation('Gold + Sapphire + Fortified')).toEqual(['Gold', 'Sapphire', 'Fortified']);
+    expect(splitMutation('None')).toEqual([]);
+    const d = inventory([gear('a', 'Firefly Jar', { mutation: 'Firefly Spotless', conditionPct: 80 })]);
+    expect(proposeChanges(d, one(entry({ name: 'Firefly Jar', mutations: ['Spotless', 'Firefly'], conditionPct: 80 })))[0].status).toBe('matched');
+  });
+
+  it('asks instead of guessing when only the condition differs (it wears down after recording)', () => {
+    const d = inventory([gear('rc', 'Race Car Dominus', { mutation: 'Gold + Sapphire', gradeStars: 2, conditionPct: 91 })]);
+    const [p] = proposeChanges(d, one(entry({ name: 'Race Car Dominus', mutations: ['Gold', 'Sapphire'], stars: 2, conditionPct: 71 })));
+    expect(p).toMatchObject({ status: 'ambiguous', candidateIds: ['rc'], conditionDiffers: true });
+    expect(isConfident(p)).toBe(false);
+    // The owner can still confirm it: it is one copy to choose.
+    const inbox = addToInbox(d, [p]);
+    expect(resolveProposal(inbox, p.id, 'confirm', NOW, 'rc').gear).toEqual([]);
+  });
+
+  it('prefers the copy with the same condition when there are several', () => {
+    const d = inventory([gear('a', 'Medic Backpack', { conditionPct: 57 }), gear('b', 'Medic Backpack', { conditionPct: 52 })]);
+    expect(proposeChanges(d, one(entry({ conditionPct: 52 })))[0]).toMatchObject({ status: 'matched', candidateIds: ['b'] });
+  });
+});
+
+describe('automatic changes', () => {
+  it('removes a sold copy that matches exactly, and Undo puts it back', () => {
+    const d = inventory([gear('a', 'Medic Backpack', { conditionPct: 57, stats: { ...ZERO_STATS, luck: 30 } }), gear('b', 'Duck Valk')]);
+    const next = autoApply(addToInbox(d, proposeChanges(d, one(entry({ conditionPct: 57, price: 5720.58 })))), NOW);
+    expect(next.gear.map(g => g.id)).toEqual(['b']);
+    expect(next.companionInbox!.proposals).toEqual([]);
+    const [done] = next.companionInbox!.applied!;
+    expect(done).toMatchObject({ kind: 'remove', at: NOW, summary: 'Removed: Medic Backpack: sold for $5,720.58.' });
+    const undone = undoApplied(next, done.id);
+    expect(undone.gear.map(g => g.id).sort()).toEqual(['a', 'b']);
+    expect(undone.gear.find(g => g.id === 'a')!.stats.luck).toBe(30);
+    expect(undone.companionInbox!.applied).toEqual([]);
+    // Undone changes are not proposed again when Item History is read again.
+    expect(autoApply(addToInbox(undone, proposeChanges(undone, one(entry({ conditionPct: 57, price: 5720.58 })), new Set(undone.companionInbox!.resolved))), NOW).gear).toHaveLength(2);
+  });
+
+  it('leaves a sale toast (no mutations or condition) and ambiguous matches for the owner', () => {
+    const d = inventory([gear('a', 'Medic Backpack', { conditionPct: 57 })]);
+    const toast = proposeChanges(d, one(entry({ mutationsUnknown: true, source: 'toast', price: 10 })));
+    expect(toast[0].status).toBe('matched');
+    const next = autoApply(addToInbox(d, toast), NOW);
+    expect(next.gear).toHaveLength(1);
+    expect(next.companionInbox!.proposals).toHaveLength(1);
+  });
+
+  it('does nothing when auto-apply is turned off', () => {
+    const d = inventory([gear('a', 'Medic Backpack', { conditionPct: 57 })]);
+    const off = { ...addToInbox(d, proposeChanges(d, one(entry({ conditionPct: 57 })))) };
+    off.companionInbox = { ...off.companionInbox!, autoApply: false };
+    expect(autoApply(off, NOW)).toBe(off);
+  });
+
+  it('adds a new accessory read in full from a label, clears its "open its panel" notice, and Undo removes it', () => {
+    const d = inventory([gear('k', 'Kevlar Shield', { stats: { ...ZERO_STATS, luck: 10 } })]);
+    const label: ScreenItem & { seenAt: string } = { source: 'label', seenAt: '2026-12-01T20:01Z', value: 9000,
+      draft: { kind: 'gear', baseName: 'Kevlar Shield', mutation: 'Gold', slot: 'Back', stars: 0, conditionPct: 88,
+        stats: { ...ZERO_STATS, luck: 41, arrowReduction: 20 }, authentication: { kind: 'None', effect: '', value: 0 } } as never };
+    const notice = proposeChanges(d, one(entry({ name: 'Kevlar Shield', mutations: ['Gold'], action: 'Returned', detail: 'Unloaded to inventory' })));
+    const inbox = addToInbox(d, [...notice, ...proposeScreenItems(d, [label])]);
+    expect(inbox.companionInbox!.proposals).toHaveLength(2);
+    const next = autoApply(inbox, NOW);
+    expect(next.gear).toHaveLength(2);
+    expect(next.gear[1]).toMatchObject({ baseName: 'Kevlar Shield', mutation: 'Gold', conditionPct: 88 });
+    expect(next.companionInbox!.proposals).toEqual([]);
+    const undone = undoApplied(next, next.companionInbox!.applied![0].id);
+    expect(undone.gear.map(g => g.id)).toEqual(['k']);
+  });
+
+  it('keeps the undo record through saving and loading', () => {
+    const d = inventory([gear('a', 'Medic Backpack', { conditionPct: 57 })]);
+    const next = autoApply(addToInbox(d, proposeChanges(d, one(entry({ conditionPct: 57 })))), NOW);
+    const loaded = importJson(JSON.stringify(next));
+    expect(loaded.companionInbox!.applied).toHaveLength(1);
+    expect(undoApplied(loaded, loaded.companionInbox!.applied![0].id).gear.map(g => g.id)).toEqual(['a']);
+  });
+});

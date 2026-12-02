@@ -120,10 +120,10 @@ public sealed class CloudInventory(HttpClient http, CloudProject project, Func<C
 public enum DeliveryResult { NothingNew, Delivered, NoCloudCopy, NewerSchema, KeptChanging }
 
 /// <summary>
-/// Delivers Item History proposals to the phone through the inventory row. It always starts from
-/// the latest cloud copy and only adds review items (the website's proposeFromHistory), so the
-/// owner's edits are never overwritten. Nothing in the inventory itself changes until the owner
-/// confirms on the phone.
+/// Delivers what the companion saw to the phone through the inventory row. It always starts from
+/// the latest cloud copy, so the owner's edits are never overwritten. Sure changes (an exact match,
+/// or an item read in full) are applied by the website's own proposeAll, each with an Undo on the
+/// phone, unless the owner turned that off; everything else is added for the owner to review.
 /// </summary>
 public sealed class ProposalDelivery(SharedCore core, CloudInventory cloud)
 {
@@ -139,7 +139,7 @@ public sealed class ProposalDelivery(SharedCore core, CloudInventory cloud)
             var schema = JsonNode.Parse(row.DataJson)?["schemaVersion"]?.GetValue<int>() ?? 0;
             if (schema > core.SchemaVersion) return DeliveryResult.NewerSchema; // never write data this bundle does not understand
             var current = core.Normalise(row.DataJson);
-            var next = core.Call("proposeAll", current, historyLogJson, screenItemsJson);
+            var next = core.Call("proposeAll", current, historyLogJson, screenItemsJson, DateTimeOffset.UtcNow.ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'", System.Globalization.CultureInfo.InvariantCulture));
             if (core.Fingerprint(next) == core.Fingerprint(current)) return DeliveryResult.NothingNew;
             if (await cloud.TryWriteAsync(next, row.Revision, ct)) return DeliveryResult.Delivered;
         }

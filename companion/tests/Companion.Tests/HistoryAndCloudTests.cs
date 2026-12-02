@@ -82,9 +82,12 @@ public class HistoryTrackerTests
         Assert.Equal(1, tracker.AddScreenItems(items, DateTimeOffset.UtcNow));
         Assert.Equal(0, tracker.AddScreenItems(items, DateTimeOffset.UtcNow)); // the same label on the next frame
         var data = Fixtures.Core.Call("proposeAll", Fixtures.Core.Normalise(Fixtures.Data), tracker.LogJson, tracker.ItemsJson);
-        var proposals = JsonNode.Parse(data)!["companionInbox"]!["proposals"]!.AsArray().Where(p => p!["kind"]!.GetValue<string>() == "item").ToList();
-        Assert.Single(proposals);
-        Assert.StartsWith("New: Bullet Sash (75% condition)", proposals[0]!["summary"]!.GetValue<string>());
+        // A wearable read in full is added straight away, with an Undo on the phone.
+        var inbox = JsonNode.Parse(data)!["companionInbox"]!;
+        Assert.DoesNotContain(inbox["proposals"]!.AsArray(), p => p!["kind"]!.GetValue<string>() == "item");
+        var applied = Assert.Single(inbox["applied"]!.AsArray());
+        Assert.StartsWith("Added: Bullet Sash (75% condition)", applied!["summary"]!.GetValue<string>());
+        Assert.Contains(JsonNode.Parse(data)!["gear"]!.AsArray(), g => g!["baseName"]!.GetValue<string>() == "Bullet Sash");
     }
 
     [Fact]
