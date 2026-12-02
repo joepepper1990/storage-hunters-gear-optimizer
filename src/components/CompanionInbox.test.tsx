@@ -3,9 +3,9 @@ import { useState } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { makeEmptyData, ZERO_STATS } from '../defaults';
 import { exportJson, importJson } from '../data/storage';
-import { addToInbox, proposeChanges, resolveProposal } from '../companion/historyChanges';
+import { addToInbox, proposeChanges, proposeScreenItems, resolveProposal } from '../companion/historyChanges';
 import { historyKey, type HistoryEntry } from '../companion/itemHistory';
-import { button, cleanup, click, render } from '../test/dom';
+import { button, cleanup, click, render, waitFor } from '../test/dom';
 import type { AppData, GearItem } from '../types';
 import { CompanionInbox } from './CompanionInbox';
 
@@ -90,5 +90,22 @@ describe('companion inbox on the phone', () => {
     await click(button(root, 'Dismiss'));
     await click(button(root, 'Dismiss'));
     expect(root.querySelector('#gear')?.textContent).toBe('v1,v2,cow');
+  });
+});
+
+describe('verdict for a new item read on screen', () => {
+  it('says Equip when the new accessory goes into the best set, and the Keep rules\' verdict otherwise', async () => {
+    const d = makeEmptyData();
+    d.gear = [gear('h', 'Cap', { slot: 'Head', stats: { ...ZERO_STATS, arrowReduction: 60, luck: 10 } }), gear('b', 'Pack', { slot: 'Back', stats: { ...ZERO_STATS, arrowReduction: 40 } }),
+      gear('w', 'Band', { slot: 'Wrist', stats: { ...ZERO_STATS, arrowReduction: 20 } })];
+    const draft = (luck: number) => ({ kind: 'gear' as const, baseName: 'Bullet Sash', mutation: 'None', slot: 'Back' as const, stars: 0, conditionPct: 75, warnings: [],
+      stats: { ...ZERO_STATS, arrowReduction: 45, luck }, authentication: { kind: 'None' as const, effect: '', value: 0 } });
+    const better = proposeScreenItems(d, [{ source: 'label', draft: draft(30), seenAt: '2026-12-01T21:05Z' }]);
+    const root = await render(<CompanionInbox data={addToInbox(d, better)} setData={() => {}} />);
+    await waitFor(() => expect(root.querySelector('.verdict')?.textContent).toBe('Equip: it goes into your best set.'));
+    await cleanup();
+    const worse = proposeScreenItems(d, [{ source: 'label', draft: { ...draft(0), stats: { ...ZERO_STATS, arrowReduction: 5 } }, seenAt: '2026-12-01T21:05Z' }]);
+    const again = await render(<CompanionInbox data={addToInbox(d, worse)} setData={() => {}} />);
+    await waitFor(() => expect(again.querySelector('.verdict')?.textContent).toBe('Keep: useful luck/arrow balance.'));
   });
 });
