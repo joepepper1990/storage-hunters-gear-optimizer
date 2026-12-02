@@ -7,6 +7,7 @@ import { makeEmptyData } from './defaults';
 import { CERTIFICATE_CATALOGUE } from './authentication';
 import { mergeReading, readItemHistory, type HistoryLog, type OcrLine } from './companion/itemHistory';
 import { addToInbox, proposeChanges } from './companion/historyChanges';
+import { readSaleToasts } from './companion/liveEvents';
 import type { AppData } from './types';
 
 /**
@@ -35,6 +36,9 @@ export const SHCore = {
   certificateCatalogue: (): string => JSON.stringify(CERTIFICATE_CATALOGUE),
   /** OCR lines of one Item History screen → page info and entries (see src/companion/itemHistory.ts). */
   readItemHistory: (linesJson: string): string => JSON.stringify(readItemHistory(JSON.parse(linesJson) as OcrLine[])),
+  /** OCR lines of the bottom-right toast region → a reading of named sales seen while playing. */
+  readSaleToasts: (linesJson: string, utcMinute: string): string =>
+    JSON.stringify({ entries: readSaleToasts(JSON.parse(linesJson) as OcrLine[], utcMinute), partialRows: 0 }),
   /** Adds a reading (from readItemHistory) to a history log; returns {log, added, review}. */
   mergeHistory: (logJson: string, readingJson: string): string => {
     const log = JSON.parse(logJson) as HistoryLog;

@@ -14,7 +14,13 @@ internal static class Program
         ApplicationConfiguration.Initialize();
         if (args.Length >= 3 && args[0] == "--replay-roi")
             return Replay(args[1], args[2], args.Length >= 5 && args[3] == "--core" ? args[4] : null);
-        Application.Run(new MainForm());
+        // One companion at a time: starting it again (or at sign-in) while it runs does nothing.
+        using var single = new Mutex(initiallyOwned: true, @"Local\SH-Companion", out var first);
+        if (!first) return 0;
+        bool tray = args.Contains("--tray");
+        // A manual start (not from the sign-in entry) turns on start-with-Windows once; the tray menu can turn it off.
+        if (!tray) MainForm.EnsureAutostartOnFirstRun();
+        Application.Run(new MainForm(startHidden: tray));
         return 0;
     }
 
@@ -33,15 +39,21 @@ internal static class Program
         foreach (var path in Directory.GetFiles(folder, "*.png").Order())
         {
             var update = tracker.Add(HistoryScreen.ReadWhole(Load(path), ocr));
-            frames.Add(new { file = Path.GetFileName(path), itemHistory = update is not null, update?.Added, update?.Review, update?.Page });
+            frames.Add(new { file = Path.GetFileName(path), itemHistory = update is not null, update?.Added, update?.Review, update?.Page, update?.CaughtUp });
         }
+        // Toast-corner crops (sales seen while playing), read the same way as live.
+        var toastDir = Path.Combine(folder, "toasts");
+        var toasts = new List<object>();
+        if (Directory.Exists(toastDir))
+            foreach (var path in Directory.GetFiles(toastDir, "*.png").Order())
+                toasts.Add(new { file = Path.GetFileName(path), added = tracker.AddToasts(HistoryScreen.ReadWhole(Load(path), ocr), new DateTimeOffset(2026, 12, 1, 20, 30, 0, TimeSpan.Zero)) });
         var log = JsonDocument.Parse(tracker.LogJson).RootElement.GetProperty("entries");
         var entries = log.EnumerateObject().Select(p => p.Value.GetProperty("entry")).Select(e => new
         {
             utc = e.GetProperty("utcMinute").GetString(), name = e.GetProperty("name").GetString(), action = e.GetProperty("action").GetString(),
             price = e.TryGetProperty("price", out var p) ? p.GetDouble() : (double?)null
         }).ToList();
-        File.WriteAllText(output, JsonSerializer.Serialize(new { ocrLanguage = ocr.Language, frames, entryCount = entries.Count, entries }, new JsonSerializerOptions { WriteIndented = true }));
+        File.WriteAllText(output, JsonSerializer.Serialize(new { ocrLanguage = ocr.Language, frames, toasts, entryCount = entries.Count, entries }, new JsonSerializerOptions { WriteIndented = true }));
         return 0;
     }
 

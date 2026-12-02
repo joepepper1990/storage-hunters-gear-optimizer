@@ -293,3 +293,27 @@ Tested on all 60 Item History frames from run 2 (`src/test/itemHistoryReads.json
   - remote Start and Stop;
   - a tray icon.
 - **Not yet run on the Ally:** everything live in v0.1 is untested on the device until the owner runs it.
+
+## Companion v0.2: hands-off
+
+- **Runs in the tray:**
+  - The first manual start adds a start-with-Windows entry (HKCU Run, `--tray`); the tray menu can turn it off.
+  - Closing the window keeps the companion running; Quit is in the tray menu.
+  - Only one copy runs at a time.
+- **Watches by itself** whenever Roblox is open; there is no Start button. Pause and Resume are on the tray menu and the window.
+- **Sales while playing:**
+  - The bottom-right toast region is read when it changes and settles (`readSaleToasts`).
+  - A named sale ("Sold Kevlar Shield for $123,249.09 (+65%)!") becomes a removal proposal, matched by name only because toasts show no mutation.
+  - The Item History row for the same sale has the same proposal id (item name plus exact price). While the proposal is pending, that row replaces the toast's version with the exact copy. Once resolved, neither source proposes it again.
+  - Nameless sales ("Sold 1 item…") and toasts whose price was not read are skipped.
+- **Item History is now a short catch-up:**
+  - "You're caught up" appears as soon as a page shows readable rows that were all logged already. The time is saved.
+  - A reminder appears when the last catch-up is older than 20 hours, because the game keeps only 600 actions.
+- **The window fits the screen**, fixing the cut-off seen on the Ally at 150% scaling.
+- **Tests:**
+  - sale toasts against the real Ally OCR from runs 1 and 2;
+  - toast and Item History merging into one proposal;
+  - caught-up detection;
+  - CI replays three recorded toast crops through Windows OCR.
+- **Still manual:** opening Item History. The companion never presses anything in the game.
+- **Not yet run on the Ally.**

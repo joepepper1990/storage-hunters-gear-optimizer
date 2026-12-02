@@ -12,6 +12,10 @@ public static class ItemHistoryRegion
     public static (int X, int Y, int Width, int Height) For(int width, int height) =>
         ((int)(width * 560 / 1920.0), (int)(height * 280 / 1080.0), (int)(width * 800 / 1920.0), (int)(height * 680 / 1080.0));
 
+    /// <summary>The bottom-right corner where toasts appear (sales, pickups), relative to the window.</summary>
+    public static (int X, int Y, int Width, int Height) Toasts(int width, int height) =>
+        ((int)(width * 1340 / 1920.0), (int)(height * 820 / 1080.0), (int)(width * 560 / 1920.0), (int)(height * 240 / 1080.0));
+
     /// <summary>True when the lines show an Item History page: its search box and its page counter.</summary>
     public static bool IsShown(IEnumerable<OcrText> lines)
     {
@@ -25,7 +29,8 @@ public static class ItemHistoryRegion
     }
 }
 
-public sealed record HistoryUpdate(int Added, int Review, int Entries, int? Page, int? Pages);
+/// <param name="CaughtUp">The page showed readable rows and every one was already logged: nothing older is new.</param>
+public sealed record HistoryUpdate(int Added, int Review, int Entries, int? Page, int? Pages, bool CaughtUp);
 
 /// <summary>
 /// Keeps the companion's Item History log: every reading is merged through the shared core
@@ -46,21 +51,59 @@ public sealed class HistoryTracker
 
     public int Entries => JsonNode.Parse(LogJson)!["entries"]!.AsObject().Count;
 
+    /// <summary>When Item History last showed nothing new (the owner is caught up), or null if never.</summary>
+    public DateTimeOffset? LastCaughtUp
+    {
+        get
+        {
+            var at = JsonNode.Parse(LogJson)!["caughtUpAt"]?.GetValue<string>();
+            return at is null ? null : DateTimeOffset.Parse(at, System.Globalization.CultureInfo.InvariantCulture);
+        }
+    }
+
+    /// <summary>Named sales read from the toast region while playing. Returns how many were new.</summary>
+    public int AddToasts(IReadOnlyList<OcrText> lines, DateTimeOffset now)
+    {
+        if (!lines.Any(l => l.Text.Contains("Sold", StringComparison.Ordinal))) return 0;
+        var reading = _core.Call("readSaleToasts", JsonSerializer.Serialize(lines, Json), now.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm'Z'"));
+        return Merge(reading).Added;
+    }
+
     /// <summary>Reads one screen's OCR lines; null when the screen is not Item History.</summary>
     public HistoryUpdate? Add(IReadOnlyList<OcrText> lines)
     {
         if (!ItemHistoryRegion.IsShown(lines)) return null;
         var reading = _core.Call("readItemHistory", JsonSerializer.Serialize(lines, Json));
+        var (added, review) = Merge(reading);
+        var page = JsonNode.Parse(reading)!;
+        var complete = page["entries"]!.AsArray().Count - review;
+        var caughtUp = added == 0 && complete > 0 && Entries > complete;
+        if (caughtUp)
+        {
+            var log = JsonNode.Parse(LogJson)!;
+            log["caughtUpAt"] = DateTimeOffset.UtcNow.ToString("o");
+            LogJson = log.ToJsonString(); Save();
+        }
+        return new HistoryUpdate(added, review, Entries, page["page"]?.GetValue<int>(), page["pages"]?.GetValue<int>(), caughtUp);
+    }
+
+    private (int Added, int Review) Merge(string reading)
+    {
+        var caughtUpAt = JsonNode.Parse(LogJson)!["caughtUpAt"]?.DeepClone();
         var merged = JsonNode.Parse(_core.Call("mergeHistory", LogJson, reading))!;
         var added = merged["added"]!.AsArray().Count;
-        LogJson = merged["log"]!.ToJsonString();
-        if (added > 0 && _file is not null)
-        {
-            Directory.CreateDirectory(Path.GetDirectoryName(_file)!);
-            File.WriteAllText(_file + ".tmp", LogJson);
-            File.Move(_file + ".tmp", _file, overwrite: true);
-        }
-        var page = JsonNode.Parse(reading)!;
-        return new HistoryUpdate(added, merged["review"]!.AsArray().Count, Entries, page["page"]?.GetValue<int>(), page["pages"]?.GetValue<int>());
+        var log = merged["log"]!;
+        if (caughtUpAt is not null) log["caughtUpAt"] = caughtUpAt;
+        LogJson = log.ToJsonString();
+        if (added > 0) Save();
+        return (added, merged["review"]!.AsArray().Count);
+    }
+
+    private void Save()
+    {
+        if (_file is null) return;
+        Directory.CreateDirectory(Path.GetDirectoryName(_file)!);
+        File.WriteAllText(_file + ".tmp", LogJson);
+        File.Move(_file + ".tmp", _file, overwrite: true);
     }
 }

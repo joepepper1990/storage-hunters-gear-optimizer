@@ -3,6 +3,7 @@ import { SHCore } from './companion-core';
 import { makeInitialData } from './defaults';
 import { PANEL_READS } from './test/panelReads';
 import historyReads from './test/itemHistoryReads.json';
+import toastReads from './test/saleToastReads.json';
 
 /**
  * Parity cases for the Windows companion. Each case is a call to the shared core with JSON
@@ -22,7 +23,7 @@ const NOW = '2026-12-01T00:00:00.000Z', ID = '11111111-1111-4111-8111-1111111111
  * is a whole inventory is recorded as its fingerprint, which keeps the file small. */
 function cases(data: string) {
   const out: Array<{ name: string; fn: string; args: string[]; expected: string; expectedIs: 'json' | 'fingerprint' }> = [];
-  const call = (name: string, fn: 'normalise' | 'parsePanel' | 'matchDraft' | 'applyDraft' | 'fingerprint' | 'readItemHistory' | 'mergeHistory' | 'proposeFromHistory', ...args: string[]) => {
+  const call = (name: string, fn: 'normalise' | 'parsePanel' | 'matchDraft' | 'applyDraft' | 'fingerprint' | 'readItemHistory' | 'mergeHistory' | 'proposeFromHistory' | 'readSaleToasts', ...args: string[]) => {
     const result = (SHCore[fn] as (...a: string[]) => string)(...args);
     const whole = fn === 'normalise' || fn === 'applyDraft' || fn === 'proposeFromHistory';
     out.push({ name, fn, args: args.map(a => a === data ? '$data' : a), expected: whole ? SHCore.fingerprint(result) : result, expectedIs: whole ? 'fingerprint' : 'json' });
@@ -39,6 +40,10 @@ function cases(data: string) {
   for (const frame of ['f0096', 'f0098', 'f0100', 'f0118', 'f0124', 'f0140']) {
     const reading = call(`item history: ${frame}`, 'readItemHistory', JSON.stringify(historyReads.frames.find(f => f.frame === frame)!.lines));
     log = JSON.stringify((JSON.parse(call(`merge history: ${frame}`, 'mergeHistory', log, reading)) as { log: unknown }).log);
+  }
+  for (const frame of ['run1-f0244', 'run1-f0140']) {
+    const reading = call(`sale toast: ${frame}`, 'readSaleToasts', JSON.stringify(toastReads.frames.find(f => f.frame === frame)!.lines), '2026-12-01T20:30Z');
+    log = JSON.stringify((JSON.parse(call(`merge toast: ${frame}`, 'mergeHistory', log, reading)) as { log: unknown }).log);
   }
   call('propose from history', 'proposeFromHistory', data, log);
   return out;

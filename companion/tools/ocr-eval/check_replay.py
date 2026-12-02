@@ -17,7 +17,11 @@ expected = [
     ('2026-11-30T21:34Z', 'Cow Dominus', 'Sold', 107011.17),
     ('2026-12-01T18:47Z', 'Harvest Brew', 'Returned', None),
     ('2026-12-01T20:46Z', 'Gavel Trophy', 'Returned', None),
+    ('2026-12-01T20:30Z', 'Kevlar Shield', 'Sold', 123249.09),  # from the sale toast
 ]
+toast_added = {t['file']: t['added'] for t in r.get('toasts', [])}
+if toast_added != {'run1-f0140.png': 0, 'run1-f0244.png': 1, 'run1-f0245.png': 0}:
+    problems.append(f'sale toasts: {toast_added}')
 for utc, name, action, price in expected:
     if not any(e['utc'] == utc and e['name'] == name and e['action'] == action and e['price'] == price for e in entries):
         problems.append(f'missing {utc} {name} {action} {price}')

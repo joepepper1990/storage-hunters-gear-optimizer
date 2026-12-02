@@ -61,6 +61,15 @@ function money(v: number | undefined): string {
   return v === undefined ? '' : ` for $${v.toLocaleString('en-GB', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
 }
 
+/**
+ * Identity of the real-world action behind an entry. A sale is identified by item name and exact
+ * price, so the toast seen while playing and the Item History row read later are the same proposal.
+ */
+export function proposalBase(e: HistoryEntry): string {
+  if (e.action === 'Sold' && e.price !== undefined) return `sale|${lower(e.name).replace(/\s+/g, '')}|${e.price.toFixed(2)}`;
+  return e.key;
+}
+
 /** Proposals for entries not yet resolved. `resolved` holds ids the owner confirmed or dismissed. */
 export function proposeChanges(data: AppData, entries: Array<{ entry: HistoryEntry; count: number }>, resolved: ReadonlySet<string> = new Set()): CompanionProposal[] {
   const out: CompanionProposal[] = [];
@@ -75,7 +84,7 @@ export function proposeChanges(data: AppData, entries: Array<{ entry: HistoryEnt
     if (lower(e.name) === 'gavel trophy') {
       target = 'gavel';
       const tags = tagSet(e.mutations);
-      candidates = data.trophies.filter((t: GavelTrophy) => tagSet(t.modifiers.map(m => m.mutation)) === tags
+      candidates = data.trophies.filter((t: GavelTrophy) => (e.mutationsUnknown || tagSet(t.modifiers.map(m => m.mutation)) === tags)
         && fits(e, t.gradeStars, t.conditionPct, kind !== 'grade')).map(t => t.id);
     } else if (charm) {
       target = 'charm';
@@ -83,12 +92,12 @@ export function proposeChanges(data: AppData, entries: Array<{ entry: HistoryEnt
     } else if (gearNames.has(lower(e.name))) {
       target = 'gear';
       const tags = tagSet(e.mutations);
-      candidates = data.gear.filter(g => lower(g.baseName) === lower(e.name) && gearTags(g) === tags
+      candidates = data.gear.filter(g => lower(g.baseName) === lower(e.name) && (e.mutationsUnknown || gearTags(g) === tags)
         && fits(e, g.gradeStars, g.conditionPct, kind !== 'grade')).map(g => g.id);
     } else continue; // not an accessory, Gavel or charm this inventory knows
 
     for (let n = 0; n < count; n++) {
-      const id = `${e.key}#${n}`;
+      const id = `${proposalBase(e)}#${n}`;
       if (resolved.has(id)) continue;
       const name = describe(e);
       const summary = kind === 'remove' ? `${name}: ${e.action === 'Sold' ? `sold${money(e.price)}` : e.detail.toLowerCase()}. Remove it from your inventory?`
@@ -134,9 +143,17 @@ export const RESOLVED_LIMIT = 5000;
 /** Adds new proposals to the data's inbox, skipping ones already pending or resolved. */
 export function addToInbox(data: AppData, proposals: CompanionProposal[]): AppData {
   const inbox = data.companionInbox ?? { proposals: [], resolved: [] };
-  const known = new Set([...inbox.proposals.map(p => p.id), ...inbox.resolved]);
-  const fresh = proposals.filter(p => !known.has(p.id));
-  return fresh.length ? { ...data, companionInbox: { ...inbox, proposals: [...inbox.proposals, ...fresh] } } : data;
+  const resolved = new Set(inbox.resolved);
+  const rank = (p: CompanionProposal) => (p.status === 'matched' ? 2 : p.status === 'ambiguous' ? 1 : 0) + (p.entry.mutationsUnknown ? 0 : 0.5);
+  let changed = false;
+  const pending = new Map(inbox.proposals.map(p => [p.id, p]));
+  for (const p of proposals) {
+    if (resolved.has(p.id)) continue;
+    const have = pending.get(p.id);
+    // The same action read again with more detail (Item History after a toast) replaces the vaguer pending copy.
+    if (!have || rank(p) > rank(have)) { pending.set(p.id, p); changed = true; }
+  }
+  return changed ? { ...data, companionInbox: { ...inbox, proposals: [...pending.values()] } } : data;
 }
 
 /**
