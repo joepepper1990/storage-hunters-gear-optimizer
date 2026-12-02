@@ -125,7 +125,7 @@ public enum DeliveryResult { NothingNew, Delivered, NoCloudCopy, NewerSchema, Ke
 /// or an item read in full) are applied by the website's own proposeAll, each with an Undo on the
 /// phone, unless the owner turned that off; everything else is added for the owner to review.
 /// </summary>
-public sealed class ProposalDelivery(SharedCore core, CloudInventory cloud)
+public sealed class ProposalDelivery(SharedCore core, CloudInventory cloud, PushNotifier? notifier = null)
 {
     public async Task<DeliveryResult> DeliverAsync(string historyLogJson, CancellationToken ct = default) => await DeliverAsync(historyLogJson, "[]", ct);
 
@@ -141,8 +141,58 @@ public sealed class ProposalDelivery(SharedCore core, CloudInventory cloud)
             var current = core.Normalise(row.DataJson);
             var next = core.Call("proposeAll", current, historyLogJson, screenItemsJson, DateTimeOffset.UtcNow.ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'", System.Globalization.CultureInfo.InvariantCulture));
             if (core.Fingerprint(next) == core.Fingerprint(current)) return DeliveryResult.NothingNew;
-            if (await cloud.TryWriteAsync(next, row.Revision, ct)) return DeliveryResult.Delivered;
+            if (await cloud.TryWriteAsync(next, row.Revision, ct))
+            {
+                if (notifier is not null) await NotifyAsync(current, next, ct);
+                return DeliveryResult.Delivered;
+            }
         }
         return DeliveryResult.KeptChanging;
+    }
+
+    /// <summary>A notification that is not about a delivery (the daily Item History catch-up). Never throws.</summary>
+    public async Task TellOwnerAsync(string title, string body, string tag, CancellationToken ct = default)
+    {
+        if (notifier is null) return;
+        try { await notifier.NotifyAsync(title, body, tag, ct); }
+        catch (Exception e) when (e is HttpRequestException or CloudException or TaskCanceledException) { }
+    }
+
+    /// <summary>Review items that were not pending before this delivery: the ones that need the owner.</summary>
+    public static List<string> NewlyPending(string beforeJson, string afterJson)
+    {
+        static IEnumerable<(string Id, string Summary)> Pending(string json) =>
+            (JsonNode.Parse(json)?["companionInbox"]?["proposals"]?.AsArray() ?? []).Select(p => (p!["id"]!.GetValue<string>(), p["summary"]!.GetValue<string>()));
+        var before = Pending(beforeJson).Select(p => p.Id).ToHashSet();
+        return Pending(afterJson).Where(p => !before.Contains(p.Id)).Select(p => p.Summary).ToList();
+    }
+
+    private async Task NotifyAsync(string before, string after, CancellationToken ct)
+    {
+        var fresh = NewlyPending(before, after);
+        if (fresh.Count == 0) return;
+        var title = fresh.Count == 1 ? "Your Ally needs you to check 1 change" : $"Your Ally needs you to check {fresh.Count} changes";
+        var first = fresh[0].Length > 140 ? fresh[0][..140] + "…" : fresh[0];
+        try { await notifier!.NotifyAsync(title, fresh.Count == 1 ? first : $"{first} (+{fresh.Count - 1} more)", "ally-review", ct); }
+        catch (Exception e) when (e is HttpRequestException or CloudException or TaskCanceledException) { } // a missed notification never blocks syncing
+    }
+}
+
+/// <summary>Asks the ally-push function to notify the owner's phones (those that turned notifications on).</summary>
+public sealed class PushNotifier(HttpClient http, CloudProject project, Func<CloudSession> session)
+{
+    public async Task<int> NotifyAsync(string title, string body, string tag, CancellationToken ct = default)
+    {
+        var s = session();
+        using var request = new HttpRequestMessage(HttpMethod.Post, $"{project.Url}/functions/v1/ally-push")
+        {
+            Content = new StringContent(new JsonObject { ["action"] = "notify", ["title"] = title, ["body"] = body, ["tag"] = tag, ["url"] = "./?tab=Settings" }.ToJsonString(), Encoding.UTF8, "application/json")
+        };
+        request.Headers.Add("apikey", project.PublishableKey);
+        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", s.AccessToken);
+        using var response = await http.SendAsync(request, ct);
+        var text = await response.Content.ReadAsStringAsync(ct);
+        if (!response.IsSuccessStatusCode) throw new CloudException((int)response.StatusCode, CloudAuth.Message(text) ?? "Notification failed");
+        return JsonNode.Parse(text)?["sent"]?.GetValue<int>() ?? 0;
     }
 }

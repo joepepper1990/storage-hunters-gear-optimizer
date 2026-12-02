@@ -38,7 +38,8 @@ function applyTheme(theme: AppData['theme']) {
 
 export default function App() {
   const [data, setData] = useState<AppData | null>(null);
-  const [tab, setTab] = useState<Tab>('Home');
+  // A notification from the Ally opens ?tab=Settings, where its changes are listed.
+  const [tab, setTab] = useState<Tab>(() => typeof location !== 'undefined' && new URLSearchParams(location.search).get('tab') === 'Settings' ? 'Settings' : 'Home');
   const [adding, setAdding] = useState<AddChoice | 'menu' | null>(null);
   const [loadError, setLoadError] = useState('');
   const [saveError, setSaveError] = useState('');

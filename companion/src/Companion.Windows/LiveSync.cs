@@ -35,6 +35,8 @@ internal sealed class LiveSync(SharedCore core, HistoryTracker tracker, Func<Tas
             {
                 remindedThisSession = true;
                 status(new("Time for a quick catch-up: open Item History (Settings → Item History) and tap Next until I say you're caught up.", Important: true));
+                if (await delivery() is { } d)
+                    await d.TellOwnerAsync("Quick Item History catch-up", "The game keeps about a day of actions. Open Settings → Item History in game and tap Next until the Ally says you're caught up.", "ally-catch-up", stop);
             }
             byte[]? historyRead = null, historyPrev = null, toastRead = null, toastPrev = null, wholeRead = null, wholePrev = null;
             var lastWhole = DateTime.MinValue;
@@ -92,7 +94,7 @@ internal sealed class LiveSync(SharedCore core, HistoryTracker tracker, Func<Tas
                 var result = await d.DeliverAsync(tracker.LogJson, tracker.ItemsJson, stop);
                 status(result switch
                 {
-                    DeliveryResult.Delivered => new($"{DateTime.Now:HH:mm} Sent new changes to your phone for review.", Important: true),
+                    DeliveryResult.Delivered => new($"{DateTime.Now:HH:mm} Updated your inventory; anything unsure is on your phone to check.", Important: true),
                     DeliveryResult.NothingNew => new($"{DateTime.Now:HH:mm} Watching Roblox. Nothing new for your phone."),
                     DeliveryResult.NoCloudCopy => new("Your phone has not synced to the cloud yet: open the app there once.", Important: true),
                     DeliveryResult.NewerSchema => new("The website is newer than this companion: download the latest companion.", Important: true),

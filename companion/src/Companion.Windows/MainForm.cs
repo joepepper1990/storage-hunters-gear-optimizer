@@ -187,7 +187,7 @@ internal sealed class MainForm : Form
     {
         if (_core is null) return null;
         var session = await CurrentSessionAsync();
-        return session is null ? null : new ProposalDelivery(_core, new CloudInventory(_http, CloudProject.Owner, () => session));
+        return session is null ? null : new ProposalDelivery(_core, new CloudInventory(_http, CloudProject.Owner, () => session), new PushNotifier(_http, CloudProject.Owner, () => session));
     }
 
     private void StartWatching()

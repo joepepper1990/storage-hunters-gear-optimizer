@@ -172,8 +172,10 @@ public class CloudTests
     {
         var data = Fixtures.Data; long revision = 7; var writes = 0;
         var fake = new FakeSupabase();
+        var notes = new List<JsonNode>();
         fake.Answer = (request, body) =>
         {
+            if (request.RequestUri!.AbsolutePath == "/functions/v1/ally-push") { notes.Add(JsonNode.Parse(body!)!); return (HttpStatusCode.OK, """{"sent":1,"removed":0}"""); }
             if (request.Method == HttpMethod.Get) return (HttpStatusCode.OK, Row(data, revision));
             writes++;
             if (writes == 1) { revision = 8; return (HttpStatusCode.OK, "[]"); } // the phone saved in between
@@ -184,9 +186,14 @@ public class CloudTests
             return (HttpStatusCode.OK, """[{"revision":9}]""");
         };
         var cloud = new CloudInventory(new HttpClient(fake), Project, () => Session);
-        var delivery = new ProposalDelivery(Fixtures.Core, cloud);
+        var delivery = new ProposalDelivery(Fixtures.Core, cloud, new PushNotifier(new HttpClient(fake), Project, () => Session));
         Assert.Equal(DeliveryResult.Delivered, await delivery.DeliverAsync(LogFromRun2()));
         Assert.Equal(2, writes);
+        // One notification for what needs the owner, signed in as the owner.
+        var note = Assert.Single(notes);
+        Assert.Equal("notify", note["action"]!.GetValue<string>());
+        Assert.Matches(@"^Your Ally needs you to check \d+ changes$", note["title"]!.GetValue<string>());
+        Assert.Equal("Bearer access", fake.Requests.Last(r => r.Url.EndsWith("/functions/v1/ally-push")).Headers["Authorization"]);
 
         var inbox = JsonNode.Parse(data)!["companionInbox"]!;
         Assert.True(inbox["proposals"]!.AsArray().Count > 5);
@@ -195,6 +202,7 @@ public class CloudTests
         // Delivering the same log again writes nothing.
         Assert.Equal(DeliveryResult.NothingNew, await delivery.DeliverAsync(LogFromRun2()));
         Assert.Equal(2, writes);
+        Assert.Single(notes);
     }
 
     [Fact]
