@@ -16,6 +16,7 @@
  */
 import type { AppData } from '../types';
 import { applyProposal, RESOLVED_LIMIT, splitMutation, type CompanionProposal } from './historyChanges';
+import type { HistoryEntry } from './itemHistory';
 
 type IdKey = 'gear' | 'trophies' | 'ownedCertificates' | 'rollLog' | 'gradeObservations' | 'authModel';
 const ID_KEYS: IdKey[] = ['gear', 'trophies', 'ownedCertificates', 'rollLog', 'gradeObservations', 'authModel'];
@@ -36,7 +37,7 @@ export interface AppliedChange {
 export const APPLIED_LIMIT = 60;
 
 /** Whether the companion may apply this proposal without asking. */
-export function isConfident(p: CompanionProposal): boolean {
+export function isConfident(p: CompanionProposal, arrival?: unknown): boolean {
   if (p.status !== 'matched' || p.conditionDiffers || p.candidateIds.length > 1) return false;
   switch (p.kind) {
     case 'remove':
@@ -46,7 +47,10 @@ export function isConfident(p: CompanionProposal): boolean {
       if (p.target === 'certificate') return false;
       return p.entry.source !== 'toast' && !p.entry.mutationsUnknown && p.candidateIds.length === 1
         && (p.target === 'charm' || p.entry.conditionPct !== undefined);
-    case 'item': return Boolean(p.draft);
+    // A label can float over an item that is not yours (an auction before it is won, another plot), so a
+    // label item is added only once Item History shows it arriving (see arrivalFor). Panels and tooltips are
+    // your own inventory.
+    case 'item': return Boolean(p.draft) && (p.refresh || p.entry.detail !== 'Seen on an item label' || Boolean(arrival));
     case 'move': return p.candidateIds.length === 1;
     case 'authenticate': return p.candidateIds.length === 1 && Boolean(p.certificateId);
     default: return false;
@@ -68,6 +72,22 @@ export function stableId(seed: string): string {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-8${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
 }
 
+const ARRIVAL_WINDOW_MINUTES = 180;
+const minutesOf = (utc: string) => Date.parse(utc.length === 17 ? utc.replace('Z', ':00Z') : utc) / 60000;
+const sameTags = (x: string[], y: string[]) => x.map(s => s.toLowerCase()).sort().join() === y.map(s => s.toLowerCase()).sort().join();
+
+/** Whether an Item History arrival ("Unloaded to inventory", "Picked up") is this item read on screen. */
+function arrives(e: HistoryEntry, item: CompanionProposal, window = Infinity): boolean {
+  const d = item.kind === 'item' && !item.refresh ? item.draft : undefined;
+  if (!d || !ARRIVING.test(e.detail)) return false;
+  const name = d.kind === 'gear' ? d.baseName : 'Gavel Trophy';
+  const tags = d.kind === 'gear' ? splitMutation(d.mutation) : d.kind === 'gavel' ? d.modifiers.map(m => m.mutation) : [];
+  return name.toLowerCase() === e.name.toLowerCase() && (e.mutationsUnknown || sameTags(tags, e.mutations))
+    && (e.conditionPct === undefined || d.conditionPct === undefined || e.conditionPct === d.conditionPct)
+    && Math.abs(minutesOf(e.utcMinute) - minutesOf(item.entry.utcMinute)) <= window;
+}
+const ARRIVING = /Unloaded to inventory|Picked up/i;
+
 function diff(before: AppData, after: AppData): AppliedChange['undo'] {
   const collections: AppliedChange['undo']['collections'] = {};
   for (const key of ID_KEYS) {
@@ -84,33 +104,32 @@ function diff(before: AppData, after: AppData): AppliedChange['undo'] {
 }
 
 /** The inbox with confident proposals applied and recorded for undo. A no-op when auto-apply is off. */
-export function autoApply(data: AppData, now: string): AppData {
+export function autoApply(data: AppData, now: string, history: Array<{ entry: HistoryEntry; count: number }> = []): AppData {
   const inbox = data.companionInbox;
   if (!inbox || inbox.autoApply === false || !inbox.proposals.length) return data;
   let next = data;
   const applied: AppliedChange[] = [], done = new Set<string>();
+  // Each arrival in Item History (or its "new in your inventory" notice) confirms one label item.
+  const arrivals = [...history.flatMap(({ entry, count }) => Array.from({ length: count }, (_, n) => ({ id: `${entry.key}#${n}`, entry }))),
+    ...inbox.proposals.filter(n => n.kind === 'new-item').map(n => ({ id: `${n.entry.key}#${n.id.split('#').pop()}`, entry: n.entry }))];
+  const used = new Set<string>();
   for (const p of inbox.proposals) {
-    if (!isConfident(p)) continue;
+    const arrival = p.kind === 'item' && p.entry.detail === 'Seen on an item label'
+      ? arrivals.find(a => !used.has(a.id) && arrives(a.entry, p, ARRIVAL_WINDOW_MINUTES)) : undefined;
+    if (!isConfident(p, arrival)) continue;
     let n = 0;
     const result = applyProposal(next, p, now, undefined, () => stableId(`${p.id}|${n++}`));
     if (result === next) continue; // nothing to change, or no longer safe
     applied.push({ id: p.id, summary: doneSummary(p), at: now, kind: p.kind, undo: diff(next, result) });
     done.add(p.id);
+    if (arrival) used.add(arrival.id);
     next = result;
   }
   if (!done.size) return data;
   // "New in your inventory: open its panel" notices that an added item now covers.
   for (const p of inbox.proposals) {
     if (p.kind !== 'new-item' || done.has(p.id)) continue;
-    const covered = applied.some(a => {
-      const source = inbox.proposals.find(x => x.id === a.id);
-      const d = source?.kind === 'item' && !source.refresh ? source.draft : undefined;
-      if (!d) return false;
-      const name = d.kind === 'gear' ? d.baseName : 'Gavel Trophy';
-      const tags = d.kind === 'gear' ? splitMutation(d.mutation) : d.kind === 'gavel' ? d.modifiers.map(m => m.mutation) : [];
-      const same = (x: string[], y: string[]) => x.map(s => s.toLowerCase()).sort().join() === y.map(s => s.toLowerCase()).sort().join();
-      return name.toLowerCase() === p.entry.name.toLowerCase() && (p.entry.mutationsUnknown || same(tags, p.entry.mutations));
-    });
+    const covered = applied.some(a => { const source = inbox.proposals.find(x => x.id === a.id); return Boolean(source) && arrives(p.entry, source!); });
     if (covered) done.add(p.id);
   }
   return { ...next, companionInbox: { ...inbox, proposals: inbox.proposals.filter(p => !done.has(p.id)),

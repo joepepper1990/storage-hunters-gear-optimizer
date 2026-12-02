@@ -82,7 +82,7 @@ export const SHCore = {
       ? { ...d, companionInbox: { proposals: [], resolved: [], ...d.companionInbox, worn: { luck: worn.luck, arrowReduction: worn.arrowReduction, seenAt: worn.seenAt } } } : d;
     const inbox = addToInbox(withWorn, [...proposeChanges(d, entries, resolved), ...proposeAuthentications(d, entries, results, resolved), ...proposeScreenItems(d, items)]);
     // Sure changes are made now (each with an Undo on the phone); the rest wait for the owner.
-    return JSON.stringify(autoApply(inbox, now ?? new Date().toISOString()));
+    return JSON.stringify(autoApply(inbox, now ?? new Date().toISOString(), entries));
   },
   /** Research evidence from the log and items seen (see src/companion/research.ts), each with a stable key. */
   researchRecords: (logJson: string, itemsJson: string): string =>

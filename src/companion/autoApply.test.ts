@@ -93,6 +93,24 @@ describe('automatic changes', () => {
     expect(undone.gear.map(g => g.id)).toEqual(['k']);
   });
 
+  it('waits for Item History before adding an item seen only on a label (it may not be yours yet)', () => {
+    const d = inventory([]);
+    const label: ScreenItem & { seenAt: string } = { source: 'label', seenAt: '2026-12-01T20:01Z',
+      draft: { kind: 'gear', baseName: 'Bullet Sash', mutation: 'None', slot: 'Back', stars: 0, conditionPct: 75,
+        stats: { ...ZERO_STATS, arrowReduction: 28 }, authentication: { kind: 'None', effect: '', value: 0 } } as never };
+    const seen = autoApply(addToInbox(d, proposeScreenItems(d, [label])), NOW);
+    expect(seen.gear).toEqual([]);
+    expect(seen.companionInbox!.proposals).toHaveLength(1);
+    // An arrival much later, or at another condition, is a different item.
+    // A new name gives no review notice; the arrival in Item History itself is the evidence.
+    const arrival = (e: Partial<HistoryEntry>) => one(entry({ name: 'Bullet Sash', action: 'Returned', detail: 'Unloaded to inventory', ...e }));
+    expect(autoApply(seen, NOW, arrival({ utcMinute: '2026-12-02T03:00Z' })).gear).toEqual([]); // hours later: another item
+    expect(autoApply(seen, NOW, arrival({ utcMinute: '2026-12-01T20:03Z', conditionPct: 31 })).gear).toEqual([]); // another condition
+    const added = autoApply(seen, NOW, arrival({ utcMinute: '2026-12-01T20:03Z', conditionPct: 75 }));
+    expect(added.gear.map(g => g.baseName)).toEqual(['Bullet Sash']);
+    expect(added.companionInbox!.proposals).toEqual([]);
+  });
+
   it('keeps the undo record through saving and loading', () => {
     const d = inventory([gear('a', 'Medic Backpack', { conditionPct: 57 })]);
     const next = autoApply(addToInbox(d, proposeChanges(d, one(entry({ conditionPct: 57 })))), NOW);

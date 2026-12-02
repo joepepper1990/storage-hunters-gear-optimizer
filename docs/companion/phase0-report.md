@@ -375,7 +375,8 @@ Tested on all 60 Item History frames from run 2 (`src/test/itemHistoryReads.json
 **Automatic changes**
 - Changes the companion is sure of are applied without asking (`src/companion/autoApply.ts`), each with an Undo on the phone:
   - Item History sales, grades and moves that match one recorded copy by name, mutations, stars and condition;
-  - accessories and Gavels read in full from labels and panels;
+  - Gavels read in full from inventory panels;
+  - accessories read in full from item labels, but only once Item History shows the item arriving (same name, mutations and condition, within 3 hours). A label can float over an item that is not yours, such as an auction before it is won or another player's plot;
   - stat refreshes after grading;
   - authentications paired with one copy and one certificate stack.
 - Undo keeps only the records a change touched. Ids are derived from the proposal, so they are stable.
