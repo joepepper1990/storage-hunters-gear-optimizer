@@ -333,3 +333,11 @@ Tested on all 60 Item History frames from run 2 (`src/test/itemHistoryReads.json
   - An item already recorded exactly is not proposed.
 - **Still from Item History only:** grading results, because the grading result screen's item name is covered by other text, and Quick Sells.
 - **Not yet run on the Ally.**
+
+## Companion v0.4: live status and Pause/Resume from the phone
+
+- The companion joins the account's live channel (`sh-link:<user>`, Supabase Realtime, Phoenix JSON 1.0.0) using `RealtimeLink`. Its presence says what it is doing: watching, paused or waiting for Roblox, with the log count.
+- On the phone, Settings → **Ally companion** shows "Ally companion: watching · …" or "not running", with **Pause watching** or **Resume watching**. The companion acknowledges each command. Unknown commands are ignored, nothing is stored, and no inventory data uses this channel.
+- It reconnects after a drop and before the access token expires. Session refreshes are serialised, because refresh tokens rotate.
+- **Tested** against a fake socket (join, presence, commands, acknowledgement, a refused join) and a fake channel on the website side. **Not yet run against the live service from the Ally.**
+- **Fix:** a label never shows the grade. A label matched to a graded copy now keeps that copy's stars, and "Another copy" adds the new copy at 0★.

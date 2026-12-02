@@ -89,6 +89,19 @@ describe('screen items → proposals on the phone', () => {
     expect(resolveProposal(inbox, p.id, 'confirm', NOW, 'new').gear).toHaveLength(first.gear.length + 1);
   });
 
+  it('keeps a graded copy\'s stars when its label is matched, since labels never show the grade', () => {
+    const d = inventory();
+    const added = resolveProposal(addToInbox(d, proposeScreenItems(d, seen('run2-f0359', d))), proposeScreenItems(d, seen('run2-f0359', d))[0].id, 'confirm', NOW);
+    const sash = added.gear.at(-1)!;
+    const graded = { ...added, gear: added.gear.map(g => g.id === sash.id ? { ...g, gradeStars: 2 } : g) };
+    const later = seen('run2-f0359', graded).map(i => ({ ...i, draft: { ...i.draft, conditionPct: 80 } }));
+    const [p] = proposeScreenItems(graded, later);
+    expect(p.changes).toEqual(['Condition: 75% → 80%']);
+    const inbox = addToInbox(graded, [p]);
+    expect(resolveProposal(inbox, p.id, 'confirm', NOW, 'update').gear.find(g => g.id === sash.id)).toMatchObject({ gradeStars: 2, conditionPct: 80 });
+    expect(resolveProposal(inbox, p.id, 'confirm', NOW, 'new').gear.at(-1)).toMatchObject({ gradeStars: 0, conditionPct: 80 });
+  });
+
   it('a Gavel from a panel is added once, and the same panel seen again gives the same id', () => {
     const d = makeEmptyData();
     const p0 = panels.find(f => f.frame === 'run2-f0062')!;

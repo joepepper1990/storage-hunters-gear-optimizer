@@ -185,17 +185,24 @@ export function proposeScreenItems(data: AppData, items: Array<ScreenItem & { se
       const baseName = snapName(d.baseName, names);
       d = { ...d, baseName, slot: d.slot ?? slots.get(baseName.toLowerCase()) };
     }
+    let match = d.kind === 'gear' && !d.slot ? undefined : matchDraft(data, d);
+    // A label never shows the grade. When it matches a recorded copy, keep that copy's stars rather
+    // than reporting "Stars: 2 → 0" or resetting them (fresh auction pickups are ungraded, so a new copy keeps 0).
+    if (d.kind === 'gear' && item.source === 'label' && match?.status === 'update') {
+      const found = data.gear.find(g => g.id === (match as { id: string }).id);
+      d = { ...d, stars: found?.gradeStars ?? 0 };
+      match = matchDraft(data, d);
+    }
     const name = d.kind === 'gear' ? `${d.mutation && d.mutation !== 'None' ? `[${d.mutation.split(' + ').join('] [')}] ` : ''}${d.baseName}` : 'Gavel Trophy';
     const facts = [d.kind === 'gear' && d.stars ? `${d.stars}★` : d.kind === 'gavel' ? `${d.stars}★` : undefined,
       d.conditionPct !== undefined ? `${d.conditionPct}% condition` : undefined].filter(Boolean).join(', ');
     const entry: HistoryEntry = { key: id, utcMinute: item.seenAt, name: d.kind === 'gear' ? d.baseName : 'Gavel Trophy',
       mutations: d.kind === 'gear' ? (d.mutation === 'None' ? [] : d.mutation.split(' + ')) : d.modifiers.map(m => m.mutation),
       action: 'Updated', detail: item.source === 'label' ? 'Seen on an item label' : 'Seen in your inventory', issues: [], source: 'history' };
-    const base = { id, kind: 'item' as const, target: d.kind, candidateIds: [], entry, draft: d };
+    const base = { id, kind: 'item' as const, target: d.kind, candidateIds: [] as string[], entry, draft: d };
     const line = `${name}${facts ? ` (${facts})` : ''}: ${describeDraft(d)}`;
     if (d.kind === 'gear' && !d.slot) { out.push({ ...base, status: 'needs-slot', summary: `New: ${line}. Which slot is it?` }); continue; }
-    const match = matchDraft(data, d);
-    if (match.status === 'invalid' || match.status === 'add-one') continue;
+    if (!match || match.status === 'invalid' || match.status === 'add-one') continue;
     if (match.status === 'new') { out.push({ ...base, status: 'matched', summary: `New: ${line}. Add it to your inventory?` }); continue; }
     if (!match.changes.length) continue; // already recorded exactly
     out.push({ ...base, status: 'ambiguous', existingId: match.id, changes: match.changes,
@@ -216,6 +223,8 @@ function applyItem(data: AppData, p: CompanionProposal, now: string, chosenId?: 
     draft = { ...draft, slot: chosenId as Slot };
   } else if (p.status === 'ambiguous' && chosenId !== 'new' && chosenId !== 'update') return data;
   if (draft.kind === 'gear' && !draft.slot) draft = { ...draft, slot: knownSlots(data).get(draft.baseName.toLowerCase()) };
+  // Another copy seen on a label is a fresh pickup: ungraded, whatever the similar recorded copy has.
+  if (chosenId === 'new' && draft.kind === 'gear' && p.entry.detail === 'Seen on an item label') draft = { ...draft, stars: 0 };
   const match = matchDraft(data, draft);
   if (match.status === 'invalid') return data;
   // The owner's "update" only applies to the copy the proposal named; if it is gone, nothing changes.

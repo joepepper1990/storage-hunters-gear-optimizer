@@ -31,6 +31,10 @@ internal sealed class MainForm : Form
     private CloudSession? _session;
     private LiveSync? _loop;
     private CancellationTokenSource? _stop;
+    private readonly RealtimeLink _link = new(CloudProject.Owner, () => new ClientRealtimeSocket());
+    private readonly SemaphoreSlim _sessionGate = new(1, 1);
+    private volatile CompanionPresence _presence = new("starting", "");
+    private readonly CancellationTokenSource _linkStop = new();
     private bool _quitting, _loaded;
 
     public MainForm(bool startHidden)
@@ -90,9 +94,41 @@ internal sealed class MainForm : Form
     private void Status(SyncStatus s) => BeginInvoke(() =>
     {
         _status.Text = s.Text;
+        var state = _loop?.Paused == true ? "paused" : s.Text.StartsWith("Waiting for Roblox", StringComparison.Ordinal) ? "waiting for Roblox" : "watching";
+        Announce(state);
         _tray.Text = Truncate("SH Companion: " + s.Text, 63);
         if (s.Important && !Visible) _tray.ShowBalloonTip(5000, "Storage Hunters Companion", s.Text, ToolTipIcon.Info);
     });
+
+    /// <summary>Tells the phone (live link presence) what the companion is doing.</summary>
+    private void Announce(string state)
+    {
+        var next = new CompanionPresence(state, _counts.Text);
+        if (next == _presence) return;
+        _presence = next;
+        _ = _link.Track(next, _linkStop.Token).ContinueWith(_ => { }, TaskScheduler.Default);
+    }
+
+    /// <summary>The live link to the phone: reconnects after a drop and before the access token expires.</summary>
+    private void StartLink()
+    {
+        _link.Command += action => BeginInvoke(() => SetPaused(action == "pause"));
+        Task.Run(async () =>
+        {
+            while (!_linkStop.IsCancellationRequested)
+            {
+                var session = await CurrentSessionAsync();
+                if (session is null) { await Wait(TimeSpan.FromSeconds(15)); continue; }
+                using var untilExpiry = CancellationTokenSource.CreateLinkedTokenSource(_linkStop.Token);
+                untilExpiry.CancelAfter(Max(TimeSpan.FromMinutes(1), session.ExpiresAt - DateTimeOffset.UtcNow - TimeSpan.FromMinutes(3)));
+                try { await _link.RunAsync(session.UserId, session.AccessToken, () => _presence, untilExpiry.Token); }
+                catch (Exception) when (!_linkStop.IsCancellationRequested) { }
+                if (!untilExpiry.IsCancellationRequested) await Wait(TimeSpan.FromSeconds(10)); // dropped: retry shortly
+            }
+        });
+        static TimeSpan Max(TimeSpan a, TimeSpan b) => a > b ? a : b;
+        async Task Wait(TimeSpan t) { try { await Task.Delay(t, _linkStop.Token); } catch (TaskCanceledException) { } }
+    }
 
     private static string Truncate(string s, int n) => s.Length <= n ? s : s[..(n - 1)] + "…";
 
@@ -110,6 +146,7 @@ internal sealed class MainForm : Form
         ShowAccount();
         if (_session is null) ShowWindow(); // first run: the owner needs to sign in once
         StartWatching();
+        StartLink();
     }
 
     private void ShowAccount()
@@ -125,12 +162,31 @@ internal sealed class MainForm : Form
         ShowAccount();
     }
 
-    /// <summary>The delivery to use now, refreshing the session when it is close to expiring.</summary>
+    /// <summary>
+    /// The signed-in session, refreshed when close to expiring. One refresh at a time: refresh tokens
+    /// rotate, so two refreshes at once would sign the companion out.
+    /// </summary>
+    private async Task<CloudSession?> CurrentSessionAsync()
+    {
+        await _sessionGate.WaitAsync();
+        try
+        {
+            if (_session is not null && _session.ExpiresAt < DateTimeOffset.UtcNow.AddMinutes(4))
+            {
+                try { _session = await _auth.ResumeAsync(); }
+                catch (HttpRequestException) { } // offline: keep the old one and try again later
+                if (_session is null) BeginInvoke(ShowAccount);
+            }
+            return _session;
+        }
+        finally { _sessionGate.Release(); }
+    }
+
+    /// <summary>The delivery to use now.</summary>
     private async Task<ProposalDelivery?> DeliveryAsync()
     {
-        if (_session is null || _core is null) return null;
-        if (_session.ExpiresAt < DateTimeOffset.UtcNow.AddMinutes(2)) _session = await _auth.ResumeAsync();
-        var session = _session;
+        if (_core is null) return null;
+        var session = await CurrentSessionAsync();
         return session is null ? null : new ProposalDelivery(_core, new CloudInventory(_http, CloudProject.Owner, () => session));
     }
 
@@ -147,11 +203,15 @@ internal sealed class MainForm : Form
         });
     }
 
-    private void TogglePause()
+    private void TogglePause() { if (_loop is not null) SetPaused(!_loop.Paused); }
+
+    /// <summary>Pause or resume, from this window, the tray menu or the phone.</summary>
+    private void SetPaused(bool paused)
     {
         if (_loop is null) return;
-        _loop.Paused = !_loop.Paused;
-        _pause.Text = _pauseItem.Text = _loop.Paused ? "Resume watching" : "Pause watching";
+        _loop.Paused = paused;
+        _pause.Text = _pauseItem.Text = paused ? "Resume watching" : "Pause watching";
+        Announce(paused ? "paused" : "watching");
     }
 
     private static bool AutostartEnabled()
@@ -186,7 +246,7 @@ internal sealed class MainForm : Form
             _tray.ShowBalloonTip(4000, "Storage Hunters Companion", "Still watching in the tray. Right-click the icon to quit.", ToolTipIcon.Info);
             return;
         }
-        _stop?.Cancel(); _tray.Visible = false; _tray.Dispose();
+        _stop?.Cancel(); _linkStop.Cancel(); _tray.Visible = false; _tray.Dispose();
         base.OnFormClosing(e);
     }
 }

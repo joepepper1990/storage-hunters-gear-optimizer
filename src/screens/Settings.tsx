@@ -8,6 +8,7 @@ import { CLOUD_SETUP_SQL, cloudConfigProblem, OWNER_PROJECT } from '../data/clou
 import { dateStamp, downloadText, Notice, type SetData } from '../ui';
 import { LinkTest } from '../components/LinkTest';
 import { CompanionInbox } from '../components/CompanionInbox';
+import { CompanionStatus } from '../components/CompanionStatus';
 
 function prepareImportedGear(existing: GearItem[], incoming: GearItem[]): GearItem[] {
   const used = new Set(existing.map(x => x.id));
@@ -29,6 +30,7 @@ export function Settings({ data, setData, cloud }: { data: AppData; setData: Set
 
     <div className="prefSection" id="companion">
       <h2>Ally companion</h2>
+      {cloud?.session && <CompanionStatus client={cloud.session.client} userId={cloud.session.userId} />}
       <CompanionInbox data={data} setData={setData} />
     </div>
 
