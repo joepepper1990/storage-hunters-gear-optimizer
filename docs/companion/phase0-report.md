@@ -317,3 +317,19 @@ Tested on all 60 Item History frames from run 2 (`src/test/itemHistoryReads.json
   - CI replays three recorded toast crops through Windows OCR.
 - **Still manual:** opening Item History. The companion never presses anything in the game.
 - **Not yet run on the Ally.**
+
+## Companion v0.3: items straight from the screen
+
+- **Auction pickups and other item labels.** A wearable's label shows its stats in a box above the name: for example "-28% Bid Arrow Speed" over "Bullet Sash / 2kg / Condition: 75% / Epic / $9,000".
+  - `readItemLabels` reads each label through the website's `parsePanel`. The line colour gives the sign: green helps, red hurts. A name clipped by the icon ("Military Radio Backpac•") snaps to a known name.
+  - The companion reads the whole frame when it settles, at most every 1.5 s, and measures each line's colour from the pixels.
+  - Run 2 included 17 labels. Both wearables were read exactly. None of the 15 non-wearables (cases, drones, slime, lamps) was read as an item.
+- **Gavel detail panels in the inventory.** `readDetailPanel` reads every `[Mutation +N%]` boost, the condition and the stars. The stars are counted from pixels: bronze, silver and gold all count. All 5 recorded Gavels were exact, at 1★ and 2★.
+  - Certificates are not proposed, because seeing one again cannot tell whether it is new.
+- **On the phone.**
+  - A new item shows "New: Bullet Sash (75% condition): +28% Bid Arrow reduction. Add it to your inventory?", with a line that says whether it would go into the best set under the 120% rule.
+  - An unknown wearable asks which slot it is (Head, Back or Wrist).
+  - An item that matches a recorded copy but differs (for example in condition) asks "Another copy" or "Mine changed".
+  - An item already recorded exactly is not proposed.
+- **Still from Item History only:** grading results, because the grading result screen's item name is covered by other text, and Quick Sells.
+- **Not yet run on the Ally.**

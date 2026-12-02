@@ -12,9 +12,9 @@ public sealed record SyncStatus(string Text, bool Important = false);
 /// delivered to the phone a few seconds after the last new entry. It only looks at the screen.
 /// All shared-core work happens on this one thread (the engine is not thread-safe).
 /// </summary>
-internal sealed class LiveSync(HistoryTracker tracker, Func<Task<ProposalDelivery?>> delivery, Action<SyncStatus> status, Action<string> counts)
+internal sealed class LiveSync(SharedCore core, HistoryTracker tracker, Func<Task<ProposalDelivery?>> delivery, Action<SyncStatus> status, Action<string> counts)
 {
-    private static readonly TimeSpan Interval = TimeSpan.FromMilliseconds(400), DeliverAfter = TimeSpan.FromSeconds(4);
+    private static readonly TimeSpan Interval = TimeSpan.FromMilliseconds(400), DeliverAfter = TimeSpan.FromSeconds(4), WholeFrameEvery = TimeSpan.FromSeconds(1.5);
     public static readonly TimeSpan CatchUpEvery = TimeSpan.FromHours(20);
 
     public volatile bool Paused;
@@ -36,7 +36,8 @@ internal sealed class LiveSync(HistoryTracker tracker, Func<Task<ProposalDeliver
                 remindedThisSession = true;
                 status(new("Time for a quick catch-up: open Item History (Settings → Item History) and tap Next until I say you're caught up.", Important: true));
             }
-            byte[]? historyRead = null, historyPrev = null, toastRead = null, toastPrev = null;
+            byte[]? historyRead = null, historyPrev = null, toastRead = null, toastPrev = null, wholeRead = null, wholePrev = null;
+            var lastWhole = DateTime.MinValue;
             while (!stop.IsCancellationRequested && !Paused && !window.IsMinimised && GameWindow.Find(null)?.Handle == window.Handle)
             {
                 var frame = capture.Grab();
@@ -50,6 +51,17 @@ internal sealed class LiveSync(HistoryTracker tracker, Func<Task<ProposalDeliver
                             counts($"Item History: {update.Entries} actions logged · page {update.Page} of {update.Pages}" + (update.Review > 0 ? $" · {update.Review} unclear rows skipped" : ""));
                             if (update.Added > 0) pendingSince = DateTime.UtcNow;
                             if (update.CaughtUp) status(new("You're caught up: everything on this page was already logged. You can close Item History.", Important: true));
+                        }
+                    }
+                    // Item labels and detail panels can be anywhere: read the whole frame once it settles, at most every 1.5 s.
+                    if (DateTime.UtcNow - lastWhole > WholeFrameEvery && Ready(frame.Thumbnail(), ref wholeRead, ref wholePrev, 0.05))
+                    {
+                        lastWhole = DateTime.UtcNow;
+                        var found = tracker.AddScreenItems(ItemScreens.Read(frame, ocr, core), DateTimeOffset.UtcNow);
+                        if (found > 0)
+                        {
+                            pendingSince = DateTime.UtcNow;
+                            status(new($"{DateTime.Now:HH:mm} Read {(found == 1 ? "an item" : $"{found} items")} on screen; sending to your phone.", Important: true));
                         }
                     }
                     if (Ready(HistoryScreen.Signature(frame, ItemHistoryRegion.Toasts(frame.Width, frame.Height)), ref toastRead, ref toastPrev, 0.06))
@@ -77,7 +89,7 @@ internal sealed class LiveSync(HistoryTracker tracker, Func<Task<ProposalDeliver
             if (d is null) { status(new("Not signed in: changes are kept and sent once you sign in.", Important: true)); return true; }
             try
             {
-                var result = await d.DeliverAsync(tracker.LogJson, stop);
+                var result = await d.DeliverAsync(tracker.LogJson, tracker.ItemsJson, stop);
                 status(result switch
                 {
                     DeliveryResult.Delivered => new($"{DateTime.Now:HH:mm} Sent new changes to your phone for review.", Important: true),

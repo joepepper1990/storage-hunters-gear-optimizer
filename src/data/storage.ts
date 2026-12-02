@@ -317,10 +317,11 @@ export function normalizeData(raw: AppData, options: { preserveInventory?: boole
 /** Keeps only well-formed proposals; the inbox is optional and absent until the companion writes it. */
 function normalizeCompanionInbox(raw: AppData['companionInbox'] | undefined): Pick<AppData, 'companionInbox'> {
   if (!raw || typeof raw !== 'object') return {};
-  const kinds = ['remove', 'grade', 'new-item'], targets = ['gear', 'gavel', 'charm'], statuses = ['matched', 'ambiguous', 'not-owned'];
+  const kinds = ['remove', 'grade', 'new-item', 'item'], targets = ['gear', 'gavel', 'charm'], statuses = ['matched', 'ambiguous', 'not-owned', 'needs-slot'];
   const proposals = Array.isArray(raw.proposals) ? raw.proposals.filter(p => p && typeof p.id === 'string' && kinds.includes(p.kind)
     && targets.includes(p.target) && statuses.includes(p.status) && Array.isArray(p.candidateIds) && p.candidateIds.every(c => typeof c === 'string')
-    && typeof p.summary === 'string' && p.entry && typeof p.entry.name === 'string' && typeof p.entry.utcMinute === 'string') : [];
+    && typeof p.summary === 'string' && p.entry && typeof p.entry.name === 'string' && typeof p.entry.utcMinute === 'string'
+    && (p.kind !== 'item' || (p.draft && (p.draft.kind === 'gear' || p.draft.kind === 'gavel')))) : [];
   const resolved = Array.isArray(raw.resolved) ? raw.resolved.filter((id): id is string => typeof id === 'string').slice(-RESOLVED_LIMIT) : [];
   return proposals.length || resolved.length ? { companionInbox: { proposals, resolved } } : {};
 }

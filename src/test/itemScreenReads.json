@@ -1,0 +1,1256 @@
+{
+"source": "Windows OCR lines from probe runs 1-2 on the ROG Ally around item labels (auction pickups, placed items) and inventory detail panels; line colours and star counts measured from the frames; player names removed.",
+"labels": [
+{
+"frame": "run2-f0264",
+"lines": [
+{
+"Text": "+19% Energy Drink Time",
+"X": 693,
+"Y": 162,
+"Width": 200,
+"Height": 16,
+"Color": "green"
+},
+{
+"Text": "-2% Tip Chance",
+"X": 693,
+"Y": 182,
+"Width": 127,
+"Height": 16,
+"Color": "red"
+},
+{
+"Text": "Military Radio Backpac\u2022",
+"X": 695,
+"Y": 227,
+"Width": 271,
+"Height": 24,
+"Color": "neutral"
+},
+{
+"Text": "Condition: 78%",
+"X": 692,
+"Y": 300,
+"Width": 111,
+"Height": 12,
+"Color": "green"
+},
+{
+"Text": "Ep ic",
+"X": 695,
+"Y": 320,
+"Width": 29,
+"Height": 15,
+"Color": "blue"
+},
+{
+"Text": "$11,217.60",
+"X": 693,
+"Y": 345,
+"Width": 94,
+"Height": 21,
+"Color": "green"
+},
+{
+"Text": "HICAL",
+"X": 994,
+"Y": 335,
+"Width": 92,
+"Height": 22,
+"Color": "neutral"
+}
+]
+},
+{
+"frame": "run2-f0359",
+"lines": [
+{
+"Text": "-28% Bid Arrow Speed",
+"X": 1020,
+"Y": 370,
+"Width": 213,
+"Height": 19,
+"Color": "green"
+},
+{
+"Text": "Bullet Sash",
+"X": 1024,
+"Y": 431,
+"Width": 254,
+"Height": 35,
+"Color": "neutral"
+},
+{
+"Text": "2kg",
+"X": 1020,
+"Y": 483,
+"Width": 30,
+"Height": 17,
+"Color": "neutral"
+},
+{
+"Text": "Condition: 75%",
+"X": 1019,
+"Y": 507,
+"Width": 127,
+"Height": 14,
+"Color": "green"
+},
+{
+"Text": "Epic",
+"X": 1022,
+"Y": 531,
+"Width": 34,
+"Height": 17,
+"Color": "blue"
+},
+{
+"Text": "$9,000",
+"X": 1021,
+"Y": 558,
+"Width": 81,
+"Height": 24,
+"Color": "green"
+}
+]
+},
+{
+"frame": "run2-f0267",
+"lines": [
+{
+"Text": "[Whipped Cream]",
+"X": 771,
+"Y": 324,
+"Width": 172,
+"Height": 20,
+"Color": "neutral"
+},
+{
+"Text": "Military Camo Case",
+"X": 773,
+"Y": 352,
+"Width": 273,
+"Height": 28,
+"Color": "neutral"
+},
+{
+"Text": "12kg",
+"X": 769,
+"Y": 390,
+"Width": 33,
+"Height": 16,
+"Color": "neutral"
+},
+{
+"Text": "Condition: 87%",
+"X": 770,
+"Y": 411,
+"Width": 114,
+"Height": 13,
+"Color": "green"
+},
+{
+"Text": "Uncommon",
+"X": 771,
+"Y": 432,
+"Width": 90,
+"Height": 13,
+"Color": "green"
+},
+{
+"Text": "$2,621.22",
+"X": 771,
+"Y": 457,
+"Width": 92,
+"Height": 22,
+"Color": "green"
+},
+{
+"Text": "MVHICAL",
+"X": 1118,
+"Y": 369,
+"Width": 178,
+"Height": 34,
+"Color": "neutral"
+},
+{
+"Text": "[Ef\u00e9iusive]",
+"X": 1116,
+"Y": 395,
+"Width": 180,
+"Height": 45,
+"Color": "red"
+}
+]
+},
+{
+"frame": "run2-f0284",
+"lines": [
+{
+"Text": "MYTHICAL",
+"X": 773,
+"Y": 283,
+"Width": 171,
+"Height": 24,
+"Color": "neutral"
+},
+{
+"Text": "Military Camo Case",
+"X": 660,
+"Y": 341,
+"Width": 308,
+"Height": 32,
+"Color": "neutral"
+},
+{
+"Text": "12kg",
+"X": 657,
+"Y": 398,
+"Width": 37,
+"Height": 16,
+"Color": "neutral"
+},
+{
+"Text": "Condition: 63%",
+"X": 657,
+"Y": 422,
+"Width": 128,
+"Height": 13,
+"Color": "green"
+},
+{
+"Text": "Uncommon",
+"X": 659,
+"Y": 446,
+"Width": 101,
+"Height": 13,
+"Color": "green"
+},
+{
+"Text": "$651.60",
+"X": 658,
+"Y": 473,
+"Width": 87,
+"Height": 22,
+"Color": "green"
+},
+{
+"Text": "O",
+"X": 1038,
+"Y": 418,
+"Width": 37,
+"Height": 37,
+"Color": "red"
+}
+]
+},
+{
+"frame": "run2-f0296",
+"lines": [
+{
+"Text": "[Wet] [Limited]",
+"X": 967,
+"Y": 282,
+"Width": 145,
+"Height": 19,
+"Color": "red"
+},
+{
+"Text": "pilgrim Slime",
+"X": 968,
+"Y": 310,
+"Width": 213,
+"Height": 31,
+"Color": "neutral"
+},
+{
+"Text": "6kg",
+"X": 965,
+"Y": 348,
+"Width": 28,
+"Height": 15,
+"Color": "neutral"
+},
+{
+"Text": "Condition: 72%",
+"X": 965,
+"Y": 370,
+"Width": 114,
+"Height": 12,
+"Color": "green"
+},
+{
+"Text": "Legendary",
+"X": 967,
+"Y": 391,
+"Width": 82,
+"Height": 15,
+"Color": "neutral"
+},
+{
+"Text": "$93,240",
+"X": 966,
+"Y": 416,
+"Width": 83,
+"Height": 21,
+"Color": "green"
+}
+]
+},
+{
+"frame": "run2-f0300",
+"lines": [
+{
+"Text": "5:19 PM",
+"X": 904,
+"Y": 22,
+"Width": 110,
+"Height": 21,
+"Color": "neutral"
+},
+{
+"Text": "Gun Rack",
+"X": 805,
+"Y": 233,
+"Width": 195,
+"Height": 31,
+"Color": "neutral"
+},
+{
+"Text": "18kg",
+"X": 803,
+"Y": 278,
+"Width": 33,
+"Height": 15,
+"Color": "neutral"
+},
+{
+"Text": "Condition: 51%",
+"X": 803,
+"Y": 299,
+"Width": 107,
+"Height": 12,
+"Color": "green"
+},
+{
+"Text": "Uncommon",
+"X": 805,
+"Y": 320,
+"Width": 87,
+"Height": 12,
+"Color": "green"
+},
+{
+"Text": "$606.71",
+"X": 804,
+"Y": 344,
+"Width": 75,
+"Height": 21,
+"Color": "green"
+}
+]
+},
+{
+"frame": "run2-f0322",
+"lines": [
+{
+"Text": "Repaired!",
+"X": 875,
+"Y": 228,
+"Width": 172,
+"Height": 34,
+"Color": "blue"
+},
+{
+"Text": "[Tiny]",
+"X": 614,
+"Y": 217,
+"Width": 55,
+"Height": 21,
+"Color": "blue"
+},
+{
+"Text": "Tactical",
+"X": 613,
+"Y": 245,
+"Width": 96,
+"Height": 20,
+"Color": "neutral"
+},
+{
+"Text": "35kg",
+"X": 613,
+"Y": 287,
+"Width": 37,
+"Height": 16,
+"Color": "neutral"
+},
+{
+"Text": "Condition: 9",
+"X": 613,
+"Y": 310,
+"Width": 96,
+"Height": 12,
+"Color": "green"
+},
+{
+"Text": "$7,688",
+"X": 614,
+"Y": 357,
+"Width": 72,
+"Height": 24,
+"Color": "green"
+}
+]
+},
+{
+"frame": "run2-f0323",
+"lines": [
+{
+"Text": "[Tiny]",
+"X": 614,
+"Y": 217,
+"Width": 55,
+"Height": 21,
+"Color": "blue"
+},
+{
+"Text": "Tactical Guided Missile",
+"X": 613,
+"Y": 245,
+"Width": 292,
+"Height": 20,
+"Color": "neutral"
+},
+{
+"Text": "35kg",
+"X": 613,
+"Y": 287,
+"Width": 37,
+"Height": 16,
+"Color": "neutral"
+},
+{
+"Text": "Condition: 98%",
+"X": 613,
+"Y": 310,
+"Width": 120,
+"Height": 12,
+"Color": "green"
+},
+{
+"Text": "$7,688",
+"X": 614,
+"Y": 357,
+"Width": 72,
+"Height": 24,
+"Color": "green"
+}
+]
+},
+{
+"frame": "run2-f0337",
+"lines": [
+{
+"Text": "60M",
+"X": 944,
+"Y": 18,
+"Width": 74,
+"Height": 25,
+"Color": "neutral"
+},
+{
+"Text": "Tesla Ground Drone",
+"X": 951,
+"Y": 44,
+"Width": 273,
+"Height": 22,
+"Color": "neutral"
+},
+{
+"Text": "220kg",
+"X": 951,
+"Y": 82,
+"Width": 46,
+"Height": 16,
+"Color": "neutral"
+},
+{
+"Text": "Condition: 54%",
+"X": 951,
+"Y": 103,
+"Width": 112,
+"Height": 12,
+"Color": "green"
+},
+{
+"Text": "Epic",
+"X": 953,
+"Y": 124,
+"Width": 31,
+"Height": 16,
+"Color": "blue"
+},
+{
+"Text": "$13,317.12",
+"X": 952,
+"Y": 149,
+"Width": 92,
+"Height": 21,
+"Color": "green"
+},
+{
+"Text": "NET WORTH $929,635,511",
+"X": 1422,
+"Y": 41,
+"Width": 286,
+"Height": 23,
+"Color": "neutral"
+}
+]
+},
+{
+"frame": "run2-f0354",
+"lines": [
+{
+"Text": "[Limited]",
+"X": 909,
+"Y": 250,
+"Width": 80,
+"Height": 17,
+"Color": "red"
+},
+{
+"Text": "Thanksgiving Lamppost",
+"X": 906,
+"Y": 275,
+"Width": 261,
+"Height": 22,
+"Color": "neutral"
+},
+{
+"Text": "45kg",
+"X": 907,
+"Y": 312,
+"Width": 35,
+"Height": 15,
+"Color": "neutral"
+},
+{
+"Text": "Condition: 90%",
+"X": 906,
+"Y": 333,
+"Width": 109,
+"Height": 12,
+"Color": "green"
+},
+{
+"Text": "$910.34",
+"X": 908,
+"Y": 376,
+"Width": 74,
+"Height": 19,
+"Color": "green"
+}
+]
+},
+{
+"frame": "run2-f0357",
+"lines": [
+{
+"Text": "Military Sand Bags",
+"X": 1053,
+"Y": 322,
+"Width": 245,
+"Height": 26,
+"Color": "neutral"
+},
+{
+"Text": "120kg",
+"X": 1050,
+"Y": 367,
+"Width": 39,
+"Height": 13,
+"Color": "neutral"
+},
+{
+"Text": "Condition: 71%",
+"X": 1050,
+"Y": 385,
+"Width": 99,
+"Height": 12,
+"Color": "green"
+},
+{
+"Text": "Uncommon",
+"X": 1052,
+"Y": 405,
+"Width": 80,
+"Height": 11,
+"Color": "green"
+},
+{
+"Text": "$796.13",
+"X": 1051,
+"Y": 427,
+"Width": 68,
+"Height": 20,
+"Color": "green"
+}
+]
+},
+{
+"frame": "run2-f0358",
+"lines": [
+{
+"Text": "Military Camo Case",
+"X": 1112,
+"Y": 366,
+"Width": 309,
+"Height": 33,
+"Color": "neutral"
+},
+{
+"Text": "12kg",
+"X": 1109,
+"Y": 423,
+"Width": 38,
+"Height": 17,
+"Color": "neutral"
+},
+{
+"Text": "Condition: 53%",
+"X": 1109,
+"Y": 447,
+"Width": 128,
+"Height": 14,
+"Color": "green"
+},
+{
+"Text": "Uncomrnon",
+"X": 1111,
+"Y": 471,
+"Width": 102,
+"Height": 14,
+"Color": "green"
+},
+{
+"Text": "$614.19",
+"X": 1110,
+"Y": 499,
+"Width": 83,
+"Height": 23,
+"Color": "green"
+}
+]
+},
+{
+"frame": "run2-f0298",
+"lines": [
+{
+"Text": "Military Camo Case",
+"X": 723,
+"Y": 243,
+"Width": 243,
+"Height": 25,
+"Color": "neutral"
+},
+{
+"Text": "12kg",
+"X": 720,
+"Y": 288,
+"Width": 30,
+"Height": 14,
+"Color": "neutral"
+},
+{
+"Text": "Condition: 54%",
+"X": 720,
+"Y": 307,
+"Width": 102,
+"Height": 11,
+"Color": "green"
+},
+{
+"Text": "Uncommon",
+"X": 722,
+"Y": 326,
+"Width": 81,
+"Height": 11,
+"Color": "green"
+},
+{
+"Text": "$617.93",
+"X": 722,
+"Y": 347,
+"Width": 66,
+"Height": 20,
+"Color": "green"
+}
+]
+},
+{
+"frame": "run2-f0331",
+"lines": [
+{
+"Text": "8:15 PM",
+"X": 904,
+"Y": 22,
+"Width": 110,
+"Height": 21,
+"Color": "neutral"
+},
+{
+"Text": "Military Camo Case",
+"X": 897,
+"Y": 229,
+"Width": 227,
+"Height": 24,
+"Color": "neutral"
+},
+{
+"Text": "12kg",
+"X": 895,
+"Y": 271,
+"Width": 27,
+"Height": 12,
+"Color": "neutral"
+},
+{
+"Text": "Condition: 66%",
+"X": 895,
+"Y": 288,
+"Width": 94,
+"Height": 10,
+"Color": "green"
+},
+{
+"Text": "Uncommon",
+"X": 897,
+"Y": 306,
+"Width": 73,
+"Height": 10,
+"Color": "green"
+},
+{
+"Text": "$662.82",
+"X": 896,
+"Y": 325,
+"Width": 67,
+"Height": 18,
+"Color": "green"
+}
+]
+},
+{
+"frame": "run2-f0048",
+"lines": [
+{
+"Text": "Star Charm",
+"X": 1165,
+"Y": 303,
+"Width": 138,
+"Height": 18,
+"Color": "neutral"
+},
+{
+"Text": "Adds a grading slot.",
+"X": 1164,
+"Y": 334,
+"Width": 235,
+"Height": 23,
+"Color": "neutral"
+},
+{
+"Text": "Only one counts at a time.",
+"X": 1165,
+"Y": 365,
+"Width": 312,
+"Height": 23,
+"Color": "neutral"
+},
+{
+"Text": "Forged on",
+"X": 1166,
+"Y": 397,
+"Width": 119,
+"Height": 23,
+"Color": "neutral"
+},
+{
+"Text": "-is gavel.",
+"X": 1332,
+"Y": 397,
+"Width": 105,
+"Height": 23,
+"Color": "neutral"
+},
+{
+"Text": "o",
+"X": 1322,
+"Y": 497,
+"Width": 10,
+"Height": 10,
+"Color": "neutral"
+},
+{
+"Text": "[Hologr",
+"X": 1209,
+"Y": 510,
+"Width": 52,
+"Height": 14,
+"Color": "blue"
+},
+{
+"Text": "[Chrom e",
+"X": 1216,
+"Y": 526,
+"Width": 63,
+"Height": 14,
+"Color": "neutral"
+},
+{
+"Text": "(Diamond",
+"X": 1213,
+"Y": 541,
+"Width": 72,
+"Height": 12,
+"Color": "blue"
+},
+{
+"Text": "Condition: 74%",
+"X": 1208,
+"Y": 556,
+"Width": 129,
+"Height": 12,
+"Color": "green"
+},
+{
+"Text": "$87,091.20",
+"X": 1241,
+"Y": 581,
+"Width": 64,
+"Height": 13,
+"Color": "green"
+},
+{
+"Text": "[void [Gold",
+"X": 1207,
+"Y": 685,
+"Width": 131,
+"Height": 15,
+"Color": "blue"
+},
+{
+"Text": "[secret +39%]",
+"X": 1382,
+"Y": 523,
+"Width": 96,
+"Height": 14,
+"Color": "red"
+},
+{
+"Text": "[Hologram +57%]",
+"X": 1370,
+"Y": 539,
+"Width": 121,
+"Height": 14,
+"Color": "blue"
+},
+{
+"Text": "Gavel Trophy",
+"X": 1374,
+"Y": 556,
+"Width": 114,
+"Height": 15,
+"Color": "neutral"
+},
+{
+"Text": "$45,360",
+"X": 1407,
+"Y": 581,
+"Width": 48,
+"Height": 13,
+"Color": "green"
+}
+]
+},
+{
+"frame": "run1-f0353",
+"lines": [
+{
+"Text": "4:30 AM",
+"X": 899,
+"Y": 22,
+"Width": 122,
+"Height": 27,
+"Color": "red"
+},
+{
+"Text": "Tesla Defence Tower",
+"X": 892,
+"Y": 112,
+"Width": 221,
+"Height": 17,
+"Color": "neutral"
+},
+{
+"Text": "900kg",
+"X": 893,
+"Y": 153,
+"Width": 38,
+"Height": 12,
+"Color": "neutral"
+},
+{
+"Text": "Condition: 55%",
+"X": 893,
+"Y": 170,
+"Width": 90,
+"Height": 9,
+"Color": "green"
+},
+{
+"Text": "Legendary",
+"X": 895,
+"Y": 187,
+"Width": 64,
+"Height": 12,
+"Color": "neutral"
+},
+{
+"Text": "$104,140",
+"X": 894,
+"Y": 205,
+"Width": 72,
+"Height": 18,
+"Color": "green"
+}
+]
+},
+{
+"frame": "run1-f0354",
+"lines": [
+{
+"Text": "Military Camo Case",
+"X": 758,
+"Y": 271,
+"Width": 262,
+"Height": 27,
+"Color": "neutral"
+},
+{
+"Text": "12kg",
+"X": 755,
+"Y": 318,
+"Width": 32,
+"Height": 15,
+"Color": "neutral"
+},
+{
+"Text": "Condition: 54%",
+"X": 755,
+"Y": 338,
+"Width": 110,
+"Height": 12,
+"Color": "green"
+},
+{
+"Text": "Uncommon",
+"X": 757,
+"Y": 358,
+"Width": 86,
+"Height": 12,
+"Color": "green"
+},
+{
+"Text": "$617.93",
+"X": 757,
+"Y": 382,
+"Width": 71,
+"Height": 20,
+"Color": "green"
+}
+]
+}
+],
+"panels": [
+{
+"frame": "run2-f0062",
+"lines": [
+{
+"Text": "[Secret +39%] [Hologram +57%]",
+"X": 962,
+"Y": 278,
+"Width": 438,
+"Height": 26,
+"Color": "blue"
+},
+{
+"Text": "Gavel Trophy",
+"X": 961,
+"Y": 311,
+"Width": 183,
+"Height": 25,
+"Color": "neutral"
+},
+{
+"Text": "Legendary",
+"X": 964,
+"Y": 361,
+"Width": 202,
+"Height": 37,
+"Color": "neutral"
+},
+{
+"Text": "$45,360",
+"X": 962,
+"Y": 427,
+"Width": 195,
+"Height": 50,
+"Color": "green"
+},
+{
+"Text": "Condition: 74%",
+"X": 962,
+"Y": 496,
+"Width": 245,
+"Height": 25,
+"Color": "green"
+}
+],
+"stars": 2
+},
+{
+"frame": "run2-f0064",
+"lines": [
+{
+"Text": "[Hologram +157%] [Chrome +76%]",
+"X": 962,
+"Y": 278,
+"Width": 479,
+"Height": 26,
+"Color": "blue"
+},
+{
+"Text": "Gavel Trophy",
+"X": 961,
+"Y": 312,
+"Width": 190,
+"Height": 25,
+"Color": "neutral"
+},
+{
+"Text": "Legendary",
+"X": 964,
+"Y": 361,
+"Width": 202,
+"Height": 37,
+"Color": "neutral"
+},
+{
+"Text": "$10,692",
+"X": 962,
+"Y": 427,
+"Width": 181,
+"Height": 50,
+"Color": "green"
+},
+{
+"Text": "Condition: 70%",
+"X": 962,
+"Y": 496,
+"Width": 247,
+"Height": 25,
+"Color": "green"
+}
+],
+"stars": 2
+},
+{
+"frame": "run2-f0066",
+"lines": [
+{
+"Text": "[Void +147%] [Gold +146%]",
+"X": 962,
+"Y": 277,
+"Width": 365,
+"Height": 27,
+"Color": "red"
+},
+{
+"Text": "Gavel",
+"X": 1337,
+"Y": 279,
+"Width": 79,
+"Height": 20,
+"Color": "neutral"
+},
+{
+"Text": "Trophy",
+"X": 961,
+"Y": 312,
+"Width": 101,
+"Height": 25,
+"Color": "neutral"
+},
+{
+"Text": "Legendary",
+"X": 964,
+"Y": 361,
+"Width": 202,
+"Height": 37,
+"Color": "neutral"
+},
+{
+"Text": "$8,505",
+"X": 962,
+"Y": 427,
+"Width": 162,
+"Height": 50,
+"Color": "green"
+},
+{
+"Text": "Condition: 75%",
+"X": 962,
+"Y": 496,
+"Width": 244,
+"Height": 25,
+"Color": "green"
+}
+],
+"stars": 2
+},
+{
+"frame": "run2-f0068",
+"lines": [
+{
+"Text": "[Void +86%]",
+"X": 963,
+"Y": 289,
+"Width": 230,
+"Height": 37,
+"Color": "blue"
+},
+{
+"Text": "Gavel Trophy",
+"X": 1208,
+"Y": 290,
+"Width": 261,
+"Height": 36,
+"Color": "neutral"
+},
+{
+"Text": "Legendary",
+"X": 964,
+"Y": 361,
+"Width": 202,
+"Height": 37,
+"Color": "neutral"
+},
+{
+"Text": "$1,521.45",
+"X": 962,
+"Y": 427,
+"Width": 206,
+"Height": 50,
+"Color": "neutral"
+},
+{
+"Text": "Condition: 57%",
+"X": 962,
+"Y": 496,
+"Width": 245,
+"Height": 25,
+"Color": "green"
+}
+],
+"stars": 1
+},
+{
+"frame": "run2-f0070",
+"lines": [
+{
+"Text": "[Secret +73%]",
+"X": 963,
+"Y": 291,
+"Width": 248,
+"Height": 35,
+"Color": "red"
+},
+{
+"Text": "Gavel Trophy",
+"X": 1224,
+"Y": 292,
+"Width": 247,
+"Height": 34,
+"Color": "neutral"
+},
+{
+"Text": "Legendary",
+"X": 964,
+"Y": 361,
+"Width": 202,
+"Height": 37,
+"Color": "neutral"
+},
+{
+"Text": "$3,348",
+"X": 962,
+"Y": 427,
+"Width": 163,
+"Height": 50,
+"Color": "green"
+},
+{
+"Text": "Condition: 98%",
+"X": 962,
+"Y": 496,
+"Width": 247,
+"Height": 25,
+"Color": "green"
+}
+],
+"stars": 2
+},
+{
+"frame": "run2-f0017",
+"lines": [
+{
+"Text": "Wooden Certificate Of Authenticity",
+"X": 961,
+"Y": 290,
+"Width": 514,
+"Height": 27,
+"Color": "neutral"
+},
+{
+"Text": "Epic",
+"X": 964,
+"Y": 357,
+"Width": 78,
+"Height": 37,
+"Color": "blue"
+},
+{
+"Text": "$3,584",
+"X": 962,
+"Y": 423,
+"Width": 163,
+"Height": 50,
+"Color": "neutral"
+},
+{
+"Text": "Condition: 74%",
+"X": 962,
+"Y": 492,
+"Width": 245,
+"Height": 25,
+"Color": "green"
+}
+],
+"stars": 3
+}
+]
+}

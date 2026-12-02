@@ -25,6 +25,25 @@ if toast_added != {'run1-f0140.png': 0, 'run1-f0244.png': 1, 'run1-f0245.png': 0
 for utc, name, action, price in expected:
     if not any(e['utc'] == utc and e['name'] == name and e['action'] == action and e['price'] == price for e in entries):
         problems.append(f'missing {utc} {name} {action} {price}')
+# Item labels and detail panels (whole-frame crops): accessories with stats, Gavels with stars.
+def items(name): return next((s['items'] for s in r.get('screens', []) if s['file'] == name), None)
+def gear(it): return [i['draft'] for i in it or [] if i['draft']['kind'] == 'gear']
+def gavel(it): return [i['draft'] for i in it or [] if i['draft']['kind'] == 'gavel']
+sash = gear(items('run2-f0359.png'))
+if not (len(sash) == 1 and sash[0]['baseName'] == 'Bullet Sash' and sash[0]['stats']['arrowReduction'] == 28 and sash[0]['conditionPct'] == 75):
+    problems.append(f'Bullet Sash label: {sash}')
+radio = gear(items('run2-f0264.png'))
+if not (len(radio) == 1 and radio[0]['stats']['energy'] == 19 and radio[0]['stats']['tip'] == -2 and radio[0]['conditionPct'] == 78):
+    problems.append(f'Military Radio Backpack label: {radio}')
+if items('run2-f0267.png') != []: problems.append(f'Military Camo Case is not a wearable: {items("run2-f0267.png")}')
+g62 = gavel(items('run2-f0062.png'))
+if not (len(g62) == 1 and g62[0]['stars'] == 2 and g62[0]['modifiers'] == [{'mutation': 'Secret', 'boostPct': 39}, {'mutation': 'Hologram', 'boostPct': 57}]):
+    problems.append(f'Gavel f0062: {g62}')
+g68 = gavel(items('run2-f0068.png'))
+if not (len(g68) == 1 and g68[0]['stars'] == 1 and g68[0]['modifiers'] == [{'mutation': 'Void', 'boostPct': 86}]):
+    problems.append(f'Gavel f0068: {g68}')
+if items('run2-f0017.png') != []: problems.append(f'certificate panel must not be proposed: {items("run2-f0017.png")}')
+
 print(f"{r.get('entryCount')} entries from {len(r.get('frames', []))} crops ({r.get('ocrLanguage')})")
 for p in problems: print('PROBLEM:', p)
 sys.exit(1 if problems else 0)

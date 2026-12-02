@@ -9,12 +9,16 @@
  * "matched"; several are "ambiguous" (the owner picks); none is "not owned". Moves between
  * inventory, storage and shelves change nothing the optimiser uses, so they are not proposed.
  */
-import type { AppData, GavelCharm, GavelTrophy, GearItem } from '../types';
+import type { AppData, GavelCharm, GavelTrophy, GearItem, Slot } from '../types';
+import type { PanelScan } from '../scanner/panel';
+import { applyDraft, knownSlots, matchDraft } from '../data/screenshotImport';
+import { snapName, type ScreenItem } from './screenReads';
 import type { HistoryEntry } from './itemHistory';
 
-export type ProposalKind = 'remove' | 'grade' | 'new-item';
+export type ProposalKind = 'remove' | 'grade' | 'new-item' | 'item';
 export type ProposalTarget = 'gear' | 'gavel' | 'charm';
-export type MatchStatus = 'matched' | 'ambiguous' | 'not-owned';
+/** For an 'item' (read from a label or panel): matched = new, ambiguous = like one already recorded, needs-slot = slot unknown. */
+export type MatchStatus = 'matched' | 'ambiguous' | 'not-owned' | 'needs-slot';
 
 export interface CompanionProposal {
   /** Stable: the history key plus an index for identical actions in the same minute. */
@@ -29,6 +33,11 @@ export interface CompanionProposal {
   /** One plain line for the review list. */
   summary: string;
   entry: HistoryEntry;
+  /** For an 'item': the item as read, in the website's screenshot-import form. */
+  draft?: PanelScan;
+  /** For an 'item' like one already recorded: that record and what would change. */
+  existingId?: string;
+  changes?: string[];
 }
 
 const REMOVING = (e: HistoryEntry) =>
@@ -118,6 +127,7 @@ export function proposeChanges(data: AppData, entries: Array<{ entry: HistoryEnt
  */
 export function applyProposal(data: AppData, p: CompanionProposal, now: string, chosenId?: string): AppData {
   if (p.kind === 'new-item') return data; // details come from reading the item's panel
+  if (p.kind === 'item') return applyItem(data, p, now, chosenId);
   const id = chosenId ?? (p.status === 'matched' ? p.candidateIds[0] : undefined);
   if (!id || !p.candidateIds.includes(id)) return data;
   if (p.target === 'gear') {
@@ -135,6 +145,82 @@ export function applyProposal(data: AppData, p: CompanionProposal, now: string, 
   const charms = data.looseCharms ?? [];
   const index = charms.findIndex((c, i) => charmId(c, i) === id);
   return index < 0 ? data : { ...data, looseCharms: charms.filter((_, i) => i !== index) };
+}
+
+const pct = (v: number) => `${v > 0 ? '+' : ''}${Math.round(v * 10) / 10}%`;
+const STAT_LABEL: Record<string, string> = { luck: 'Luck', energy: 'Energy Drink Time', tip: 'Tip Chance', walk: 'Walkspeed', vehicle: 'Vehicle Speed',
+  recovery: 'Bid Recovery', zone: 'Bid Zone Width', arrowReduction: 'Bid Arrow reduction', npc: 'NPC Offers Bonus' };
+
+/** "−28% Bid Arrow Speed · +19% Energy Drink Time" style summary of a read item. */
+export function describeDraft(d: PanelScan): string {
+  if (d.kind === 'gavel') return d.modifiers.map(m => `${m.mutation} +${m.boostPct}%`).join(' · ');
+  if (d.kind !== 'gear') return '';
+  const stats = Object.entries(d.stats).filter(([, v]) => v !== 0).map(([k, v]) => `${pct(v)} ${STAT_LABEL[k] ?? k}`);
+  if (d.authentication.kind !== 'None' && d.authentication.effect) stats.push(`${d.authentication.effect} ${d.authentication.value}%`);
+  return stats.join(' · ');
+}
+
+/** Identity of a read item: the same item seen again on another frame or day gives the same id. */
+export function screenItemKey(item: ScreenItem): string {
+  const d = item.draft;
+  if (d.kind === 'gear') return `item|gear|${d.baseName.toLowerCase()}|${d.mutation}|${d.conditionPct ?? ''}|${Object.values(d.stats).join(',')}|${d.authentication.effect}:${d.authentication.value}`;
+  if (d.kind === 'gavel') return `item|gavel|${d.modifiers.map(m => `${m.mutation}:${m.boostPct}`).sort().join(',')}|${d.conditionPct ?? ''}|${d.stars}`;
+  return `item|other|${JSON.stringify(d)}`;
+}
+
+/**
+ * Proposals for accessories and Gavels read from item labels and detail panels. A new item is
+ * offered to add; one that differs from a recorded copy is offered as "another copy or this one
+ * changed?"; one already recorded exactly is skipped.
+ */
+export function proposeScreenItems(data: AppData, items: Array<ScreenItem & { seenAt: string }>): CompanionProposal[] {
+  const out: CompanionProposal[] = [];
+  const slots = knownSlots(data), names = data.gear.map(g => g.baseName);
+  for (const item of items) {
+    let d = item.draft;
+    if (d.kind !== 'gear' && d.kind !== 'gavel') continue;
+    const id = screenItemKey(item);
+    // A label read before the companion had the inventory: use the known name and slot now.
+    if (d.kind === 'gear') {
+      const baseName = snapName(d.baseName, names);
+      d = { ...d, baseName, slot: d.slot ?? slots.get(baseName.toLowerCase()) };
+    }
+    const name = d.kind === 'gear' ? `${d.mutation && d.mutation !== 'None' ? `[${d.mutation.split(' + ').join('] [')}] ` : ''}${d.baseName}` : 'Gavel Trophy';
+    const facts = [d.kind === 'gear' && d.stars ? `${d.stars}★` : d.kind === 'gavel' ? `${d.stars}★` : undefined,
+      d.conditionPct !== undefined ? `${d.conditionPct}% condition` : undefined].filter(Boolean).join(', ');
+    const entry: HistoryEntry = { key: id, utcMinute: item.seenAt, name: d.kind === 'gear' ? d.baseName : 'Gavel Trophy',
+      mutations: d.kind === 'gear' ? (d.mutation === 'None' ? [] : d.mutation.split(' + ')) : d.modifiers.map(m => m.mutation),
+      action: 'Updated', detail: item.source === 'label' ? 'Seen on an item label' : 'Seen in your inventory', issues: [], source: 'history' };
+    const base = { id, kind: 'item' as const, target: d.kind, candidateIds: [], entry, draft: d };
+    const line = `${name}${facts ? ` (${facts})` : ''}: ${describeDraft(d)}`;
+    if (d.kind === 'gear' && !d.slot) { out.push({ ...base, status: 'needs-slot', summary: `New: ${line}. Which slot is it?` }); continue; }
+    const match = matchDraft(data, d);
+    if (match.status === 'invalid' || match.status === 'add-one') continue;
+    if (match.status === 'new') { out.push({ ...base, status: 'matched', summary: `New: ${line}. Add it to your inventory?` }); continue; }
+    if (!match.changes.length) continue; // already recorded exactly
+    out.push({ ...base, status: 'ambiguous', existingId: match.id, changes: match.changes,
+      summary: `${line}. This looks like a ${match.name} you already have (${match.changes.join('; ')}). Is it another copy, or has yours changed?` });
+  }
+  return out;
+}
+
+/**
+ * Adds or updates the item a proposal read. chosenId: a slot for needs-slot ("Head", "Back",
+ * "Wrist"); "new" or "update" for an item like a recorded one. Anything else changes nothing.
+ */
+function applyItem(data: AppData, p: CompanionProposal, now: string, chosenId?: string): AppData {
+  let draft = p.draft;
+  if (!draft || (draft.kind !== 'gear' && draft.kind !== 'gavel')) return data;
+  if (p.status === 'needs-slot') {
+    if (draft.kind !== 'gear' || !['Head', 'Back', 'Wrist'].includes(chosenId ?? '')) return data;
+    draft = { ...draft, slot: chosenId as Slot };
+  } else if (p.status === 'ambiguous' && chosenId !== 'new' && chosenId !== 'update') return data;
+  if (draft.kind === 'gear' && !draft.slot) draft = { ...draft, slot: knownSlots(data).get(draft.baseName.toLowerCase()) };
+  const match = matchDraft(data, draft);
+  if (match.status === 'invalid') return data;
+  // The owner's "update" only applies to the copy the proposal named; if it is gone, nothing changes.
+  if (p.status === 'ambiguous' && chosenId === 'update' && !(match.status === 'update' && match.id === p.existingId)) return data;
+  return applyDraft(data, draft, now, crypto.randomUUID(), { asNew: chosenId === 'new' });
 }
 
 /** Most recent resolved ids kept, so a re-read Item History never re-proposes them. */

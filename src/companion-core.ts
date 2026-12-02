@@ -6,7 +6,8 @@ import { fingerprint } from './data/sync';
 import { makeEmptyData } from './defaults';
 import { CERTIFICATE_CATALOGUE } from './authentication';
 import { mergeReading, readItemHistory, type HistoryLog, type OcrLine } from './companion/itemHistory';
-import { addToInbox, proposeChanges } from './companion/historyChanges';
+import { addToInbox, proposeChanges, proposeScreenItems, screenItemKey } from './companion/historyChanges';
+import { readDetailPanel, readItemLabels, type ColouredLine, type ScreenItem } from './companion/screenReads';
 import { readSaleToasts } from './companion/liveEvents';
 import type { AppData } from './types';
 
@@ -44,6 +45,25 @@ export const SHCore = {
     const log = JSON.parse(logJson) as HistoryLog;
     const result = mergeReading(log, JSON.parse(readingJson));
     return JSON.stringify({ log, ...result });
+  },
+  /** OCR lines (with Color) of one frame → wearables on item labels (auction pickups, placed items), each with its key. */
+  readItemLabels: (linesJson: string, dataJson?: string): string => {
+    // Without the inventory (the companion reads labels before it has fetched it) names are kept as read;
+    // proposeAll fills in the slot and the known name from the real inventory.
+    const d = dataJson ? data(dataJson) : undefined;
+    return JSON.stringify(readItemLabels(JSON.parse(linesJson) as ColouredLine[], d ? knownSlots(d) : new Map(), d ? d.gear.map(g => g.baseName) : [])
+      .map(i => ({ ...i, key: screenItemKey(i) })));
+  },
+  /** OCR lines of one frame plus the star count measured in its panel → a Gavel in an inventory detail panel, or null. */
+  readDetailPanel: (linesJson: string, stars: string | number): string => {
+    const item = readDetailPanel(JSON.parse(linesJson) as OcrLine[], Number(stars));
+    return JSON.stringify(item ? { ...item, key: screenItemKey(item) } : null);
+  },
+  /** Everything the companion has seen → the inventory with new review items (history, sale toasts, item labels and panels). */
+  proposeAll: (dataJson: string, logJson: string, itemsJson: string): string => {
+    const d = data(dataJson), log = JSON.parse(logJson) as HistoryLog, items = JSON.parse(itemsJson) as Array<ScreenItem & { seenAt: string }>;
+    const resolved = new Set(d.companionInbox?.resolved ?? []);
+    return JSON.stringify(addToInbox(d, [...proposeChanges(d, Object.values(log.entries), resolved), ...proposeScreenItems(d, items)]));
   },
   /** The inventory with proposals for the log's entries added to its review inbox (nothing applied). */
   proposeFromHistory: (dataJson: string, logJson: string): string => {

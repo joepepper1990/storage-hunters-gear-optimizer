@@ -47,13 +47,22 @@ internal static class Program
         if (Directory.Exists(toastDir))
             foreach (var path in Directory.GetFiles(toastDir, "*.png").Order())
                 toasts.Add(new { file = Path.GetFileName(path), added = tracker.AddToasts(HistoryScreen.ReadWhole(Load(path), ocr), new DateTimeOffset(2026, 12, 1, 20, 30, 0, TimeSpan.Zero)) });
+        // Whole-frame crops with item labels or detail panels.
+        var screensDir = Path.Combine(folder, "screens");
+        var screens = new List<object>();
+        if (Directory.Exists(screensDir))
+            foreach (var path in Directory.GetFiles(screensDir, "*.png").Order())
+            {
+                var items = ItemScreens.Read(Load(path), ocr, core, scale: 1);
+                screens.Add(new { file = Path.GetFileName(path), items = JsonDocument.Parse(items).RootElement });
+            }
         var log = JsonDocument.Parse(tracker.LogJson).RootElement.GetProperty("entries");
         var entries = log.EnumerateObject().Select(p => p.Value.GetProperty("entry")).Select(e => new
         {
             utc = e.GetProperty("utcMinute").GetString(), name = e.GetProperty("name").GetString(), action = e.GetProperty("action").GetString(),
             price = e.TryGetProperty("price", out var p) ? p.GetDouble() : (double?)null
         }).ToList();
-        File.WriteAllText(output, JsonSerializer.Serialize(new { ocrLanguage = ocr.Language, frames, toasts, entryCount = entries.Count, entries }, new JsonSerializerOptions { WriteIndented = true }));
+        File.WriteAllText(output, JsonSerializer.Serialize(new { ocrLanguage = ocr.Language, frames, toasts, screens, entryCount = entries.Count, entries }, new JsonSerializerOptions { WriteIndented = true }));
         return 0;
     }
 

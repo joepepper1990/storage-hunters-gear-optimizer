@@ -61,6 +61,31 @@ public sealed class HistoryTracker
         }
     }
 
+    /// <summary>Accessories and Gavels read from item labels and detail panels, as JSON (website ScreenItem plus key and seenAt).</summary>
+    public string ItemsJson => JsonNode.Parse(LogJson)!["screenItems"]?.ToJsonString() ?? "[]";
+
+    /// <summary>Adds items read on screen (core readItemLabels / readDetailPanel). Each key is kept once. Returns how many were new.</summary>
+    public int AddScreenItems(string itemsJson, DateTimeOffset now)
+    {
+        var log = JsonNode.Parse(LogJson)!;
+        var list = log["screenItems"]?.AsArray() ?? new JsonArray();
+        var keys = list.Select(i => i!["key"]!.GetValue<string>()).ToHashSet();
+        var added = 0;
+        foreach (var item in JsonNode.Parse(itemsJson)!.AsArray())
+        {
+            var key = item?["key"]?.GetValue<string>();
+            if (key is null || !keys.Add(key)) continue;
+            var copy = item!.DeepClone();
+            copy["seenAt"] = now.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm'Z'");
+            list.Add(copy); added++;
+        }
+        while (list.Count > 300) list.RemoveAt(0);
+        if (added == 0) return 0;
+        if (list.Parent is null) log["screenItems"] = list;
+        LogJson = log.ToJsonString(); Save();
+        return added;
+    }
+
     /// <summary>Named sales read from the toast region while playing. Returns how many were new.</summary>
     public int AddToasts(IReadOnlyList<OcrText> lines, DateTimeOffset now)
     {

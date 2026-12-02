@@ -138,7 +138,7 @@ internal sealed class MainForm : Form
     {
         if (_core is null || _tracker is null || _stop is not null) return;
         _stop = new CancellationTokenSource();
-        _loop = new LiveSync(_tracker, DeliveryAsync, Status, text => BeginInvoke(() => _counts.Text = text));
+        _loop = new LiveSync(_core, _tracker, DeliveryAsync, Status, text => BeginInvoke(() => _counts.Text = text));
         var loop = _loop; var token = _stop.Token;
         Task.Run(async () =>
         {

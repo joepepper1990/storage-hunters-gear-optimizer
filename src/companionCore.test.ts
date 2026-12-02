@@ -4,6 +4,7 @@ import { makeInitialData } from './defaults';
 import { PANEL_READS } from './test/panelReads';
 import historyReads from './test/itemHistoryReads.json';
 import toastReads from './test/saleToastReads.json';
+import screenReads from './test/itemScreenReads.json';
 
 /**
  * Parity cases for the Windows companion. Each case is a call to the shared core with JSON
@@ -23,9 +24,9 @@ const NOW = '2026-12-01T00:00:00.000Z', ID = '11111111-1111-4111-8111-1111111111
  * is a whole inventory is recorded as its fingerprint, which keeps the file small. */
 function cases(data: string) {
   const out: Array<{ name: string; fn: string; args: string[]; expected: string; expectedIs: 'json' | 'fingerprint' }> = [];
-  const call = (name: string, fn: 'normalise' | 'parsePanel' | 'matchDraft' | 'applyDraft' | 'fingerprint' | 'readItemHistory' | 'mergeHistory' | 'proposeFromHistory' | 'readSaleToasts', ...args: string[]) => {
+  const call = (name: string, fn: 'normalise' | 'parsePanel' | 'matchDraft' | 'applyDraft' | 'fingerprint' | 'readItemHistory' | 'mergeHistory' | 'proposeFromHistory' | 'readSaleToasts' | 'readItemLabels' | 'readDetailPanel' | 'proposeAll', ...args: string[]) => {
     const result = (SHCore[fn] as (...a: string[]) => string)(...args);
-    const whole = fn === 'normalise' || fn === 'applyDraft' || fn === 'proposeFromHistory';
+    const whole = fn === 'normalise' || fn === 'applyDraft' || fn === 'proposeFromHistory' || fn === 'proposeAll';
     out.push({ name, fn, args: args.map(a => a === data ? '$data' : a), expected: whole ? SHCore.fingerprint(result) : result, expectedIs: whole ? 'fingerprint' : 'json' });
     return result;
   };
@@ -46,6 +47,17 @@ function cases(data: string) {
     log = JSON.stringify((JSON.parse(call(`merge toast: ${frame}`, 'mergeHistory', log, reading)) as { log: unknown }).log);
   }
   call('propose from history', 'proposeFromHistory', data, log);
+  const items: unknown[] = [];
+  for (const frame of ['run2-f0359', 'run2-f0264', 'run2-f0267']) {
+    const read = call(`item label: ${frame}`, 'readItemLabels', JSON.stringify(screenReads.labels.find(f => f.frame === frame)!.lines), data);
+    items.push(...(JSON.parse(read) as object[]).map(i => ({ ...i, seenAt: '2026-12-01T21:05Z' })));
+  }
+  for (const frame of ['run2-f0062', 'run2-f0017']) {
+    const p = screenReads.panels.find(f => f.frame === frame)!;
+    const read = JSON.parse(call(`detail panel: ${frame}`, 'readDetailPanel', JSON.stringify(p.lines), String(p.stars))) as object | null;
+    if (read) items.push({ ...read, seenAt: '2026-12-01T20:45Z' });
+  }
+  call('propose all', 'proposeAll', data, log, JSON.stringify(items));
   return out;
 }
 

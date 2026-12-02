@@ -73,6 +73,21 @@ public class HistoryTrackerTests
     }
 
     [Fact]
+    public void Keeps_each_item_read_on_screen_once_and_sends_it_to_the_phone()
+    {
+        var screens = JsonNode.Parse(File.ReadAllText(Path.Combine(Fixtures.Repo(), "src", "test", "itemScreenReads.json")))!;
+        var sash = screens["labels"]!.AsArray().First(f => f!["frame"]!.GetValue<string>() == "run2-f0359")!["lines"]!.ToJsonString();
+        var items = Fixtures.Core.Call("readItemLabels", sash);
+        var tracker = new HistoryTracker(Fixtures.Core);
+        Assert.Equal(1, tracker.AddScreenItems(items, DateTimeOffset.UtcNow));
+        Assert.Equal(0, tracker.AddScreenItems(items, DateTimeOffset.UtcNow)); // the same label on the next frame
+        var data = Fixtures.Core.Call("proposeAll", Fixtures.Core.Normalise(Fixtures.Data), tracker.LogJson, tracker.ItemsJson);
+        var proposals = JsonNode.Parse(data)!["companionInbox"]!["proposals"]!.AsArray().Where(p => p!["kind"]!.GetValue<string>() == "item").ToList();
+        Assert.Single(proposals);
+        Assert.StartsWith("New: Bullet Sash (75% condition)", proposals[0]!["summary"]!.GetValue<string>());
+    }
+
+    [Fact]
     public void Ignores_screens_that_are_not_Item_History()
     {
         var tracker = new HistoryTracker(Fixtures.Core);

@@ -1,5 +1,7 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { resolveProposal, type CompanionProposal } from '../companion/historyChanges';
+import { applyDraft } from '../data/screenshotImport';
+import { buildGearLoadouts } from '../engine/gearLoadouts';
 import type { AppData } from '../types';
 import { itemTitle, type SetData } from '../ui';
 
@@ -20,6 +22,23 @@ function candidateLabel(data: AppData, p: CompanionProposal, id: string): string
   return `${type} charm ${value}`;
 }
 
+/** For a new accessory: would it go into the best set (worked out with the whole inventory)? */
+function BestSetVerdict({ data, p }: { data: AppData; p: CompanionProposal }) {
+  const verdict = useMemo(() => {
+    const d = p.draft;
+    if (!d || d.kind !== 'gear' || !d.slot) return undefined;
+    try {
+      const withIt = applyDraft(data, d, new Date().toISOString(), 'companion-preview', { asNew: true });
+      const best = buildGearLoadouts(withIt.gear, withIt.settings).main;
+      if (!best) return undefined;
+      return [best.head.id, best.back.id, best.wrist.id].includes('companion-preview')
+        ? `Equip: it would go into your best set (${Math.round(best.stats.arrowReduction)}% Arrow, ${Math.round(best.stats.luck)}% Luck).`
+        : 'Not better than your current best set. Equipment will say whether to keep it.';
+    } catch { return undefined; }
+  }, [data, p.draft]);
+  return verdict ? <p className="note">{verdict}</p> : null;
+}
+
 /**
  * Changes the Ally companion found in Item History. Nothing changes until the owner confirms;
  * an ambiguous match needs the owner to pick which copy, and a copy that is not recorded can
@@ -35,6 +54,19 @@ export function CompanionInbox({ data, setData }: { data: AppData; setData: SetD
     {pending.map(p => {
       const when = new Date(p.entry.utcMinute.replace('Z', ':00Z')).toLocaleString();
       const confirmable = p.kind !== 'new-item' && (p.status === 'matched' || (p.status === 'ambiguous' && Boolean(choice[p.id])));
+      const decide = (chosen: string) => setData(resolveProposal(data, p.id, 'confirm', new Date().toISOString(), chosen));
+      if (p.kind === 'item') return <li key={p.id} className="inboxItem">
+        <p><strong>{p.summary}</strong></p>
+        <p className="muted">{when} · {p.entry.detail.toLowerCase()}</p>
+        {p.status === 'matched' && <BestSetVerdict data={data} p={p} />}
+        <div className="buttonGrid">
+          {p.status === 'matched' && <button className="primary" onClick={() => resolve(p, 'confirm')}>Add it</button>}
+          {p.status === 'needs-slot' && (['Head', 'Back', 'Wrist'] as const).map(slot => <button key={slot} className="primary" onClick={() => decide(slot)}>{slot}</button>)}
+          {p.status === 'ambiguous' && <><button className="primary" onClick={() => decide('new')}>Another copy</button>
+            <button className="secondary" onClick={() => decide('update')}>Mine changed</button></>}
+          <button className="secondary" onClick={() => resolve(p, 'dismiss')}>Dismiss</button>
+        </div>
+      </li>;
       return <li key={p.id} className="inboxItem">
         <p><strong>{p.summary}</strong></p>
         <p className="muted">{when}{p.status === 'not-owned' && p.kind !== 'new-item' ? ' · no matching copy in your records, so nothing will change' : ''}
