@@ -56,4 +56,6 @@ public sealed class SharedCore
     public string MatchDraft(string dataJson, string draftJson) => Call("matchDraft", dataJson, draftJson);
     public string ApplyDraft(string dataJson, string draftJson, string nowIso, string id) => Call("applyDraft", dataJson, draftJson, nowIso, id);
     public string Fingerprint(string dataJson) => Call("fingerprint", dataJson);
+    /// <summary>OCR lines (JSON array of {Text,X,Y,Width,Height}) of one Item History screen → page info and entries.</summary>
+    public string ReadItemHistory(string linesJson) => Call("readItemHistory", linesJson);
 }

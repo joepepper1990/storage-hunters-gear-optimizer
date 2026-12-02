@@ -5,6 +5,8 @@ import { importJson } from './data/storage';
 import { fingerprint } from './data/sync';
 import { makeEmptyData } from './defaults';
 import { CERTIFICATE_CATALOGUE } from './authentication';
+import { mergeReading, readItemHistory, type HistoryLog, type OcrLine } from './companion/itemHistory';
+import { addToInbox, proposeChanges } from './companion/historyChanges';
 import type { AppData } from './types';
 
 /**
@@ -30,7 +32,20 @@ export const SHCore = {
   applyDraft: (dataJson: string, draftJson: string, now: string, id: string): string =>
     JSON.stringify(applyDraft(data(dataJson), JSON.parse(draftJson) as PanelScan, now, id)),
   fingerprint: (dataJson: string): string => fingerprint(data(dataJson)),
-  certificateCatalogue: (): string => JSON.stringify(CERTIFICATE_CATALOGUE)
+  certificateCatalogue: (): string => JSON.stringify(CERTIFICATE_CATALOGUE),
+  /** OCR lines of one Item History screen → page info and entries (see src/companion/itemHistory.ts). */
+  readItemHistory: (linesJson: string): string => JSON.stringify(readItemHistory(JSON.parse(linesJson) as OcrLine[])),
+  /** Adds a reading (from readItemHistory) to a history log; returns {log, added, review}. */
+  mergeHistory: (logJson: string, readingJson: string): string => {
+    const log = JSON.parse(logJson) as HistoryLog;
+    const result = mergeReading(log, JSON.parse(readingJson));
+    return JSON.stringify({ log, ...result });
+  },
+  /** The inventory with proposals for the log's entries added to its review inbox (nothing applied). */
+  proposeFromHistory: (dataJson: string, logJson: string): string => {
+    const d = data(dataJson), log = JSON.parse(logJson) as HistoryLog;
+    return JSON.stringify(addToInbox(d, proposeChanges(d, Object.values(log.entries), new Set(d.companionInbox?.resolved ?? []))));
+  }
 };
 
 (globalThis as { SHCore?: typeof SHCore }).SHCore = SHCore;

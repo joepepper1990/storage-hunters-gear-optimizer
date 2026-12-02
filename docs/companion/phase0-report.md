@@ -228,9 +228,29 @@ RapidOCR splits Item History lines and drops spaces, which costs it many exact m
   - The 600-action window holds about a day of heavy play, so the companion must catch up at least daily.
   - If the oldest visible entry is newer than the last one synced, raise a gap review item.
   - Live screens give immediate updates in between: pickups, unloads, sales, grading and authentication.
-- **Still open:**
-  - the iPhone ↔ Ally link test;
-  - the code-signing decision.
+- **iPhone ↔ Ally link test:** passed on 1 December 2026; each device saw the other over Supabase Realtime.
+- **Code signing:** not needed. The owner keeps Smart App Control off on the Ally (decision of 1 December 2026), and Microsoft Defender stays on.
+
+## Phase 1, step 1: Item History reader
+
+`src/companion/itemHistory.ts` is exported to the companion as `SHCore.readItemHistory`:
+- **`readItemHistory`** turns the OCR lines of one Item History screen into entries:
+  - time (UTC minute, plus the age in seconds when it is readable);
+  - mutations, name and action;
+  - channel, buyer, price, listed price and final offer;
+  - copies, stars and condition.
+- **`mergeReading`** adds a reading to the log without double counting.
+- **`historyGap`** flags lost actions.
+
+What it does with doubtful input:
+- Rows cut off at the list edge are skipped.
+- A field that does not parse cleanly is left out and named in `issues`, never guessed. For example, "100%" read as "00%" gives "condition unreadable".
+- Only complete entries are merged; incomplete ones go to review.
+
+Tested on all 60 Item History frames from run 2 (`src/test/itemHistoryReads.json`):
+- 176 rows read, 165 of them complete.
+- Every field on the five hand-labelled pages matches the game, and the relative ages agree with the timestamps.
+- The .NET companion replays six of these pages through the shared bundle with identical results.
 
 ## Phase 0b (done)
 
@@ -248,3 +268,28 @@ RapidOCR splits Item History lines and drops spaces, which costs it many exact m
    - commit a value only when both agree, and send everything else to review.
 
    This combination committed no wrong numbers on the run-1 set. RapidOCR's speed on the Ally still needs measuring; run 2 can't measure it, so the Phase 1 build must.
+
+## Phase 1, step 2: proposals, phone review list, companion v0.1
+
+- **Proposals** (`src/companion/historyChanges.ts`): complete Item History entries about accessories, Gavels and charms become proposals:
+  - **remove**: sold, handed in, or used for authentication;
+  - **grade**: returned from grading at N★;
+  - **new item**: unloaded or picked up.
+
+  Each proposal is matched to an owned copy by name, mutations, stars and condition. The result is *matched*, *ambiguous* (the owner chooses) or *not owned* (nothing to change). Moves and listings are not proposed, and nothing is applied automatically.
+- **Phone review list:** proposals live in an optional `companionInbox` in the synced data. Settings → **Ally companion** lists them with Confirm or Dismiss, and Home shows how many are waiting. Confirming uses the normal save, and resolved ids are never proposed again.
+- **Companion v0.1** (`companion/src/Companion.Windows`, `SH-Companion.exe`):
+  - **Sign-in:** the app's own Cloud sync account. Only the refresh token is stored, encrypted for the Windows user (DPAPI).
+  - **Shared core:** downloaded from the website, checked against its SHA-256, and cached for offline use.
+  - **Live loop:** Windows Graphics Capture on the Roblox window. Windows OCR at 1× reads only the Item History panel region, once it has changed and settled. Readings are merged into a saved log.
+  - **Delivery to the phone:** a conditional write of the inventory row, starting from the latest cloud copy and adding only review items. If another device writes first, it retries. It never writes data from a newer website version.
+- **Tests:**
+  - `Companion.Tests` covers sign-in and token rotation against a fake Supabase, and conditional delivery with a race against the phone.
+  - It also checks two refusals: data from a newer schema, and a missing cloud copy.
+  - The history tracker is replayed over all 60 recorded pages, including across a restart.
+  - Windows CI replays 8 recorded Item History panel crops through the real pipeline (Windows OCR, shared core, log) and checks that known entries come out exactly.
+- **Not done yet:**
+  - live presence on the phone (the link-test channel);
+  - remote Start and Stop;
+  - a tray icon.
+- **Not yet run on the Ally:** everything live in v0.1 is untested on the device until the owner runs it.

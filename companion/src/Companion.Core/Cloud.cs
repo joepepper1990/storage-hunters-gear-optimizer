@@ -1,0 +1,145 @@
+using System.Net.Http.Headers;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+
+namespace Companion.Core;
+
+/// <summary>The owner's Supabase project. The publishable key is public by design (row-level security protects the data).</summary>
+public sealed record CloudProject(string Url, string PublishableKey)
+{
+    public static readonly CloudProject Owner = new("https://egdvpgokrsvjhzrefsqz.supabase.co", "sb_publishable_YijehDgtxomSKIYAK3VvKA_47sp24ej");
+}
+
+public sealed record CloudSession(string AccessToken, string RefreshToken, string UserId, DateTimeOffset ExpiresAt);
+
+/// <summary>Where the refresh token lives between runs. On Windows it is encrypted for the signed-in user (DPAPI).</summary>
+public interface ITokenStore
+{
+    string? Load();
+    void Save(string refreshToken);
+    void Clear();
+}
+
+/// <summary>Email and password sign-in to the owner's account, over Supabase's REST API.</summary>
+public sealed class CloudAuth(HttpClient http, CloudProject project, ITokenStore store)
+{
+    public async Task<CloudSession> SignInAsync(string email, string password, CancellationToken ct = default)
+    {
+        var session = await TokenAsync("password", new JsonObject { ["email"] = email.Trim(), ["password"] = password }, ct);
+        store.Save(session.RefreshToken);
+        return session;
+    }
+
+    /// <summary>A fresh session from the stored refresh token, or null when the owner needs to sign in again.</summary>
+    public async Task<CloudSession?> ResumeAsync(CancellationToken ct = default)
+    {
+        var token = store.Load();
+        if (string.IsNullOrEmpty(token)) return null;
+        try
+        {
+            var session = await TokenAsync("refresh_token", new JsonObject { ["refresh_token"] = token }, ct);
+            store.Save(session.RefreshToken); // refresh tokens rotate
+            return session;
+        }
+        catch (CloudException e) when (e.Status is 400 or 401) { store.Clear(); return null; }
+    }
+
+    public void SignOut() => store.Clear();
+
+    private async Task<CloudSession> TokenAsync(string grant, JsonObject body, CancellationToken ct)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Post, $"{project.Url}/auth/v1/token?grant_type={grant}")
+        { Content = new StringContent(body.ToJsonString(), Encoding.UTF8, "application/json") };
+        request.Headers.Add("apikey", project.PublishableKey);
+        using var response = await http.SendAsync(request, ct);
+        var text = await response.Content.ReadAsStringAsync(ct);
+        if (!response.IsSuccessStatusCode) throw new CloudException((int)response.StatusCode, Message(text) ?? "Sign-in failed");
+        var json = JsonNode.Parse(text)!;
+        return new CloudSession(
+            json["access_token"]!.GetValue<string>(), json["refresh_token"]!.GetValue<string>(), json["user"]!["id"]!.GetValue<string>(),
+            DateTimeOffset.UtcNow.AddSeconds(json["expires_in"]?.GetValue<int>() ?? 3600));
+    }
+
+    internal static string? Message(string text)
+    {
+        try { var j = JsonNode.Parse(text); return j?["error_description"]?.GetValue<string>() ?? j?["msg"]?.GetValue<string>() ?? j?["message"]?.GetValue<string>(); }
+        catch (JsonException) { return null; }
+    }
+}
+
+public sealed class CloudException(int status, string message) : Exception(message)
+{
+    public int Status { get; } = status;
+}
+
+public sealed record CloudRow(string DataJson, long Revision);
+
+/// <summary>
+/// The owner's inventory row (storage_hunters_data), with the same conditional write the website
+/// uses: a write only succeeds if the cloud is still at the revision it was read at.
+/// </summary>
+public sealed class CloudInventory(HttpClient http, CloudProject project, Func<CloudSession> session)
+{
+    private const string Table = "storage_hunters_data";
+
+    public async Task<CloudRow?> ReadAsync(CancellationToken ct = default)
+    {
+        var s = session();
+        using var request = Request(HttpMethod.Get, $"{project.Url}/rest/v1/{Table}?select=data,revision&user_id=eq.{s.UserId}", s);
+        using var response = await http.SendAsync(request, ct);
+        var text = await response.Content.ReadAsStringAsync(ct);
+        if (!response.IsSuccessStatusCode) throw new CloudException((int)response.StatusCode, CloudAuth.Message(text) ?? "Cloud read failed");
+        var rows = JsonNode.Parse(text)!.AsArray();
+        return rows.Count == 0 ? null : new CloudRow(rows[0]!["data"]!.ToJsonString(), rows[0]!["revision"]!.GetValue<long>());
+    }
+
+    /// <summary>Writes <paramref name="dataJson"/> as revision expected+1. False when another device wrote first.</summary>
+    public async Task<bool> TryWriteAsync(string dataJson, long expected, CancellationToken ct = default)
+    {
+        var s = session();
+        var body = new JsonObject { ["data"] = JsonNode.Parse(dataJson), ["revision"] = expected + 1, ["updated_at"] = DateTimeOffset.UtcNow.ToString("o") };
+        using var request = Request(HttpMethod.Patch, $"{project.Url}/rest/v1/{Table}?user_id=eq.{s.UserId}&revision=eq.{expected}", s);
+        request.Content = new StringContent(body.ToJsonString(), Encoding.UTF8, "application/json");
+        request.Headers.Add("Prefer", "return=representation");
+        using var response = await http.SendAsync(request, ct);
+        var text = await response.Content.ReadAsStringAsync(ct);
+        if (!response.IsSuccessStatusCode) throw new CloudException((int)response.StatusCode, CloudAuth.Message(text) ?? "Cloud write failed");
+        return JsonNode.Parse(text)!.AsArray().Count == 1;
+    }
+
+    private HttpRequestMessage Request(HttpMethod method, string url, CloudSession s)
+    {
+        var request = new HttpRequestMessage(method, url);
+        request.Headers.Add("apikey", project.PublishableKey);
+        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", s.AccessToken);
+        return request;
+    }
+}
+
+public enum DeliveryResult { NothingNew, Delivered, NoCloudCopy, NewerSchema, KeptChanging }
+
+/// <summary>
+/// Delivers Item History proposals to the phone through the inventory row. It always starts from
+/// the latest cloud copy and only adds review items (the website's proposeFromHistory), so the
+/// owner's edits are never overwritten. Nothing in the inventory itself changes until the owner
+/// confirms on the phone.
+/// </summary>
+public sealed class ProposalDelivery(SharedCore core, CloudInventory cloud)
+{
+    public async Task<DeliveryResult> DeliverAsync(string historyLogJson, CancellationToken ct = default)
+    {
+        for (var attempt = 0; attempt < 3; attempt++)
+        {
+            var row = await cloud.ReadAsync(ct);
+            if (row is null) return DeliveryResult.NoCloudCopy; // the phone creates the row on its first sync
+            var schema = JsonNode.Parse(row.DataJson)?["schemaVersion"]?.GetValue<int>() ?? 0;
+            if (schema > core.SchemaVersion) return DeliveryResult.NewerSchema; // never write data this bundle does not understand
+            var current = core.Normalise(row.DataJson);
+            var next = core.Call("proposeFromHistory", current, historyLogJson);
+            if (core.Fingerprint(next) == core.Fingerprint(current)) return DeliveryResult.NothingNew;
+            if (await cloud.TryWriteAsync(next, row.Revision, ct)) return DeliveryResult.Delivered;
+        }
+        return DeliveryResult.KeptChanging;
+    }
+}

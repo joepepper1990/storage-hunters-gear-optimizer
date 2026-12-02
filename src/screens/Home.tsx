@@ -12,7 +12,7 @@ import {NextCertificate} from './Certificates';
 
 export function Home({data,setData,best,view,queue,onOpen}: {
  data:AppData;setData:SetData;best?:GearLoadoutResult;view:EquipmentView;queue?:CertificateQueue;
- onOpen:(screen:'Equipment'|'Certificates')=>void;onAdd:()=>void;
+ onOpen:(screen:'Equipment'|'Certificates'|'Settings')=>void;onAdd:()=>void;
 }) {
  const gavels=useMemo(()=>optimiseTrophies(data.trophies,data.trophySettings)[0],[data.trophies,data.trophySettings]);
  const charmLuck=gavels?placedCharmLuck(gavels.trophies):0;
@@ -31,6 +31,7 @@ export function Home({data,setData,best,view,queue,onOpen}: {
  const changeLuck=(v:number)=>setData({...data,settings:{...data.settings,goalMode:'luck',luckTarget:v}});
  return <section aria-labelledby="home-heading" className="homeScreen">
   <div className="pageHeading"><div><span className="eyebrow">Auction setup</span><h1 id="home-heading">Make every bid count.</h1></div><span className="livePill">Your gear</span></div>
+  {(data.companionInbox?.proposals.length??0)>0&&<div className="notice" role="status">{data.companionInbox!.proposals.length===1?'1 change':`${data.companionInbox!.proposals.length} changes`} from your Ally to review <button className="link" onClick={()=>onOpen('Settings')}>Review →</button></div>}
   <article className="heroStats" aria-label="Current auction stats">
    <div className="heroLuck"><span>Luck <small>gear + charms</small></span><strong>{num((best?.stats.luck??0)+charmLuck)}<em>%</em></strong></div>
    <div className="heroMetrics"><div><span>Arrow reduction</span><strong>{num(best?.stats.arrowReduction??0)}%</strong></div><div><span>Bid zone</span><strong>+{num(best?.stats.zone??0)}%</strong></div></div>
