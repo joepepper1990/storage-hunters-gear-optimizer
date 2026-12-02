@@ -32,3 +32,7 @@ create or replace view public.sh_research_auth with (security_invoker = true) as
          round(avg((data->>'value')::numeric), 1) as average, min((data->>'value')::numeric) as lowest, max((data->>'value')::numeric) as highest
   from public.sh_research_observations where kind = 'auth' group by 1, 2;
 grant select on public.sh_research_mutations, public.sh_research_counts, public.sh_research_auth to authenticated;
+
+-- Auctions won (lot and winning bid), from the AUCTION WON screen.
+alter table public.sh_research_observations drop constraint if exists sh_research_observations_kind_check;
+alter table public.sh_research_observations add constraint sh_research_observations_kind_check check (kind in ('history', 'item', 'auth', 'auction'));

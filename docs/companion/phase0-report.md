@@ -412,11 +412,12 @@ Tested on all 60 Item History frames from run 2 (`src/test/itemHistoryReads.json
 
 **Research**
 - Every Item History action (non-wearables too), every item read in full, and every authentication result paired with its certificate are uploaded once to `sh_research_observations` (own rows only).
+- Auctions won (lot and winning bid, from the AUCTION WON screen) are recorded too.
 - Summary views (`sh_research_counts`, `_mutations`, `_auth`) feed a Research section in Settings.
 - These are observations, not findings. The optimiser rules do not change.
 
 **Not yet read** (no recorded frames to test against):
 - inventory and storage-crate grids;
 - the HUD Luck total and weather/event banners;
-- the AUCTION WON screen (only its pickups are read);
+
 - trading/listing screens.

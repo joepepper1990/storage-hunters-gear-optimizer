@@ -33,6 +33,13 @@ internal static class ItemScreens
             var result = JsonNode.Parse(core.Call("readAuthResult", plain, (seenAt ?? DateTimeOffset.UtcNow).UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm'Z'")));
             if (result is not null) items.Add(result.DeepClone());
         }
+        // AUCTION WON: the lot and winning bid (research; the items come from pickup labels and Item History).
+        if (lines.Any(l => l.Text.Contains("Winning bid", StringComparison.Ordinal)))
+        {
+            var plain = JsonSerializer.Serialize(lines.Select(l => new { l.Text, l.X, l.Y, l.Width, l.Height }), Json);
+            var won = JsonNode.Parse(core.Call("readAuctionWon", plain, (seenAt ?? DateTimeOffset.UtcNow).UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm'Z'")));
+            if (won is not null) items.Add(won.DeepClone());
+        }
         // The accessories tab's TOTAL BONUSES box: what the worn set adds up to.
         if (lines.Any(l => l.Text.Replace(" ", "").Equals("TOTALBONUSES", StringComparison.OrdinalIgnoreCase)))
         {

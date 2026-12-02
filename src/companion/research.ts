@@ -7,9 +7,9 @@
 import { plausibleRoll, type AuthResult } from './authResults';
 import { certificateType } from './historyChanges';
 import type { HistoryEntry, HistoryLog } from './itemHistory';
-import type { ScreenItem } from './screenReads';
+import type { AuctionWon, ScreenItem } from './screenReads';
 
-export interface ResearchRecord { key: string; kind: 'history' | 'item' | 'auth'; observedAt: string; data: Record<string, unknown> }
+export interface ResearchRecord { key: string; kind: 'history' | 'item' | 'auth' | 'auction'; observedAt: string; data: Record<string, unknown> }
 
 const iso = (utcMinute: string) => utcMinute.length === 17 ? utcMinute.replace('Z', ':00Z') : utcMinute;
 const minutes = (utcMinute: string) => Date.parse(iso(utcMinute)) / 60000;
@@ -20,7 +20,7 @@ function historyData(e: HistoryEntry): Record<string, unknown> {
   return { ...rest, arrival: ARRIVAL.test(e.detail) };
 }
 
-export function researchRecords(log: HistoryLog, items: Array<(ScreenItem | AuthResult | { source: 'totals' }) & { seenAt: string }>): ResearchRecord[] {
+export function researchRecords(log: HistoryLog, items: Array<(ScreenItem | AuthResult | AuctionWon | { source: 'totals' }) & { seenAt: string }>): ResearchRecord[] {
   const out: ResearchRecord[] = [];
   const entries = Object.values(log.entries);
   for (const { entry, count } of entries)
@@ -28,6 +28,7 @@ export function researchRecords(log: HistoryLog, items: Array<(ScreenItem | Auth
   const uses = entries.map(x => x.entry).filter(e => e.action === 'Used' && certificateType(e.name) && /Used to authenticate/i.test(e.detail));
   for (const item of items) {
     if (item.source === 'totals') continue;
+    if (item.source === 'auction-won') { out.push({ key: `w|${item.key}`, kind: 'auction', observedAt: iso(item.seenAt), data: { lot: item.lot, bid: item.bid } }); continue; }
     if (item.source === 'auth-result') {
       const near = uses.filter(u => Math.abs(minutes(u.utcMinute) - minutes(item.seenAt)) <= 2);
       const use = near.length === 1 ? near[0] : undefined;

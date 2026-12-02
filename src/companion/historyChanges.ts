@@ -312,7 +312,7 @@ export function proposeScreenItems(data: AppData, items: Array<ScreenItem & { se
   const slots = knownSlots(data), names = data.gear.map(g => g.baseName);
   for (const item of items) {
     let d = item.draft;
-    if (d.kind !== 'gear' && d.kind !== 'gavel') continue;
+    if (!d || (d.kind !== 'gear' && d.kind !== 'gavel')) continue;
     const id = screenItemKey(item);
     if (item.source === 'tooltip') { const r = proposeStatRefresh(data, item, names); if (r) out.push(r); continue; }
     // A label read before the companion had the inventory: use the known name and slot now.

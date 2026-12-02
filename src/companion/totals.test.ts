@@ -13,3 +13,12 @@ describe('TOTAL BONUSES (the worn set)', () => {
     expect(readTotalBonuses(lines.filter(l => l.Text !== 'TOTAL BONUSES'))).toBeUndefined();
   });
 });
+
+describe('AUCTION WON', () => {
+  it('reads the lot and winning bid from real Windows OCR lines', async () => {
+    const won = (await import('../test/auctionWonReads.json')).default;
+    const { readAuctionWon } = await import('./screenReads');
+    expect(readAuctionWon(won.frames[0].lines, '2026-12-01T20:40Z')).toEqual({ source: 'auction-won', lot: 'Plastic Crate', bid: 95000, key: 'auction|2026-12-01T20:40Z|plastic crate|95000' });
+    expect(readAuctionWon(won.frames[0].lines.slice(1), '2026-12-01T20:40Z')).toBeUndefined();
+  });
+});
