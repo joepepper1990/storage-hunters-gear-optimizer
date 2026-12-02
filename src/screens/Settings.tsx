@@ -6,7 +6,7 @@ import type { AppData, GearItem } from '../types';
 import type { CloudSync } from '../hooks/useCloudSync';
 import { CLOUD_SETUP_SQL, cloudConfigProblem, OWNER_PROJECT } from '../data/cloud';
 import { dateStamp, downloadText, Notice, type SetData } from '../ui';
-import { LinkTest } from '../components/LinkTest';
+import { ErrorBoundary } from '../components/ErrorBoundary';
 import { CompanionInbox } from '../components/CompanionInbox';
 import { CompanionStatus } from '../components/CompanionStatus';
 
@@ -30,8 +30,10 @@ export function Settings({ data, setData, cloud }: { data: AppData; setData: Set
 
     <div className="prefSection" id="companion">
       <h2>Ally companion</h2>
-      {cloud?.session && <CompanionStatus client={cloud.session.client} userId={cloud.session.userId} />}
-      <CompanionInbox data={data} setData={setData} />
+      <ErrorBoundary label="The Ally companion section">
+        {cloud?.session && <CompanionStatus client={cloud.session.client} userId={cloud.session.userId} />}
+        <CompanionInbox data={data} setData={setData} />
+      </ErrorBoundary>
     </div>
 
     {cloud && <CloudSection cloud={cloud} />}
@@ -126,10 +128,6 @@ function CloudSection({ cloud }: { cloud: CloudSync }) {
         <button className="secondary" onClick={() => cloud.syncNow()}>Sync now</button>
         <button className="secondary" onClick={() => act(() => cloud.signOut())}>Sign out</button>
       </div>
-      {cloud.session && <details className="compactDetails"><summary>Companion link test</summary>
-        <p className="muted cloudNote">Open this on your phone and on the Ally (sign in on both), then send a test signal from either one.</p>
-        <LinkTest client={cloud.session.client} userId={cloud.session.userId} />
-      </details>}
     </>}
   </div>;
 }

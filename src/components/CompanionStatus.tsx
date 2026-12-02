@@ -9,10 +9,13 @@ export function CompanionStatus({ client, userId }: { client: SupabaseClient; us
   const [sent, setSent] = useState<string>();
   const ref = useRef<Link | undefined>(undefined);
   useEffect(() => {
-    const opened = openLink(client, userId, { devices: setDevices, state: setLink, pinged: () => {}, answered: () => {},
-      acknowledged: action => setSent(action === 'pause' ? 'Paused.' : 'Watching again.') });
+    let opened: Link | undefined;
+    try {
+      opened = openLink(client, userId, { devices: setDevices, state: setLink, pinged: () => {}, answered: () => {},
+        acknowledged: action => setSent(action === 'pause' ? 'Paused.' : 'Watching again.') });
+    } catch { setLink('error'); return; } // live status is optional: never take the page down
     ref.current = opened;
-    return () => opened.close();
+    return () => opened?.close();
   }, [client, userId]);
   const companion = devices.find(d => d.role === 'companion');
   if (link !== 'live') return <p className="muted">{link === 'connecting' ? 'Checking the Ally companion…' : 'Live status unavailable right now.'}</p>;

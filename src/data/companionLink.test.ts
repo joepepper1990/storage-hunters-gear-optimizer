@@ -2,6 +2,29 @@ import { describe, expect, it } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { deviceLabel, openLink, type LinkDevice } from './companionLink';
 
+/**
+ * A fake Realtime client that behaves like realtime-js: one channel per topic per client
+ * (asking again returns the same channel) and adding listeners after subscribe() throws.
+ */
+function realisticClient() {
+  const channels = new Map<string, { subscribed: boolean; handlers: number }>();
+  let removed = 0;
+  const client = {
+    channel(name: string) {
+      const state = channels.get(name) ?? { subscribed: false, handlers: 0 };
+      channels.set(name, state);
+      const channel = {
+        on() { if (state.subscribed) throw new Error(`cannot add \`presence\` callbacks for realtime:${name} after \`subscribe()\`.`); state.handlers++; return channel; },
+        subscribe(cb: (s: string) => void) { state.subscribed = true; cb('SUBSCRIBED'); return channel; },
+        track() { return Promise.resolve('ok'); }, presenceState: () => ({}), send() { return Promise.resolve('ok'); }
+      };
+      return channel;
+    },
+    removeChannel() { removed++; channels.clear(); return Promise.resolve('ok'); }
+  };
+  return { client: client as unknown as SupabaseClient, removed: () => removed, channels };
+}
+
 /** Two fake clients joined to one in-memory channel, behaving like Realtime broadcast + presence. */
 function hub() {
   type Handler = (message: { payload: Record<string, unknown> }) => void;
@@ -61,6 +84,16 @@ describe('companion link', () => {
     phone.command('pause');
     expect(received).toMatchObject([{ action: 'pause' }]);
     expect(acks).toEqual(['pause']);
+  });
+  it('two parts of one page can use the link at once (the blank-Settings crash)', () => {
+    const { client, removed } = realisticClient();
+    const quiet = { devices: () => {}, pinged: () => {}, answered: () => {}, state: () => {} };
+    const first = openLink(client, 'user-1', quiet, 'iPhone');
+    const second = openLink(client, 'user-1', quiet, 'iPhone'); // threw "cannot add presence callbacks after subscribe()"
+    first.close();
+    expect(removed()).toBe(0); // the other user still needs the channel
+    second.close();
+    expect(removed()).toBe(1);
   });
   it('names the device from its browser', () => {
     expect(deviceLabel('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)')).toBe('iPhone');

@@ -28,41 +28,80 @@ export function deviceLabel(userAgent = typeof navigator === 'undefined' ? '' : 
   return 'Browser';
 }
 
+interface SharedChannel {
+  channel: ReturnType<SupabaseClient['channel']>;
+  users: Set<{ deviceId: string; label: string; events: LinkEvents; sent: Map<string, number>; now: () => number }>;
+  status: 'connecting' | 'live' | 'closed' | 'error';
+  devices: LinkDevice[];
+}
+
+/**
+ * One channel per client and account. realtime-js hands back the same, already subscribed channel
+ * when a topic is asked for twice, and adding listeners after subscribe() throws: two parts of one
+ * page (the companion status and a test) each opening the link crashed Settings. So the channel is
+ * shared and every user's events are fanned out from one set of listeners.
+ */
+const shared = new WeakMap<SupabaseClient, Map<string, SharedChannel>>();
+
 export function openLink(client: SupabaseClient, userId: string, events: LinkEvents, label = deviceLabel(), now: () => number = () => performance.now()): Link {
-  const deviceId = crypto.randomUUID();
-  const sent = new Map<string, number>();
-  const channel = client.channel(`sh-link:${userId}`, { config: { broadcast: { self: false }, presence: { key: deviceId } } });
-  events.state('connecting');
-  channel
-    .on('presence', { event: 'sync' }, () => {
-      const state = channel.presenceState() as Record<string, Array<{ label?: string; since?: string; role?: string; state?: string; detail?: string }>>;
-      events.devices(Object.entries(state).map(([id, metas]) => {
-        const m = metas.at(-1) ?? {};
-        return { id, label: m.label ?? 'Device', since: m.since ?? '', ...(m.role ? { role: m.role } : {}), ...(m.state ? { state: m.state } : {}), ...(m.detail ? { detail: m.detail } : {}) };
-      }));
-    })
-    .on('broadcast', { event: 'ping' }, ({ payload }) => {
-      events.pinged(String(payload.label ?? 'Another device'));
-      void channel.send({ type: 'broadcast', event: 'pong', payload: { id: payload.id, to: payload.from, label } });
-    })
-    .on('broadcast', { event: 'command-ack' }, ({ payload }) => {
-      if (payload.action === 'pause' || payload.action === 'resume') events.acknowledged?.(payload.action);
-    })
-    .on('broadcast', { event: 'pong' }, ({ payload }) => {
-      const started = sent.get(String(payload.id));
-      if (payload.to !== deviceId || started === undefined) return;
-      sent.delete(String(payload.id));
-      events.answered(String(payload.label ?? 'Another device'), Math.round(now() - started));
-    })
-    .subscribe(status => {
-      if (status === 'SUBSCRIBED') { events.state('live'); void channel.track({ label, since: new Date().toISOString() }); }
-      else if (status === 'CLOSED') events.state('closed');
-      else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') events.state('error');
-    });
+  const topic = `sh-link:${userId}`;
+  const byTopic = shared.get(client) ?? new Map<string, SharedChannel>();
+  shared.set(client, byTopic);
+  let entry = byTopic.get(topic);
+  const me = { deviceId: crypto.randomUUID(), label, events, sent: new Map<string, number>(), now };
+  if (!entry) {
+    // The first user's id is the channel's presence key: one presence per page, as before.
+    const channel = client.channel(topic, { config: { broadcast: { self: false }, presence: { key: me.deviceId } } });
+    const created: SharedChannel = { channel, users: new Set(), status: 'connecting', devices: [] };
+    entry = created;
+    byTopic.set(topic, created);
+    const each = (fn: (u: SharedChannel['users'] extends Set<infer U> ? U : never) => void) => { for (const u of [...created.users]) fn(u); };
+    channel
+      .on('presence', { event: 'sync' }, () => {
+        const state = channel.presenceState() as Record<string, Array<{ label?: string; since?: string; role?: string; state?: string; detail?: string }>>;
+        created.devices = Object.entries(state).map(([id, metas]) => {
+          const m = metas.at(-1) ?? {};
+          return { id, label: m.label ?? 'Device', since: m.since ?? '', ...(m.role ? { role: m.role } : {}), ...(m.state ? { state: m.state } : {}), ...(m.detail ? { detail: m.detail } : {}) };
+        });
+        each(u => u.events.devices(created.devices));
+      })
+      .on('broadcast', { event: 'ping' }, ({ payload }) => {
+        each(u => u.events.pinged(String(payload.label ?? 'Another device')));
+        const first = [...created.users][0];
+        if (first) void channel.send({ type: 'broadcast', event: 'pong', payload: { id: payload.id, to: payload.from, label: first.label } });
+      })
+      .on('broadcast', { event: 'command-ack' }, ({ payload }) => {
+        if (payload.action === 'pause' || payload.action === 'resume') each(u => u.events.acknowledged?.(payload.action));
+      })
+      .on('broadcast', { event: 'pong' }, ({ payload }) => {
+        each(u => {
+          const started = u.sent.get(String(payload.id));
+          if (payload.to !== u.deviceId || started === undefined) return;
+          u.sent.delete(String(payload.id));
+          u.events.answered(String(payload.label ?? 'Another device'), Math.round(u.now() - started));
+        });
+      })
+      .subscribe(status => {
+        if (status === 'SUBSCRIBED') { created.status = 'live'; void channel.track({ label, since: new Date().toISOString() }); }
+        else if (status === 'CLOSED') created.status = 'closed';
+        else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') created.status = 'error';
+        each(u => u.events.state(created.status));
+      });
+  }
+  const link = entry;
+  link.users.add(me);
+  events.state(link.status === 'live' ? 'connecting' : link.status);
+  if (link.status === 'live') events.state('live');
+  if (link.devices.length) events.devices(link.devices);
   return {
-    deviceId,
-    ping() { const id = crypto.randomUUID(); sent.set(id, now()); void channel.send({ type: 'broadcast', event: 'ping', payload: { id, from: deviceId, label } }); },
-    command(action) { void channel.send({ type: 'broadcast', event: 'command', payload: { action, id: crypto.randomUUID(), from: deviceId } }); },
-    close() { void client.removeChannel(channel); }
+    deviceId: me.deviceId,
+    ping() { const id = crypto.randomUUID(); me.sent.set(id, me.now()); void link.channel.send({ type: 'broadcast', event: 'ping', payload: { id, from: me.deviceId, label: me.label } }); },
+    command(action) { void link.channel.send({ type: 'broadcast', event: 'command', payload: { action, id: crypto.randomUUID(), from: me.deviceId } }); },
+    close() {
+      link.users.delete(me);
+      if (link.users.size) return;
+      byTopic.delete(topic);
+      void client.removeChannel(link.channel);
+    }
   };
 }
