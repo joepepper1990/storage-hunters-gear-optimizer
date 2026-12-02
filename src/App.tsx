@@ -19,6 +19,7 @@ import { CertificateBatchEditor } from './components/CertificateEditors';
 import { generateTrophyName } from './naming';
 import type { AppData } from './types';
 import { dateStamp, downloadText } from './ui';
+import { ErrorBoundary } from './components/ErrorBoundary';
 
 export type Tab = 'Home' | 'Equipment' | 'Certificates' | 'Settings';
 export const TABS: Array<{ tab: Exclude<Tab, 'Settings'>; label: string; icon: string }> = [
@@ -148,10 +149,12 @@ export default function App() {
     {cloud.status === 'error' && tab !== 'Settings' && <div className="notice dangerNotice banner" role="alert">Cloud sync failed: {cloud.message} <button className="link" onClick={() => setTab('Settings')}>Open</button></div>}
 
     <main className="content" key={tab}>
-      {tab === 'Home' && view && <Home data={data} setData={edit} best={best} view={view} queue={queue} onOpen={setTab} onAdd={() => setAdding('menu')} />}
-      {tab === 'Equipment' && view && <Equipment data={data} setData={edit} best={best} view={view} />}
-      {tab === 'Certificates' && <Certificates data={data} setData={edit} analysis={certificates} queue={queue} onRecorded={setActivePostRollId} />}
-      {tab === 'Settings' && <Settings data={data} setData={edit} cloud={cloud} />}
+      <ErrorBoundary key={tab} label={`The ${tab} screen`}>
+        {tab === 'Home' && view && <Home data={data} setData={edit} best={best} view={view} queue={queue} onOpen={setTab} onAdd={() => setAdding('menu')} />}
+        {tab === 'Equipment' && view && <Equipment data={data} setData={edit} best={best} view={view} />}
+        {tab === 'Certificates' && <Certificates data={data} setData={edit} analysis={certificates} queue={queue} onRecorded={setActivePostRollId} />}
+        {tab === 'Settings' && <Settings data={data} setData={edit} cloud={cloud} />}
+      </ErrorBoundary>
     </main>
 
     {adding === 'menu' && <AddSheet onClose={() => setAdding(null)} onChoose={setAdding} />}
