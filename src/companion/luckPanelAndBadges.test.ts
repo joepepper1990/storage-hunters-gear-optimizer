@@ -6,7 +6,7 @@ import grids from '../test/gridReads.json';
 import type { AppData, GavelTrophy, GearItem } from '../types';
 import { autoApply, undoApplied } from './autoApply';
 import { readGrid } from './gridReads';
-import { addToInbox, proposeScreenItems } from './historyChanges';
+import { addToInbox, proposeScreenItems, resolveProposal } from './historyChanges';
 import { researchRecords } from './research';
 import { readDetailPanel, readLuckPanel } from './screenReads';
 import { wornPieces } from './seenChanges';
@@ -54,6 +54,19 @@ describe('the charm beside a Gavel panel', () => {
     expect(done.companionInbox!.applied!.map(a => a.summary)).toEqual(['Void Gavel: now has a Stopwatch 25% charm (was Magnifier).']);
     expect(undoApplied(done, done.companionInbox!.applied![0].id).trophies).toEqual(d.trophies);
     expect(proposeScreenItems(done, [item])).toEqual([]); // recorded now
+  });
+  it('asks before removing a recorded charm when the panel shows none (the OCR could have missed its text)', () => {
+    const d: AppData = { ...makeEmptyData(), trophies: [gavel('Hologram Gavel', [['Secret', 39], ['Hologram', 57]], { conditionPct: 74, gradeStars: 2, charm: { type: 'Mosaic', value: 10 } })] };
+    expect(panel('run2-f0062').draft).toMatchObject({ noCharm: true });
+    const proposals = proposeScreenItems(d, [{ ...panel('run2-f0062'), seenAt: '2026-12-01T03:30Z' }]);
+    expect(proposals.map(p => [p.status, p.confirm, p.summary])).toEqual([['matched', true, 'Hologram Gavel: its panel shows no charm. Remove the Mosaic +10% charm from its record?']]);
+    const inbox = autoApply(addToInbox(d, proposals), '2026-12-01T03:31:00.000Z');
+    expect(inbox.trophies[0].charm).toEqual({ type: 'Mosaic', value: 10 }); // waits for Joe
+    expect(inbox.companionInbox!.proposals.map(p => p.id)).toEqual([proposals[0].id]);
+    const yes = resolveProposal(inbox, proposals[0].id, 'confirm', '2026-12-01T03:32:00.000Z');
+    expect(yes.trophies[0]).toMatchObject({ name: 'Hologram Gavel', conditionPct: 74 });
+    expect(yes.trophies[0].charm).toBeUndefined();
+    expect(proposeScreenItems(yes, [{ ...panel('run2-f0062'), seenAt: '2026-12-01T03:33Z' }])).toEqual([]); // no charm recorded: nothing to ask
   });
   it('asks when something else differs too', () => {
     const d: AppData = { ...makeEmptyData(), trophies: [gavel('Void Gavel', [['Void', 86]], { conditionPct: 60, gradeStars: 1 })] };

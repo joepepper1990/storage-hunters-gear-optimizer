@@ -107,7 +107,8 @@ export function matchDraft(data: AppData, draft: ImportDraft): ImportMatch {
       if (!found) return { status: 'new' };
       return { status: 'update', id: found.id, name: found.name, changes: [
         change('Condition', found.conditionPct, draft.conditionPct, '%'), change('Stars', found.gradeStars, draft.stars),
-        draft.charm ? change('Charm', found.charm ? charmName(found.charm) : 'None', charmName(draft.charm)) : undefined
+        draft.charm ? change('Charm', found.charm ? charmName(found.charm) : 'None', charmName(draft.charm))
+          : draft.noCharm && found.charm ? change('Charm', charmName(found.charm), 'None') : undefined
       ].filter((c): c is string => Boolean(c)) };
     }
     case 'certificate': {
@@ -150,7 +151,9 @@ export function applyDraft(data: AppData, draft: ImportDraft, now = new Date().t
     const fields = { modifiers, name: generateTrophyName(modifiers), conditionPct: draft.conditionPct, gradeStars: draft.stars, ...(draft.charm ? { charm: draft.charm } : {}), updatedAt: now };
     // Display tooltips show no condition: keep the stored one.
     // The same boosts give the same Gavel, so its name (perhaps one the owner chose) is kept.
-    if (match.status === 'update') return { ...data, trophies: data.trophies.map(t => t.id === match.id ? { ...t, ...fields, name: t.name, conditionPct: fields.conditionPct ?? t.conditionPct } : t) };
+    // A panel showing no charm takes the recorded one off.
+    const unCharm = (t: GavelTrophy): GavelTrophy => { if (!draft.noCharm) return t; const { charm: _charm, ...rest } = t; return rest; };
+    if (match.status === 'update') return { ...data, trophies: data.trophies.map(t => t.id === match.id ? unCharm({ ...t, ...fields, name: t.name, conditionPct: fields.conditionPct ?? t.conditionPct }) : t) };
     return { ...data, trophies: [...data.trophies, { id, ...fields, favourite: false, createdAt: now }] };
   }
   if (draft.kind === 'certificate') return addCertificateBatch(data, { type: draft.type, quantity: 1, gradeStars: draft.stars, mutation: draft.mutation }, id);

@@ -44,6 +44,8 @@ export interface CompanionProposal {
   changes?: string[];
   /** A tooltip showed new stats for a recorded item (after grading): only its stats change. */
   refresh?: boolean;
+  /** Matches one recorded item but changes something the screen may have misread: the owner confirms it. */
+  confirm?: boolean;
   /**
    * The copies fit by name, mutation and stars but not by condition (condition wears down over
    * time, so the record may be older): the owner confirms which copy, nothing is automatic.
@@ -362,6 +364,13 @@ export function proposeScreenItems(data: AppData, items: Array<ScreenItem & { se
       const was = data.trophies.find(t => t.id === match.id)?.charm;
       out.push({ ...base, id: `${id}|charm|${charmName(d.charm)}|${item.seenAt.slice(0, 13)}`, status: 'matched', existingId: match.id, candidateIds: [match.id], changes: match.changes,
         summary: `${match.name}: now has a ${charmName(d.charm)} charm${was ? ` (was ${charmName(was)})` : ''}.` });
+      continue;
+    }
+    // No charm beside the panel: the recorded charm probably came off, but a missed read looks the same, so the owner confirms.
+    if (d.kind === 'gavel' && d.noCharm && match.changes.every(c => c.startsWith('Charm:'))) {
+      const was = data.trophies.find(t => t.id === match.id)?.charm;
+      out.push({ ...base, id: `${id}|charm|none|${item.seenAt.slice(0, 13)}`, status: 'matched', confirm: true, existingId: match.id, candidateIds: [match.id], changes: match.changes,
+        summary: `${match.name}: its panel shows no charm. Remove the ${was ? charmName(was) : ''} charm from its record?` });
       continue;
     }
     out.push({ ...base, status: 'ambiguous', existingId: match.id, changes: match.changes,

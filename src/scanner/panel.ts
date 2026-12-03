@@ -20,7 +20,9 @@ export type PanelScan =
       baseConfirmed?: boolean })
   | (Common & { kind: 'gavel'; modifiers: TrophyModifier[];
       /** The charm the panel's charm text names, when it shows one (the companion reads it beside the panel). */
-      charm?: GavelCharm })
+      charm?: GavelCharm;
+      /** Nothing at all beside the panel where a charm's text would be: the Gavel has no charm. */
+      noCharm?: boolean })
   | (Common & { kind: 'certificate'; type: OwnedCertificate['type']; mutation?: string })
   | (Common & { kind: 'unknown' });
 

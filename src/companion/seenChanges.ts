@@ -9,7 +9,8 @@
  *   tag line the OCR missed would otherwise look like a new item. A name not recorded at all counts
  *   only on the Accessories tab, and only when it reads like an accessory's. Placed Gavels are never noticed:
  *   the tooltip may be over someone else's plot.
- * - Several copies fit: nothing (identical copies are tracked by count, not place).
+ * - Several copies fit, or one item shows in several cells: placed by how many cells each area shows
+ *   (see placeByCount). More seen than recorded is a notice.
  *
  * Only the latest sighting of each item counts, so an item taken out of the crate is not put back.
  */
@@ -44,14 +45,42 @@ const sameCharm = (a: GavelCharm | undefined, b: GavelCharm | undefined) => a?.t
 const charmWords = (c: GavelCharm) => `${c.type} Charm${c.value ? ` +${c.value}%` : ''}`;
 
 /** Recorded accessories a grid cell could be: by name, then tags, with the shown value picking between identical-looking copies. */
-function gearFits(data: AppData, item: Pick<SeenItem, 'name' | 'tags' | 'value'>): { sameName: GearItem[]; fits: GearItem[] } {
+function gearFits(data: AppData, item: Pick<SeenItem, 'name' | 'tags' | 'value' | 'counts'>): { sameName: GearItem[]; fits: GearItem[] } {
   const sameName = data.gear.filter((g: GearItem) => lower(g.baseName) === lower(item.name));
   let fits = sameName.filter(g => tagSet(splitMutation(g.mutation)) === tagSet(item.tags));
-  if (fits.length > 1 && item.value !== undefined) {
+  // Several cells show it (counts), maybe at different values: placed by count over every copy instead.
+  if (fits.length > 1 && item.value !== undefined && !item.counts) {
     const byValue = fits.filter(g => g.displayedValue !== undefined && Math.abs(g.displayedValue - item.value!) < 0.01);
     if (byValue.length === 1) fits = byValue;
   }
   return { sameName, fits };
+}
+
+/**
+ * Identical-looking copies, placed by how many cells the frame shows in each area. When no more are seen than
+ * recorded, each area showing more copies than are recorded there gets the shortfall, taken first from copies
+ * recorded in places the frame does not show, then from areas where more are recorded than seen. Nothing is moved
+ * out of an area just because fewer were seen (the grid may be scrolled). More seen than recorded is a notice.
+ */
+function placeByCount(item: SeenItem & { seenAt: string }, fits: GearItem[], entry: HistoryEntry, hour: string): CompanionProposal[] {
+  const counts: Partial<Record<ItemLocation, number>> = item.counts ?? { [item.area]: item.count ?? 1 };
+  const seenTotal = Object.values(counts).reduce((a, b) => a + (b ?? 0), 0);
+  if (seenTotal > fits.length) return [{ id: `${seenIdentity(item)}|more|${seenTotal}#0`, kind: 'new-item', target: 'gear', status: 'not-owned', candidateIds: [],
+    summary: `${tagged(item)}: ${seenTotal} seen but ${fits.length} recorded. Open the new one's panel in game so it can be read.`, entry, seen: item }];
+  const at = (g: GearItem) => g.location ?? 'inventory';
+  const ordered = [...fits].sort((a, b) => a.id.localeCompare(b.id));
+  const recorded = (area: ItemLocation) => ordered.filter(g => at(g) === area).length;
+  const pool = [...ordered.filter(g => counts[at(g)] === undefined),
+    ...(Object.keys(counts) as ItemLocation[]).flatMap(area => ordered.filter(g => at(g) === area).slice(counts[area]!))];
+  const out: CompanionProposal[] = [];
+  for (const area of (Object.keys(counts) as ItemLocation[]).sort()) {
+    for (let need = counts[area]! - recorded(area); need > 0 && pool.length; need--) {
+      const g = pool.shift()!;
+      out.push({ id: `${seenIdentity(item)}|${area}|${g.id}|${hour}#0`, kind: 'move', target: 'gear', status: 'matched', candidateIds: [g.id], location: area,
+        summary: `${tagged(item)}: one copy ${WHERE[area]}.`, entry, seen: item });
+    }
+  }
+  return out;
 }
 
 export type WornPieces = Partial<Record<Slot, { id: string; seenAt: string }>>;
@@ -77,8 +106,11 @@ export function proposeSeen(data: AppData, items: Array<SeenItem & { seenAt: str
   // On the Accessories tab every cell is an accessory, so a name not yet recorded counts when it reads
   // like one: two or more words ending in a word recorded accessories end in ("Spec Ops Dominus").
   const kinds = new Set(names.map(n => lower(n).split(/\s+/).pop()!));
-  const newAccessory = (item: SeenItem) => item.accessoryTab && /^[A-Z][A-Za-z'&-]*(?: [A-Z][A-Za-z'&-]*)+$/.test(item.name)
-    && kinds.has(lower(item.name).split(/\s+/).pop()!);
+  // Elsewhere (the crate, the Items tab) cells hold every kind of item, so a new name counts only when it reads like an
+  // accessory AND Item History has shown that exact name (another screen, so not the same misread).
+  const accessoryLike = (item: SeenItem) => /^[A-Z][A-Za-z'&-]*(?: [A-Z][A-Za-z'&-]*)+$/.test(item.name) && kinds.has(lower(item.name).split(/\s+/).pop()!);
+  const newAccessory = (item: SeenItem) => (item.accessoryTab && (accessoryLike(item) || item.nameInHistory))
+    || (item.source === 'grid' && item.nameInHistory && accessoryLike(item));
   // The latest sighting of each item (by name and tags), with its name as this inventory spells it.
   const latest = new Map<string, SeenItem & { seenAt: string }>();
   for (const raw of items) {
@@ -114,7 +146,9 @@ export function proposeSeen(data: AppData, items: Array<SeenItem & { seenAt: str
     }
     const { sameName, fits } = gearFits(data, item);
     if (!fits.length) { if (item.tags.length || !sameName.length) notice('gear'); continue; }
-    if (fits.length > 1 || (fits[0].location ?? 'inventory') === item.area) continue;
+    // Identical-looking copies, or one recorded copy shown in more than one cell: by count.
+    if (fits.length > 1 || item.counts) { for (const p of placeByCount(item, fits, entry, hour)) push(p); continue; }
+    if ((fits[0].location ?? 'inventory') === item.area) continue;
     const g = fits[0];
     push({ id: `${seenIdentity(item)}|${item.area}||${hour}#0`, kind: 'move', target: 'gear', status: 'matched', candidateIds: [g.id], location: item.area,
       summary: `${tagged(item)}: ${WHERE[item.area]}.`, entry, seen });

@@ -38,7 +38,7 @@ describe('item labels seen while playing (real Ally OCR from run 2)', () => {
 describe('Gavel detail panels in the inventory (real Ally OCR, stars counted from pixels)', () => {
   const panel = (frame: string) => { const p = panels.find(f => f.frame === frame)!; return readDetailPanel(p.lines, p.stars); };
   it('reads every mutation boost, the stars and the condition', () => {
-    expect(panel('run2-f0062')?.draft).toEqual({ kind: 'gavel', stars: 2, conditionPct: 74, warnings: [],
+    expect(panel('run2-f0062')?.draft).toEqual({ kind: 'gavel', stars: 2, conditionPct: 74, warnings: [], noCharm: true,
       modifiers: [{ mutation: 'Secret', boostPct: 39 }, { mutation: 'Hologram', boostPct: 57 }] });
     expect(panel('run2-f0066')?.draft).toMatchObject({ stars: 2, conditionPct: 75, modifiers: [{ mutation: 'Void', boostPct: 147 }, { mutation: 'Gold', boostPct: 146 }] });
     expect(panel('run2-f0068')?.draft).toMatchObject({ stars: 1, conditionPct: 57, modifiers: [{ mutation: 'Void', boostPct: 86 }] });

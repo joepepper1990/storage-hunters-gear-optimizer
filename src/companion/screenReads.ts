@@ -112,7 +112,7 @@ export function readDetailPanel(lines: OcrLine[], stars: number): ScreenItem | u
   const valueLine = lines.find(l => l.Y > rarityLine.Y && l.Y < condition.Y && /^\$\d/.test(squash(l.Text)) && Math.abs(l.X - condition.X) <= 30);
   const value = valueLine ? Number(/^\$([\d,]+(?:\.\d{2})?)$/.exec(squash(valueLine.Text))?.[1]?.replace(/,/g, '')) : undefined;
   const charm = panelCharm(lines, condition);
-  return { source: 'panel', draft: { ...draft, ...(charm ? { charm } : {}) }, ...(value && Number.isFinite(value) ? { value } : {}) };
+  return { source: 'panel', draft: { ...draft, ...(charm === 'none' ? { noCharm: true } : charm ? { charm } : {}) }, ...(value && Number.isFinite(value) ? { value } : {}) };
 }
 
 const CHARM_TYPES: GavelCharm['type'][] = ['Clover', 'Mosaic', 'Moon', 'Diamond', 'Magnifier', 'Star', 'Stopwatch'];
@@ -121,10 +121,13 @@ const CHARM_TYPES: GavelCharm['type'][] = ['Clover', 'Mosaic', 'Moon', 'Diamond'
  * The charm text shown to the left of a Gavel's detail panel ("Star Charm: Adds a grading slot.",
  * "Stopwatch Charm: Grading finishes 25% sooner."), down to its "Works while this gavel is placed."
  * Only charms whose text gives everything the record needs are returned: a Star (one grading slot),
- * a Stopwatch with its %, a Clover or Mosaic with its %, and a Magnifier (no amount).
+ * a Stopwatch with its %, a Clover or Mosaic with its %, and a Magnifier (no amount). 'none' when
+ * there is no text there at all (a Gavel without a charm shows nothing beside its panel); text that
+ * cannot be read as a charm says nothing either way.
  */
-function panelCharm(lines: OcrLine[], condition: OcrLine): GavelCharm | undefined {
+function panelCharm(lines: OcrLine[], condition: OcrLine): GavelCharm | 'none' | undefined {
   const side = lines.filter(l => l.X < condition.X - 300 && l.X > condition.X - 600 && l.Y > condition.Y - 240 && l.Y < condition.Y - 60).sort((a, b) => a.Y - b.Y);
+  if (!side.length) return 'none';
   const start = side.findIndex(l => /^\w+ Charm:/.test(squash(l.Text)));
   if (start < 0) return undefined;
   const type = CHARM_TYPES.find(t => compact(t) === compact(/^(\w+) Charm:/.exec(squash(side[start].Text))![1]));

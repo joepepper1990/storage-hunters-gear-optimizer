@@ -97,7 +97,10 @@ export const SHCore = {
     const entries = Object.values(log.entries);
     const withTotals = worn && (!d.companionInbox?.worn || d.companionInbox.worn.seenAt < worn.seenAt)
       ? { ...d, companionInbox: { proposals: [], resolved: [], ...d.companionInbox, worn: { luck: worn.luck, arrowReduction: worn.arrowReduction, seenAt: worn.seenAt } } } : d;
-    const seen = all.filter((i): i is SeenItem & { seenAt: string } => i.source === 'grid' || i.source === 'placed');
+    // A grid name Item History has also shown is a real item name, not a misread (see proposeSeen).
+    const historyNames = new Set(entries.map(e => e.entry.name.toLowerCase()));
+    const seen = all.filter((i): i is SeenItem & { seenAt: string } => i.source === 'grid' || i.source === 'placed')
+      .map(i => i.source === 'grid' && historyNames.has(i.name.toLowerCase()) ? { ...i, nameInHistory: true } : i);
     // The piece worn in each slot, from the Accessories tab's EQUIPPED badge.
     const pieces = wornPieces(d, seen);
     const withWorn = JSON.stringify(pieces) !== JSON.stringify(d.companionInbox?.wornPieces ?? {})

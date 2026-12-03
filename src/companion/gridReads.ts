@@ -34,6 +34,12 @@ export interface SeenItem {
   value?: number;
   /** The Accessories tab: every cell is an accessory. */
   accessoryTab?: boolean;
+  /** Cells showing this same item (same key) in the frame. */
+  count?: number;
+  /** How many cells show this item (name and tags) in each area of the frame, when more than one does. */
+  counts?: Partial<Record<ItemLocation, number>>;
+  /** Item History has shown an item with this name, so the name is not a misread (set by proposeAll). */
+  nameInHistory?: boolean;
   /** The Accessories tab: the cell has the EQUIPPED (or HIDDEN, worn but not shown) badge, so this is the piece worn in its slot. */
   worn?: boolean;
   key: string;
@@ -99,8 +105,7 @@ export function readGrid(lines: OcrLine[], knownNames: string[], height = 1080):
   const inGrid = lines.filter(l => l.Y > top && l.Y < bottom && l.X > left);
   const known = new Set(['Gavel Trophy', ...knownNames].map(n => n.toLowerCase()));
   const names = ['Gavel Trophy', ...knownNames];
-  const out: SeenItem[] = [];
-  const seen = new Set<string>();
+  const byKey = new Map<string, SeenItem>();
   for (const v of inGrid) {
     const value = money(v.Text);
     if (value === undefined || v.Height < 10 * s || v.Height > 24 * s) continue;
@@ -126,9 +131,20 @@ export function readGrid(lines: OcrLine[], knownNames: string[], height = 1080):
       value, ...(accessoryTab ? { accessoryTab: true } : {}), key: '' };
     if (badge && v.Y - badge.Y >= 90 * s && v.Y - badge.Y <= 170 * s && cx(v) >= badge.X - 120 * s && cx(v) <= badge.X + badge.Width) item.worn = true;
     item.key = `grid|${area}|${name.toLowerCase()}|${tagKey(item)}|${value}${item.worn ? '|worn' : ''}`;
-    if (seen.has(item.key)) continue;
-    seen.add(item.key);
-    out.push(item);
+    const same = byKey.get(item.key);
+    if (same) { same.count = (same.count ?? 1) + 1; continue; }
+    byKey.set(item.key, item);
+  }
+  // Identical copies: how many cells show the same item in each area, carried on every one of its cells.
+  const out = [...byKey.values()];
+  const identity = (i: SeenItem) => `${i.name.toLowerCase()}|${tagKey(i)}`;
+  for (const item of out) {
+    const counts: Partial<Record<ItemLocation, number>> = {};
+    for (const o of out) if (identity(o) === identity(item)) counts[o.area] = (counts[o.area] ?? 0) + (o.count ?? 1);
+    if (Object.values(counts).reduce((a, b) => a + b!, 0)! > 1) {
+      item.counts = counts;
+      item.key += `|${Object.entries(counts).map(([a, n]) => `${a}:${n}`).sort().join(',')}`;
+    }
   }
   return out;
 }

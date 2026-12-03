@@ -114,3 +114,65 @@ describe('where items are', () => {
     expect(tidyInbox(recorded).companionInbox!.proposals).toEqual([]);
   });
 });
+
+/** A Storage Crate frame holding only Exclusive Dark Heart Backpacks: `inv` cells on the inventory side, `crate` on the crate side. */
+function backpacks(inv: number, crate: number) {
+  const base = frame('grids', 'run2-f0057');
+  const head = base.filter(l => l.Y < 440);
+  const cell = base.filter(l => l.X > 1200 && l.X < 1340 && l.Y > 840 && l.Y < 910); // tag, name and value of the crate's backpack
+  const at = (dx: number, dy: number) => cell.map(l => ({ ...l, X: l.X + dx, Y: l.Y + dy }));
+  const invCells = [[-780, -317], [-622, -317], [-465, -317]].slice(0, inv), crateCells = [[-157, -317], [0, -317], [158, -317]].slice(0, crate);
+  return [...head, ...[...invCells, ...crateCells].flatMap(([dx, dy]) => at(dx, dy))];
+}
+const dark = (id: string, location?: GearItem['location']) => ({ ...gear(id, 'Dark Heart Backpack', { mutation: 'Exclusive', slot: 'Back' }), ...(location ? { location } : {}) });
+
+describe('identical copies, by count', () => {
+  it('counts the cells showing the same item on each side', () => {
+    const items = readGrid(backpacks(1, 2), NAMES);
+    expect(items.map(i => [i.area, i.count ?? 1, i.counts])).toEqual([['inventory', 1, { inventory: 1, storage: 2 }], ['storage', 2, { inventory: 1, storage: 2 }]]);
+  });
+  it('moves the shortfall, first from places not shown, then from where more are recorded than seen', () => {
+    const d = { ...makeEmptyData(), gear: [dark('dh1'), dark('dh2'), dark('dh3', 'lost-found')] };
+    const p = proposeSeen(d, readGrid(backpacks(1, 2), NAMES).map(at('2026-12-01T20:30Z')));
+    expect(p.map(x => [x.kind, x.candidateIds, x.location, x.summary])).toEqual([
+      ['move', ['dh3'], 'storage', '[Exclusive] Dark Heart Backpack: one copy in your storage crate.'],
+      ['move', ['dh2'], 'storage', '[Exclusive] Dark Heart Backpack: one copy in your storage crate.']]);
+    const done = autoApply(addToInbox(d, p), NOW);
+    expect(done.gear.map(g => g.location ?? 'inventory')).toEqual(['inventory', 'storage', 'storage']);
+    expect(proposeSeen(done, readGrid(backpacks(1, 2), NAMES).map(at('2026-12-01T20:31Z')))).toEqual([]); // placed now
+  });
+  it('never moves copies out of an area because fewer were seen there (the grid may be scrolled)', () => {
+    const d = { ...makeEmptyData(), gear: [dark('dh1'), dark('dh2')] };
+    expect(proposeSeen(d, readGrid(backpacks(1, 0), NAMES).map(at('2026-12-01T20:30Z')))).toEqual([]);
+    const two = readGrid(backpacks(2, 0), NAMES);
+    expect(two.map(i => [i.count, i.counts])).toEqual([[2, { inventory: 2 }]]);
+    expect(proposeSeen(d, two.map(at('2026-12-01T20:30Z')))).toEqual([]);
+  });
+  it('notices when more are seen than recorded, and when one recorded copy shows in two cells', () => {
+    const d = { ...makeEmptyData(), gear: [dark('dh1'), dark('dh2')] };
+    expect(proposeSeen(d, readGrid(backpacks(1, 2), NAMES).map(at('2026-12-01T20:30Z'))).map(x => [x.kind, x.summary])).toEqual([
+      ['new-item', '[Exclusive] Dark Heart Backpack: 3 seen but 2 recorded. Open the new one\'s panel in game so it can be read.']]);
+    const one = { ...makeEmptyData(), gear: [dark('dh1')] };
+    expect(proposeSeen(one, readGrid(backpacks(0, 2), NAMES).map(at('2026-12-01T20:30Z'))).map(x => x.kind)).toEqual(['new-item']);
+  });
+});
+
+describe('accessories not yet recorded', () => {
+  const crateWith = (name: string) => backpacks(0, 1).map(l => l.Text === 'Dark Heart Backpack' ? { ...l, Text: name } : l);
+  const d = () => ({ ...makeEmptyData(), gear: [dark('dh1')] });
+  it('in the crate: only once Item History has shown that name, and only when it reads like an accessory', () => {
+    const seen = (name: string, inHistory: boolean) => readGrid(crateWith(name), []).map(i => ({ ...i, ...(inHistory ? { nameInHistory: true } : {}), seenAt: '2026-12-01T20:30Z' }));
+    expect(proposeSeen(d(), seen('Medic Backpack', false))).toEqual([]);
+    expect(proposeSeen(d(), seen('Medic Backpack', true)).map(x => x.summary))
+      .toEqual(['[Exclusive] Medic Backpack: in your storage crate but not in your records. Open its panel in game so it can be read.']);
+    expect(proposeSeen(d(), seen('Lockpick Set', true))).toEqual([]); // not a kind of accessory recorded
+  });
+  it('on the Accessories tab: a name Item History has shown counts even when it does not end like a recorded one', () => {
+    const tab = readGrid(frame('grids', 'run1-f0083'), []).map(at('2026-12-01T18:30Z'));
+    const data = { ...inventory(), gear: inventory().gear.filter(g => g.baseName !== 'Cow Dominus') };
+    const renamed = tab.map(i => i.name === 'Duck Valk' ? { ...i, name: 'Duck Wings' } : i);
+    expect(proposeSeen(data, renamed).map(x => x.summary)).not.toContain('Duck Wings: in your inventory but not in your records. Open its panel in game so it can be read.');
+    expect(proposeSeen(data, renamed.map(i => i.name === 'Duck Wings' ? { ...i, nameInHistory: true } : i)).map(x => x.summary))
+      .toContain('Duck Wings: in your inventory but not in your records. Open its panel in game so it can be read.');
+  });
+});

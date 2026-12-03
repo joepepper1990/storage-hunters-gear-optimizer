@@ -39,6 +39,8 @@ if items('run2-f0267.png') != []: problems.append(f'Military Camo Case is not a 
 g62 = gavel(items('run2-f0062.png'))
 if not (len(g62) == 1 and g62[0]['stars'] == 2 and g62[0]['modifiers'] == [{'mutation': 'Secret', 'boostPct': 39}, {'mutation': 'Hologram', 'boostPct': 57}]):
     problems.append(f'Gavel f0062: {g62}')
+elif not g62[0].get('noCharm') or 'charm' in g62[0]:
+    problems.append(f'Gavel f0062 shows no charm (noCharm): {g62}')
 g68 = gavel(items('run2-f0068.png'))
 if not (len(g68) == 1 and g68[0]['stars'] == 1 and g68[0]['modifiers'] == [{'mutation': 'Void', 'boostPct': 86}]):
     problems.append(f'Gavel f0068: {g68}')
