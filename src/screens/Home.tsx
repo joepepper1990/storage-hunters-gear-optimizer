@@ -28,7 +28,8 @@ export function Home({data,setData,best,loadouts,view,queue,onOpen}: {
  const target=data.settings.arrowTargetMin;
  const shownArrow=target;
  const luckTarget=data.settings.goalMode==='luck'?data.settings.luckTarget??best?.stats.luck??0:best?.stats.luck??0;
- const changeArrow=(v:number)=>{const min=Math.max(ARROW_MINIMUM,v);setData({...data,settings:{...data.settings,goalMode:'arrow',arrowTargetMin:min,arrowTargetMax:min}});};
+ const changeArrow=(v:number)=>setData({...data,settings:{...data.settings,goalMode:'arrow',arrowTargetMin:v,arrowTargetMax:v}});
+ const arrowMax=Math.max(bounds.arrow,target);
  const changeLuck=(v:number)=>setData({...data,settings:{...data.settings,goalMode:'luck',luckTarget:v}});
  return <section aria-labelledby="home-heading" className="homeScreen">
   <div className="pageHeading"><div><span className="eyebrow">Auction setup</span><h1 id="home-heading">Make every bid count.</h1></div><span className="livePill">Your gear</span></div>
@@ -40,7 +41,8 @@ export function Home({data,setData,best,loadouts,view,queue,onOpen}: {
   <article className="answerCard targetControls">
    <div className="sectionTitle"><strong>Find your balance</strong><span className="chip">{data.settings.goalMode==='luck'?'Explore Luck':'Max Luck'}</span></div>
    <label htmlFor="arrow-target">Arrow minimum <output>{num(shownArrow)}%</output></label>
-   <input id="arrow-target" type="range" min={ARROW_MINIMUM} max={Math.max(180,bounds.arrow,target)} step="1" value={shownArrow} disabled={!all.length} onChange={e=>changeArrow(Number(e.target.value))}/>
+   <input id="arrow-target" type="range" min="0" max={arrowMax} step="1" value={shownArrow} disabled={!all.length} onChange={e=>changeArrow(Number(e.target.value))}/>
+   <div className="rangeEnds"><span>0% min</span><span>{num(arrowMax)}% max</span></div>
    <label htmlFor="luck-target">Gear Luck <output>{num(Math.max(bounds.min,Math.min(bounds.max,luckTarget)))}%</output></label>
    <input id="luck-target" type="range" min={bounds.min} max={bounds.max} step="0.1" value={Math.max(bounds.min,Math.min(bounds.max,luckTarget))} disabled={bounds.min===bounds.max} onChange={e=>changeLuck(Number(e.target.value))}/>
    <div className="rangeEnds"><span>{num(bounds.min)}% min</span><span>{num(bounds.max)}% max</span></div>

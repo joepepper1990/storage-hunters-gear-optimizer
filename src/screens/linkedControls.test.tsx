@@ -14,8 +14,9 @@ it('links both slider outputs to achievable stats without editable passive assum
  expect(arrow.value).toBe('120');expect(luck.value).toBe('100');expect(root.querySelector('.heroLuck strong')?.textContent).toBe('100%');
  await type(luck,'20');expect(arrow.value).toBe('120');expect(root.querySelector('.heroLuck strong')?.textContent).toBe('20%');
  await type(arrow,'150');expect(luck.value).toBe('20');expect(root.querySelector('.heroLuck strong')?.textContent).toBe('20%');
- // The minimum can be raised but never lowered below 120%.
- await type(arrow,'30');expect(arrow.value).toBe('120');expect(root.querySelector('.heroLuck strong')?.textContent).toBe('100%');
+ // The slider runs from 0 to the highest Arrow a set reaches (here 160), and any value in it is kept.
+ expect(arrow.min).toBe('0');expect(arrow.max).toBe('160');
+ await type(arrow,'30');expect(arrow.value).toBe('30');expect(root.querySelector('.heroLuck strong')?.textContent).toBe('100%');
  expect(root.querySelector('[aria-label="Golden Hour Luck"]')).toBeNull();
  expect(root.querySelectorAll('input[type=number],select')).toHaveLength(0);
 });
