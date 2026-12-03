@@ -133,6 +133,26 @@ describe('changes made automatically', () => {
   });
 });
 
+describe('things that never needed the owner', () => {
+  it('lists a sale of an unrecorded copy without an Undo, and the banner counts only decisions as needing you', async () => {
+    const { autoApply } = await import('../companion/autoApply');
+    const { AllyBanner } = await import('../screens/Home');
+    const d = makeEmptyData();
+    d.gear = [gear('cow', 'Cow Dominus', { mutation: 'Gold', conditionPct: 53 })];
+    const done = autoApply(addToInbox(d, proposeChanges(d, [
+      { entry: entry({ name: 'Cow Dominus', conditionPct: 20, price: 500, source: 'history' }), count: 1 },
+      { entry: entry({ name: 'Cow Dominus', action: 'Returned', detail: 'Unloaded to inventory', price: undefined, conditionPct: 80 }), count: 1 }
+    ])), new Date().toISOString());
+    const root = await render(<CompanionInbox data={done} setData={() => {}} />);
+    expect(root.textContent).toContain('Cow Dominus: sold for $500 (not in your records, so nothing changed).');
+    expect([...root.querySelectorAll('button')].some(b => b.textContent === 'Undo')).toBe(false);
+    expect(root.querySelector('.toggleRow small')?.textContent).toContain('Each can be undone.');
+    await cleanup();
+    const banner = await render(<AllyBanner data={done} onOpen={() => {}} />);
+    expect(banner.textContent).toBe('Ally: 1 change made automatically today · 1 new item to open in game See →');
+  });
+});
+
 describe('worn set check', () => {
   it('says whether the set worn in game is the Best Set', async () => {
     const { WornCheck } = await import('../screens/Home');

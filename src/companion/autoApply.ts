@@ -15,7 +15,7 @@
  * the ids of added ones, so the inventory row stays small.
  */
 import type { AppData } from '../types';
-import { applyProposal, RESOLVED_LIMIT, splitMutation, type CompanionProposal } from './historyChanges';
+import { applyProposal, proposeChanges, RESOLVED_LIMIT, splitMutation, type CompanionProposal } from './historyChanges';
 import type { HistoryEntry } from './itemHistory';
 
 type IdKey = 'gear' | 'trophies' | 'ownedCertificates' | 'rollLog' | 'gradeObservations' | 'authModel';
@@ -114,6 +114,12 @@ export function autoApply(data: AppData, now: string, history: Array<{ entry: Hi
     ...inbox.proposals.filter(n => n.kind === 'new-item').map(n => ({ id: `${n.entry.key}#${n.id.split('#').pop()}`, entry: n.entry }))];
   const used = new Set<string>();
   for (const p of inbox.proposals) {
+    // A sale or hand-in of a copy that was never recorded: there is nothing to change or ask.
+    if (unrecordedRemoval(p)) {
+      applied.push({ id: p.id, summary: doneSummary(p), at: now, kind: p.kind, undo: { collections: {} } });
+      done.add(p.id);
+      continue;
+    }
     const arrival = p.kind === 'item' && p.entry.detail === 'Seen on an item label'
       ? arrivals.find(a => !used.has(a.id) && arrives(a.entry, p, ARRIVAL_WINDOW_MINUTES)) : undefined;
     if (!isConfident(p, arrival)) continue;
@@ -136,13 +142,46 @@ export function autoApply(data: AppData, now: string, history: Array<{ entry: Hi
     resolved: [...inbox.resolved, ...done].slice(-RESOLVED_LIMIT), applied: [...(inbox.applied ?? []), ...applied].slice(-APPLIED_LIMIT) } };
 }
 
+const unrecordedRemoval = (p: CompanionProposal) => p.kind === 'remove' && p.status === 'not-owned' && p.target !== 'certificate';
+
+/** Whether an automatic change only recorded something and changed nothing (no Undo needed). */
+export const changedNothing = (a: AppliedChange) => !Object.keys(a.undo.collections).length && !a.undo.looseCharms;
+
 function doneSummary(p: CompanionProposal): string {
   // The summary without its closing question ("Remove it from your inventory?", "Update its stars? Open…").
   const s = p.summary.replace(/\s*[^.?]*\?.*$/, '').trim();
   if (p.kind === 'move') return p.summary;
+  if (unrecordedRemoval(p)) return `${s.replace(/\.$/, '')} (not in your records, so nothing changed).`;
   const what = p.kind === 'remove' ? 'Removed' : p.kind === 'grade' ? 'Stars updated' : p.kind === 'authenticate' ? 'Authentication recorded'
     : p.refresh ? 'Stats updated' : 'Added';
   return `${what}: ${s.replace(/^New: /, '')}`;
+}
+
+const FROM_HISTORY: ReadonlySet<CompanionProposal['kind']> = new Set(['remove', 'grade', 'new-item', 'move']);
+
+/**
+ * Re-checks waiting Item History proposals against the inventory as it is now, with the current
+ * matching: one that would no longer be made (a grade already recorded, an item since removed) is
+ * dropped, and one that now matches differently is replaced. Proposals read from the screen are
+ * kept as they are. Returns the same object when nothing changed.
+ */
+export function tidyInbox(data: AppData): AppData {
+  const inbox = data.companionInbox;
+  if (!inbox?.proposals.length) return data;
+  const resolved = new Set(inbox.resolved);
+  const dropped: string[] = [];
+  let changed = false;
+  const proposals = inbox.proposals.flatMap(p => {
+    const n = Number(p.id.split('#').pop());
+    if (!FROM_HISTORY.has(p.kind) || p.target === 'certificate' || !Number.isInteger(n) || n < 0) return [p];
+    const fresh = proposeChanges(data, [{ entry: p.entry, count: n + 1 }], resolved).find(x => x.id === p.id);
+    if (!fresh) { dropped.push(p.id); changed = true; return []; }
+    if (JSON.stringify(fresh) === JSON.stringify(p)) return [p];
+    changed = true;
+    return [fresh];
+  });
+  if (!changed) return data;
+  return { ...data, companionInbox: { ...inbox, proposals, resolved: [...inbox.resolved, ...dropped].slice(-RESOLVED_LIMIT) } };
 }
 
 /**

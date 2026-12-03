@@ -58,12 +58,16 @@ export function Home({data,setData,best,loadouts,view,queue,onOpen}: {
 }
 
 /** What the Ally companion did by itself today and what still needs the owner. */
-function AllyBanner({data,onOpen}:{data:AppData;onOpen:()=>void}){
-  const pending=data.companionInbox?.proposals.length??0;
+export function AllyBanner({data,onOpen}:{data:AppData;onOpen:()=>void}){
+  const proposals=data.companionInbox?.proposals??[];
+  // New items only wait for their panel to be read in game; everything else needs a decision.
+  const toOpen=proposals.filter(p=>p.kind==='new-item').length;
+  const pending=proposals.length-toOpen;
   const since=Date.now()-24*3600e3;
   const done=(data.companionInbox?.applied??[]).filter(a=>Date.parse(a.at)>=since).length;
-  if(!pending&&!done)return null;
-  const parts=[done?`${done===1?'1 change':`${done} changes`} made automatically today`:'',pending?`${pending===1?'1 needs':`${pending} need`} you`:''].filter(Boolean);
+  if(!pending&&!done&&!toOpen)return null;
+  const parts=[done?`${done===1?'1 change':`${done} changes`} made automatically today`:'',pending?`${pending===1?'1 needs':`${pending} need`} you`:'',
+    toOpen?`${toOpen===1?'1 new item':`${toOpen} new items`} to open in game`:''].filter(Boolean);
   return <div className="notice" role="status">Ally: {parts.join(' · ')} <button className="link" onClick={onOpen}>{pending?'Review →':'See →'}</button></div>;
 }
 
