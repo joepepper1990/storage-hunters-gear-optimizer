@@ -7,7 +7,7 @@
 import { plausibleRoll, type AuthResult } from './authResults';
 import { certificateType } from './historyChanges';
 import type { HistoryEntry, HistoryLog } from './itemHistory';
-import type { AuctionWon, HudContext, ScreenItem } from './screenReads';
+import type { AuctionWon, HudContext, LuckPanel, ScreenItem } from './screenReads';
 import type { SeenItem } from './gridReads';
 
 export interface ResearchRecord { key: string; kind: 'history' | 'item' | 'auth' | 'auction' | 'context'; observedAt: string; data: Record<string, unknown> }
@@ -21,7 +21,7 @@ function historyData(e: HistoryEntry): Record<string, unknown> {
   return { ...rest, arrival: ARRIVAL.test(e.detail) };
 }
 
-export function researchRecords(log: HistoryLog, items: Array<(ScreenItem | AuthResult | AuctionWon | HudContext | SeenItem | { source: 'totals' }) & { seenAt: string }>): ResearchRecord[] {
+export function researchRecords(log: HistoryLog, items: Array<(ScreenItem | AuthResult | AuctionWon | HudContext | LuckPanel | SeenItem | { source: 'totals' }) & { seenAt: string }>): ResearchRecord[] {
   const out: ResearchRecord[] = [];
   const entries = Object.values(log.entries);
   for (const { entry, count } of entries)
@@ -34,6 +34,11 @@ export function researchRecords(log: HistoryLog, items: Array<(ScreenItem | Auth
     if (item.source === 'hud') {
       const { luck, clock, event } = item;
       out.push({ key: `c|${item.key}`, kind: 'context', observedAt: iso(item.seenAt), data: { ...(luck !== undefined ? { luck } : {}), ...(clock ? { clock } : {}), ...(event ? { event } : {}) } });
+      continue;
+    }
+    // The Luck panel: the overall Luck and what each source adds.
+    if (item.source === 'luck-panel') {
+      out.push({ key: `c|${item.key}`, kind: 'context', observedAt: iso(item.seenAt), data: { ...(item.overall !== undefined ? { luck: item.overall } : {}), sources: item.sources } });
       continue;
     }
     if (item.source === 'auction-won') { out.push({ key: `w|${item.key}`, kind: 'auction', observedAt: iso(item.seenAt), data: { lot: item.lot, bid: item.bid } }); continue; }

@@ -165,4 +165,21 @@ describe('worn set check', () => {
     d.companionInbox.worn = { luck: 170.4, arrowReduction: 121, seenAt: '2026-12-01T20:00Z' };
     expect((await render(<WornCheck data={d} best={best} />)).textContent).toContain("You're wearing your Best Set ✓");
   });
+  it('names the exact swap when the EQUIPPED badges showed which pieces are worn', async () => {
+    const { WornCheck } = await import('../screens/Home');
+    const d = makeEmptyData();
+    d.gear = [gear('h', 'Cap'), gear('b', 'Pack'), gear('w', 'Band'), gear('old', 'Old Hat')];
+    const best = { head: d.gear[0], back: d.gear[1], wrist: d.gear[2], stats: { ...ZERO_STATS, luck: 170, arrowReduction: 121 } } as never;
+    d.companionInbox = { proposals: [], resolved: [], worn: { luck: 164, arrowReduction: 112, seenAt: '2026-12-01T20:00Z' },
+      wornPieces: { Head: { id: 'old', seenAt: '2026-12-01T19:00Z' } } };
+    // Only the head is known: that swap is named, the rest checked.
+    expect((await render(<WornCheck data={d} best={best} />)).textContent).toContain('Wear Cap instead of Old Hat, and check Pack / Band.');
+    await cleanup();
+    // Every piece seen since the totals: the pieces decide.
+    d.companionInbox.wornPieces = { Head: { id: 'old', seenAt: '2026-12-01T20:05Z' }, Back: { id: 'b', seenAt: '2026-12-01T20:06Z' }, Wrist: { id: 'w', seenAt: '2026-12-01T20:07Z' } };
+    expect((await render(<WornCheck data={d} best={best} />)).textContent).toContain('Not your Best Set: wear Cap instead of Old Hat.');
+    await cleanup();
+    d.companionInbox.wornPieces.Head = { id: 'h', seenAt: '2026-12-01T20:08Z' };
+    expect((await render(<WornCheck data={d} best={best} />)).textContent).toContain("You're wearing your Best Set ✓");
+  });
 });

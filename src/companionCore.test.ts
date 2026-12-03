@@ -10,6 +10,7 @@ import screenReads from './test/itemScreenReads.json';
 import tooltipReads from './test/tooltipReads.json';
 import authReads from './test/authResultReads.json';
 import gridReads from './test/gridReads.json';
+import luckReads from './test/luckPanelReads.json';
 
 /**
  * Parity cases for the Windows companion. Each case is a call to the shared core with JSON
@@ -29,7 +30,7 @@ const NOW = '2026-12-01T00:00:00.000Z', ID = '11111111-1111-4111-8111-1111111111
  * is a whole inventory is recorded as its fingerprint, which keeps the file small. */
 function cases(data: string) {
   const out: Array<{ name: string; fn: string; args: string[]; expected: string; expectedIs: 'json' | 'fingerprint' }> = [];
-  const call = (name: string, fn: 'normalise' | 'parsePanel' | 'matchDraft' | 'applyDraft' | 'fingerprint' | 'readItemHistory' | 'mergeHistory' | 'proposeFromHistory' | 'readSaleToasts' | 'readItemLabels' | 'readDetailPanel' | 'proposeAll' | 'readTooltips' | 'readAuthResult' | 'readTotalBonuses' | 'researchRecords' | 'readAuctionWon' | 'readGrid' | 'readPlacedGavels', ...args: string[]) => {
+  const call = (name: string, fn: 'normalise' | 'parsePanel' | 'matchDraft' | 'applyDraft' | 'fingerprint' | 'readItemHistory' | 'mergeHistory' | 'proposeFromHistory' | 'readSaleToasts' | 'readItemLabels' | 'readDetailPanel' | 'proposeAll' | 'readTooltips' | 'readAuthResult' | 'readTotalBonuses' | 'researchRecords' | 'readAuctionWon' | 'readGrid' | 'readPlacedGavels' | 'readLuckPanel', ...args: string[]) => {
     const result = (SHCore[fn] as (...a: string[]) => string)(...args);
     const whole = fn === 'normalise' || fn === 'applyDraft' || fn === 'proposeFromHistory' || fn === 'proposeAll';
     out.push({ name, fn, args: args.map(a => a === data ? '$data' : a), expected: whole ? SHCore.fingerprint(result) : result, expectedIs: whole ? 'fingerprint' : 'json' });
@@ -80,6 +81,10 @@ function cases(data: string) {
   }
   const placed = call('placed gavels: run2-f0037', 'readPlacedGavels', JSON.stringify(gridReads.placed.find(f => f.frame === 'run2-f0037')!.lines));
   items.push(...(JSON.parse(placed) as object[]).map(i => ({ ...i, seenAt: '2026-12-01T20:00Z' })));
+  for (const frame of ['run1-f0266', 'run1-f0267']) {
+    const read = JSON.parse(call(`luck panel: ${frame}`, 'readLuckPanel', JSON.stringify(luckReads.frames.find(f => f.frame === frame)!.lines), '2026-12-01T17:02Z')) as object | null;
+    if (read) items.push({ ...read, seenAt: '2026-12-01T17:02Z' });
+  }
   call('research records', 'researchRecords', log, JSON.stringify(items));
   call('propose all', 'proposeAll', data, log, JSON.stringify(items), NOW);
   return out;

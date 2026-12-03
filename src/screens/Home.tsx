@@ -77,9 +77,27 @@ export function AllyBanner({data,onOpen}:{data:AppData;onOpen:()=>void}){
  */
 export function WornCheck({data,best}:{data:AppData;best?:GearLoadoutResult}){
   const worn=data.companionInbox?.worn;
-  if(!worn||!best)return null;
-  const when=new Date(worn.seenAt.length===17?worn.seenAt.replace('Z',':00Z'):worn.seenAt).toLocaleString();
+  if(!best)return null;
+  const at=(t:string)=>new Date(t.length===17?t.replace('Z',':00Z'):t);
+  // The pieces the Accessories tab showed as EQUIPPED, where each is still recorded.
+  const slots=[['Head',best.head],['Back',best.back],['Wrist',best.wrist]] as const;
+  const pieces=data.companionInbox?.wornPieces??{};
+  const wearing=slots.map(([slot,want])=>({slot,want,piece:pieces[slot],item:data.gear.find(g=>g.id===pieces[slot]?.id)}));
+  const known=wearing.filter(w=>w.item);
+  const swaps=known.filter(w=>w.item!.id!==w.want.id);
+  const swapText=swaps.map(w=>`${itemTitle(w.want)} instead of ${itemTitle(w.item!)}`).join(', ');
+  const latestPiece=known.reduce<string|undefined>((m,w)=>!m||w.piece!.seenAt>m?w.piece!.seenAt:m,undefined);
+  // The totals are the latest word on the whole set unless every piece was seen since.
+  if(known.length===3&&(!worn||known.every(w=>w.piece!.seenAt>=worn.seenAt))){
+    const when=at(latestPiece!).toLocaleString();
+    if(!swaps.length)return <p className="note wornCheck">You're wearing your Best Set ✓ <small className="muted">(seen {when})</small></p>;
+    return <div className="notice wornCheck" role="status">Not your Best Set: wear {swapText}. <small className="muted">(seen {when})</small></div>;
+  }
+  if(!worn)return null;
+  const when=at(worn.seenAt).toLocaleString();
   const same=Math.abs(worn.luck-best.stats.luck)<=1&&Math.abs(worn.arrowReduction-best.stats.arrowReduction)<=1;
   if(same)return <p className="note wornCheck">You're wearing your Best Set ✓ <small className="muted">(seen {when})</small></p>;
-  return <div className="notice wornCheck" role="status">You're wearing {num(worn.arrowReduction)}% Arrow · {num(worn.luck)}% Luck, not your Best Set ({num(best.stats.arrowReduction)}% Arrow · {num(best.stats.luck)}% Luck). Wear {[best.head,best.back,best.wrist].map(itemTitle).join(' / ')}. <small className="muted">(seen {when})</small></div>;
+  // Name exact swaps for the slots whose worn piece is known; otherwise the whole set.
+  const advice=swaps.length?`Wear ${swapText}${known.length<3?`, and check ${wearing.filter(w=>!w.item).map(w=>itemTitle(w.want)).join(' / ')}`:''}.`:`Wear ${slots.map(([,g])=>itemTitle(g)).join(' / ')}.`;
+  return <div className="notice wornCheck" role="status">You're wearing {num(worn.arrowReduction)}% Arrow · {num(worn.luck)}% Luck, not your Best Set ({num(best.stats.arrowReduction)}% Arrow · {num(best.stats.luck)}% Luck). {advice} <small className="muted">(seen {when})</small></div>;
 }

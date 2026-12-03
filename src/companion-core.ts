@@ -11,8 +11,8 @@ import { autoApply, tidyInbox } from './companion/autoApply';
 import { researchRecords } from './companion/research';
 import { readAuthResult, type AuthResult } from './companion/authResults';
 import { readGrid, readPlacedGavels, type SeenItem } from './companion/gridReads';
-import { proposeSeen, seenIdentity } from './companion/seenChanges';
-import { readDetailPanel, readItemLabels, readTooltips, readTotalBonuses, readAuctionWon, readHud, type AuctionWon, type ColouredLine, type HudContext, type ScreenItem, type WornTotals } from './companion/screenReads';
+import { proposeSeen, seenIdentity, wornPieces } from './companion/seenChanges';
+import { readDetailPanel, readItemLabels, readTooltips, readTotalBonuses, readAuctionWon, readHud, readLuckPanel, type AuctionWon, type LuckPanel, type ColouredLine, type HudContext, type ScreenItem, type WornTotals } from './companion/screenReads';
 import { readSaleToasts } from './companion/liveEvents';
 import type { AppData } from './types';
 
@@ -69,6 +69,8 @@ export const SHCore = {
   /** OCR lines of one frame → the Luck total, game clock and event banner on the main screen, or null. */
   readHud: (linesJson: string, utcMinute: string, height?: string | number): string =>
     JSON.stringify(readHud(JSON.parse(linesJson) as OcrLine[], utcMinute, height === undefined ? 1080 : Number(height)) ?? null),
+  /** OCR lines of one frame → the Luck panel's overall Luck and its sources (Collection Book, Net Worth…), or null. */
+  readLuckPanel: (linesJson: string, utcMinute: string): string => JSON.stringify(readLuckPanel(JSON.parse(linesJson) as OcrLine[], utcMinute) ?? null),
   /**
    * OCR lines of one frame → cells of a Storage Crate or My Inventory grid (where items are kept), each
    * with its key and identity (the same item wherever it is seen). Names are matched to the inventory later, in proposeAll.
@@ -93,16 +95,21 @@ export const SHCore = {
     const results = all.filter((i): i is AuthResult & { seenAt: string } => i.source === 'auth-result');
     const resolved = new Set(d.companionInbox?.resolved ?? []);
     const entries = Object.values(log.entries);
-    const withWorn = worn && (!d.companionInbox?.worn || d.companionInbox.worn.seenAt < worn.seenAt)
+    const withTotals = worn && (!d.companionInbox?.worn || d.companionInbox.worn.seenAt < worn.seenAt)
       ? { ...d, companionInbox: { proposals: [], resolved: [], ...d.companionInbox, worn: { luck: worn.luck, arrowReduction: worn.arrowReduction, seenAt: worn.seenAt } } } : d;
+    const seen = all.filter((i): i is SeenItem & { seenAt: string } => i.source === 'grid' || i.source === 'placed');
+    // The piece worn in each slot, from the Accessories tab's EQUIPPED badge.
+    const pieces = wornPieces(d, seen);
+    const withWorn = JSON.stringify(pieces) !== JSON.stringify(d.companionInbox?.wornPieces ?? {})
+      ? { ...withTotals, companionInbox: { proposals: [], resolved: [], ...withTotals.companionInbox, wornPieces: pieces } } : withTotals;
     const inbox = addToInbox(withWorn, [...proposeChanges(d, entries, resolved), ...proposeAuthentications(d, entries, results, resolved), ...proposeScreenItems(d, items),
-      ...proposeSeen(d, all.filter((i): i is SeenItem & { seenAt: string } => i.source === 'grid' || i.source === 'placed'), resolved)]);
+      ...proposeSeen(d, seen, resolved)]);
     // Sure changes are made now (each with an Undo on the phone); the rest wait for the owner.
     return JSON.stringify(autoApply(tidyInbox(inbox), now ?? new Date().toISOString(), entries));
   },
   /** Research evidence from the log and items seen (see src/companion/research.ts), each with a stable key. */
   researchRecords: (logJson: string, itemsJson: string): string =>
-    JSON.stringify(researchRecords(JSON.parse(logJson) as HistoryLog, JSON.parse(itemsJson) as Array<(ScreenItem | AuthResult | WornTotals | AuctionWon | HudContext | SeenItem) & { seenAt: string }>)),
+    JSON.stringify(researchRecords(JSON.parse(logJson) as HistoryLog, JSON.parse(itemsJson) as Array<(ScreenItem | AuthResult | WornTotals | AuctionWon | HudContext | LuckPanel | SeenItem) & { seenAt: string }>)),
   /** The inventory with proposals for the log's entries added to its review inbox (nothing applied). */
   proposeFromHistory: (dataJson: string, logJson: string): string => {
     const d = data(dataJson), log = JSON.parse(logJson) as HistoryLog;

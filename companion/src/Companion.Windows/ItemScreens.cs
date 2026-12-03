@@ -7,7 +7,7 @@ namespace Companion.Windows;
 
 /// <summary>
 /// Reads accessories on item labels (auction pickups, placed items), Gavels and certificates in
-/// inventory detail panels, Storage Crate and My Inventory grids, Gavels placed on the plot, and the main screen's Luck total, clock and event banner from one whole frame. Line colours and star counts are measured from the pixels; the
+/// inventory detail panels, Storage Crate and My Inventory grids, Gavels placed on the plot, the Luck panel, and the main screen's Luck total, clock and event banner from one whole frame. Line colours and star counts are measured from the pixels; the
 /// website's own reader (shared core) does the rest. Returns a JSON array of items, empty when none.
 /// </summary>
 internal static class ItemScreens
@@ -52,6 +52,13 @@ internal static class ItemScreens
             var plain = JsonSerializer.Serialize(lines.Select(l => new { l.Text, l.X, l.Y, l.Width, l.Height }), Json);
             var totals = JsonNode.Parse(core.Call("readTotalBonuses", plain));
             if (totals is not null) items.Add(totals.DeepClone());
+        }
+        // The Luck panel: overall Luck and each source (research context).
+        if (lines.Any(l => l.Text is "Luck Sources" or "Overall Luck"))
+        {
+            var plain = JsonSerializer.Serialize(lines.Select(l => new { l.Text, l.X, l.Y, l.Width, l.Height }), Json);
+            var luck = JsonNode.Parse(core.Call("readLuckPanel", plain, minute));
+            if (luck is not null) items.Add(luck.DeepClone());
         }
         // Storage Crate and My Inventory grids, and tooltips over Gavels placed on the plot: where items are kept.
         var gridScreen = lines.Any(l => l.Text is "Storage Crate" or "My Inventory");

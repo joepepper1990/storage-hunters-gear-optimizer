@@ -13,7 +13,7 @@ import type { AppData, GavelCharm, GavelTrophy, GearItem, ItemLocation, OwnedCer
 import { applyRecordedCertificateRoll, applyRollToItem, authModelTypeForOwnedCertificate, buildRecordedRoll } from '../engine/certificateRolls';
 import { plausibleRoll, type AuthResult } from './authResults';
 import type { PanelScan } from '../scanner/panel';
-import { applyDraft, knownSlots, matchDraft } from '../data/screenshotImport';
+import { applyDraft, charmName, knownSlots, matchDraft } from '../data/screenshotImport';
 import { generateGearName } from '../naming';
 import { snapName, type ScreenItem } from './screenReads';
 import { KNOWN_TAGS, type HistoryEntry } from './itemHistory';
@@ -97,7 +97,7 @@ export function splitMutation(mutation: string | undefined): string[] {
   return out.filter(t => lower(t) !== 'none');
 }
 const gearTags = (g: GearItem) => tagSet(splitMutation(g.mutation));
-const charmType = (name: string) => /^(Clover|Mosaic|Moon|Diamond|Magnifier|Star) Charm$/i.exec(name.trim())?.[1];
+const charmType = (name: string) => /^(Clover|Mosaic|Moon|Diamond|Magnifier|Star|Stopwatch) Charm$/i.exec(name.trim())?.[1];
 const charmId = (c: GavelCharm, i: number) => `charm:${i}:${c.type}:${c.value}`;
 
 /**
@@ -357,6 +357,13 @@ export function proposeScreenItems(data: AppData, items: Array<ScreenItem & { se
     if (!match || match.status === 'invalid' || match.status === 'add-one') continue;
     if (match.status === 'new') { out.push({ ...base, status: 'matched', summary: `New: ${line}. Add it to your inventory?` }); continue; }
     if (!match.changes.length) continue; // already recorded exactly
+    // A Gavel is known by its exact boosts, so one whose only difference is the charm beside its panel is that Gavel with a new charm.
+    if (d.kind === 'gavel' && d.charm && match.changes.every(c => c.startsWith('Charm:'))) {
+      const was = data.trophies.find(t => t.id === match.id)?.charm;
+      out.push({ ...base, id: `${id}|charm|${charmName(d.charm)}|${item.seenAt.slice(0, 13)}`, status: 'matched', existingId: match.id, candidateIds: [match.id], changes: match.changes,
+        summary: `${match.name}: now has a ${charmName(d.charm)} charm${was ? ` (was ${charmName(was)})` : ''}.` });
+      continue;
+    }
     out.push({ ...base, status: 'ambiguous', existingId: match.id, changes: match.changes,
       summary: `${line}. This looks like a ${match.name} you already have (${match.changes.join('; ')}). Is it another copy, or has yours changed?` });
   }

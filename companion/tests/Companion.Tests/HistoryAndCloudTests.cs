@@ -109,6 +109,24 @@ public class HistoryTrackerTests
     }
 
     [Fact]
+    public void Keeps_a_Luck_panel_reading_only_when_it_shows_something_new()
+    {
+        var luck = JsonNode.Parse(File.ReadAllText(Path.Combine(Fixtures.Repo(), "src", "test", "luckPanelReads.json")))!["frames"]!.AsArray();
+        string Read(string frame, string minute) => "[" + Fixtures.Core.Call("readLuckPanel", luck.First(f => f!["frame"]!.GetValue<string>() == frame)!["lines"]!.ToJsonString(), minute) + "]";
+        var tracker = new HistoryTracker(Fixtures.Core);
+        var now = new DateTimeOffset(2026, 12, 1, 17, 2, 0, TimeSpan.Zero);
+        // Research context, not an item read: kept but never counted for the phone.
+        Assert.Equal(0, tracker.AddScreenItems(Read("run1-f0266", "2026-12-01T17:02Z"), now));
+        Assert.Equal(0, tracker.AddScreenItems(Read("run1-f0267", "2026-12-01T17:04Z"), now.AddMinutes(2))); // scrolled: more rows, kept
+        Assert.Equal(0, tracker.AddScreenItems(Read("run1-f0267", "2026-12-01T17:05Z"), now.AddMinutes(3))); // nothing new: not kept again
+        var kept = JsonNode.Parse(tracker.ItemsJson)!.AsArray().Where(i => i!["source"]!.GetValue<string>() == "luck-panel").ToList();
+        Assert.Equal(2, kept.Count);
+        Assert.Equal(20.3, kept[1]!["sources"]!["Golden Hour"]!.GetValue<double>());
+        var research = JsonNode.Parse(Fixtures.Core.Call("researchRecords", tracker.LogJson, tracker.ItemsJson))!.AsArray();
+        Assert.Equal(2, research.Count(r => r!["kind"]!.GetValue<string>() == "context"));
+    }
+
+    [Fact]
     public void Keeps_only_the_latest_place_of_each_item_seen_in_a_grid()
     {
         var grids = JsonNode.Parse(File.ReadAllText(Path.Combine(Fixtures.Repo(), "src", "test", "gridReads.json")))!["grids"]!.AsArray();

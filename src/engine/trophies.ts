@@ -195,7 +195,7 @@ export function placedCharmLuck(trophies:GavelTrophy[]):number {
 }
 export function charmLabel(t:GavelTrophy):string {
  const c=t.charm;if(!c)return 'No charm';
- return c.type+' Charm'+(c.type==='Clover'?` +${c.value}% to best mutation`:c.type==='Mosaic'?` +${c.value}% Luck per different charm`:c.type==='Moon'?` +${c.value}% Moonlit`:c.type==='Diamond'?` ${c.value} diamonds/hr`:c.type==='Star'?' +1 grading slot':' · highlights missing Index items');
+ return c.type+' Charm'+(c.type==='Clover'?` +${c.value}% to best mutation`:c.type==='Mosaic'?` +${c.value}% Luck per different charm`:c.type==='Moon'?` +${c.value}% Moonlit`:c.type==='Diamond'?` ${c.value} diamonds/hr`:c.type==='Star'?' +1 grading slot':c.type==='Stopwatch'?` · grading ${c.value}% sooner`:' · highlights missing Index items');
 }
 /** Optional plan: keep the best Mosaic's diversity, then improve the mutation portfolio.
  * Only moves a known charm to an empty gavel; requires destination forge unlock.

@@ -42,6 +42,11 @@ if not (len(g62) == 1 and g62[0]['stars'] == 2 and g62[0]['modifiers'] == [{'mut
 g68 = gavel(items('run2-f0068.png'))
 if not (len(g68) == 1 and g68[0]['stars'] == 1 and g68[0]['modifiers'] == [{'mutation': 'Void', 'boostPct': 86}]):
     problems.append(f'Gavel f0068: {g68}')
+elif g68[0].get('charm') != {'type': 'Stopwatch', 'value': 25}:
+    problems.append(f'Gavel f0068 charm (Stopwatch 25%): {g68}')
+luck = [i for i in items('run1-f0267-luck.png') or [] if i['source'] == 'luck-panel']
+if not (len(luck) == 1 and luck[0]['sources'].get('Collection Book') == 454 and luck[0]['sources'].get('Golden Hour') == 20.3 and luck[0]['sources'].get('Accessories') == 164):
+    problems.append(f'Luck panel: {items("run1-f0267-luck.png")}')
 hat = [i for i in items('run1-f0099.png') or [] if i['source'] == 'tooltip']
 if not (len(hat) == 1 and hat[0]['draft']['baseName'] == 'Toxic Bucket Hat' and hat[0]['draft']['stats']['tip'] == 4.8 and hat[0]['draft']['stats']['walk'] == 16):
     problems.append(f'Toxic Bucket Hat tooltip: {hat}')

@@ -13,7 +13,7 @@
  * clipped condition, an unclosed tag, an unknown rarity, a label with no stat box.
  */
 import { parsePanel, type PanelLineColor, type PanelRead, type PanelScan } from '../scanner/panel';
-import type { Slot } from '../types';
+import type { GavelCharm, Slot } from '../types';
 import type { OcrLine } from './itemHistory';
 
 export interface ColouredLine extends OcrLine { Color?: PanelLineColor }
@@ -111,7 +111,40 @@ export function readDetailPanel(lines: OcrLine[], stars: number): ScreenItem | u
   if ((name.match(/\[/g)?.length ?? 0) !== draft.modifiers.length) return undefined;
   const valueLine = lines.find(l => l.Y > rarityLine.Y && l.Y < condition.Y && /^\$\d/.test(squash(l.Text)) && Math.abs(l.X - condition.X) <= 30);
   const value = valueLine ? Number(/^\$([\d,]+(?:\.\d{2})?)$/.exec(squash(valueLine.Text))?.[1]?.replace(/,/g, '')) : undefined;
-  return { source: 'panel', draft, ...(value && Number.isFinite(value) ? { value } : {}) };
+  const charm = panelCharm(lines, condition);
+  return { source: 'panel', draft: { ...draft, ...(charm ? { charm } : {}) }, ...(value && Number.isFinite(value) ? { value } : {}) };
+}
+
+const CHARM_TYPES: GavelCharm['type'][] = ['Clover', 'Mosaic', 'Moon', 'Diamond', 'Magnifier', 'Star', 'Stopwatch'];
+
+/**
+ * The charm text shown to the left of a Gavel's detail panel ("Star Charm: Adds a grading slot.",
+ * "Stopwatch Charm: Grading finishes 25% sooner."), down to its "Works while this gavel is placed."
+ * Only charms whose text gives everything the record needs are returned: a Star (one grading slot),
+ * a Stopwatch with its %, a Clover or Mosaic with its %, and a Magnifier (no amount).
+ */
+function panelCharm(lines: OcrLine[], condition: OcrLine): GavelCharm | undefined {
+  const side = lines.filter(l => l.X < condition.X - 300 && l.X > condition.X - 600 && l.Y > condition.Y - 240 && l.Y < condition.Y - 60).sort((a, b) => a.Y - b.Y);
+  const start = side.findIndex(l => /^\w+ Charm:/.test(squash(l.Text)));
+  if (start < 0) return undefined;
+  const type = CHARM_TYPES.find(t => compact(t) === compact(/^(\w+) Charm:/.exec(squash(side[start].Text))![1]));
+  if (!type) return undefined;
+  const block = [side[start]];
+  for (const l of side.slice(start + 1)) {
+    if (l.Y - block[block.length - 1].Y > 45) break;
+    block.push(l);
+    if (/placed/i.test(l.Text)) break;
+  }
+  const text = squash(block.map(l => l.Text).join(' '));
+  const pctOf = (re: RegExp) => { const m = re.exec(text); const v = m ? Number(m[1]) : NaN; return v > 0 && v <= 500 ? v : undefined; };
+  switch (type) {
+    case 'Star': return /grading\s*slot/i.test(text.replace(/\s+/g, ' ')) ? { type, value: 1 } : undefined;
+    case 'Stopwatch': { const v = pctOf(/(\d{1,3})% sooner/i); return v ? { type, value: v } : undefined; }
+    case 'Clover':
+    case 'Mosaic': { const v = pctOf(/\+(\d{1,3}(?:\.\d+)?)%/); return v ? { type, value: v } : undefined; }
+    case 'Magnifier': return { type, value: 0 };
+    default: return undefined;
+  }
 }
 
 /**
@@ -217,4 +250,47 @@ export function readHud(lines: OcrLine[], utcMinute: string, height = 1080): Hud
   const goodLuck = luck !== undefined && luck > 0 && luck < 100000 ? luck : undefined;
   return { source: 'hud', ...(goodLuck !== undefined ? { luck: goodLuck } : {}), ...(clock ? { clock } : {}), ...(event ? { event } : {}),
     key: `hud|${utcMinute}|${goodLuck ?? ''}|${event ?? ''}` };
+}
+
+/** The Luck panel: the overall Luck and what each source adds (Collection Book, Net Worth, Golden Hour…). */
+export interface LuckPanel { source: 'luck-panel'; overall?: number; sources: Record<string, number>; key: string }
+
+const LUCK_SOURCE_NAMES = ['Collection Book', 'Net Worth', 'Friends', 'Accessories', 'Golden Hour', 'Museum', 'Club'];
+const LUCK_PCT = /^\+(\d{1,4}(?:\.\d+)?)%$/;
+
+/**
+ * Reads the Luck panel. The overall number is the large line above "Overall Luck" (read like
+ * "* 1234%", the clover icon as a symbol). Each source row has its name on the left under
+ * "Luck Sources" and its "+N%" on the right at about the same height (Net Worth's name sits a
+ * little higher, above its "Next:" line). The panel scrolls, so one frame may show only some rows;
+ * a name with no % beside it is left out. Unknown when neither the overall number nor a row is read.
+ */
+export function readLuckPanel(lines: OcrLine[], utcMinute: string): LuckPanel | undefined {
+  const overallLabel = lines.find(l => compact(l.Text) === 'overallluck');
+  const header = lines.find(l => compact(l.Text) === 'lucksources');
+  if (!overallLabel && !header) return undefined;
+  let overall: number | undefined;
+  if (overallLabel) {
+    const big = lines.find(l => l.Height >= 50 && l.Y < overallLabel.Y && overallLabel.Y - l.Y < 150 && /^\W*\s*(\d{1,3}(?:,\d{3})+|\d+)%$/.test(squash(l.Text)));
+    const v = big ? Number(/(\d[\d,]*)%$/.exec(squash(big.Text))![1].replace(/,/g, '')) : NaN;
+    if (v > 0 && v < 100000) overall = v;
+  }
+  const sources: Record<string, number> = {};
+  if (header) {
+    const used = new Set<OcrLine>();
+    const names = lines.filter(l => l.Y > header.Y && l.X >= header.X && l.X - header.X <= 60).sort((a, b) => a.Y - b.Y);
+    for (const n of names) {
+      const read = squash(n.Text);
+      const name = LUCK_SOURCE_NAMES.find(k => compact(k) === compact(read)) ?? (/^[A-Z][a-z]{2,}(?: [A-Z][a-z]{2,}){0,2}$/.test(read) && read !== 'Next' ? read : undefined);
+      if (!name || name in sources) continue;
+      const pct = lines.filter(l => !used.has(l) && l.X > n.X + 350 && Math.abs(l.Y - n.Y) <= 20 && LUCK_PCT.test(squash(l.Text)))
+        .sort((a, b) => Math.abs(a.Y - n.Y) - Math.abs(b.Y - n.Y))[0];
+      if (!pct) continue;
+      used.add(pct);
+      sources[name] = Number(LUCK_PCT.exec(squash(pct.Text))![1]);
+    }
+  }
+  if (overall === undefined && !Object.keys(sources).length) return undefined;
+  const rows = Object.entries(sources).map(([k, v]) => `${k}:${v}`).join(',');
+  return { source: 'luck-panel', ...(overall !== undefined ? { overall } : {}), sources, key: `luck|${utcMinute}|${overall ?? ''}|${rows}` };
 }

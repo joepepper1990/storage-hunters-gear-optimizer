@@ -34,6 +34,8 @@ export interface SeenItem {
   value?: number;
   /** The Accessories tab: every cell is an accessory. */
   accessoryTab?: boolean;
+  /** The Accessories tab: the cell has the EQUIPPED (or HIDDEN, worn but not shown) badge, so this is the piece worn in its slot. */
+  worn?: boolean;
   key: string;
 }
 
@@ -91,6 +93,8 @@ export function readGrid(lines: OcrLine[], knownNames: string[], height = 1080):
   const accessoryTab = !boundary && lines.some(l => /ACCESSORIES\s*.?\s*LOADOUT/i.test(l.Text));
   // On the Accessories tab the left half is TOTAL BONUSES and the loadouts; the grid is on the right.
   if (accessoryTab) left = Math.max(left, 960 * s);
+  // The worn piece of the tab's slot has a small EQUIPPED or HIDDEN badge at its top right.
+  const badge = accessoryTab ? lines.find(l => /^(EQUIPPED|HIDDEN)$/i.test(squash(l.Text))) : undefined;
   const bottom = 960 * s;
   const inGrid = lines.filter(l => l.Y > top && l.Y < bottom && l.X > left);
   const known = new Set(['Gavel Trophy', ...knownNames].map(n => n.toLowerCase()));
@@ -120,7 +124,8 @@ export function readGrid(lines: OcrLine[], knownNames: string[], height = 1080):
     const item: SeenItem = { source: 'grid', area, name, tags: tags.map(t => t.mutation),
       ...(gavel ? { boosts: tags.map(t => ({ mutation: t.mutation, boostPct: t.boostPct! })) } : {}),
       value, ...(accessoryTab ? { accessoryTab: true } : {}), key: '' };
-    item.key = `grid|${area}|${name.toLowerCase()}|${tagKey(item)}|${value}`;
+    if (badge && v.Y - badge.Y >= 90 * s && v.Y - badge.Y <= 170 * s && cx(v) >= badge.X - 120 * s && cx(v) <= badge.X + badge.Width) item.worn = true;
+    item.key = `grid|${area}|${name.toLowerCase()}|${tagKey(item)}|${value}${item.worn ? '|worn' : ''}`;
     if (seen.has(item.key)) continue;
     seen.add(item.key);
     out.push(item);
