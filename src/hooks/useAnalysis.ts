@@ -4,6 +4,7 @@ import { analyseOwnedCertificates, type OwnedCertificateDecision } from '../engi
 import { analyseActivePostRoll, type PostRollDecision } from '../engine/certificateReroll';
 import { certificateInputKey, optimisationInputKey } from '../engine/analysisFreshness';
 import { algorithmIssues } from '../engine/settingsValidation';
+import { authenticatePotential, type AuthenticatePotential } from '../engine/potential';
 import type { AppData, ItemAnalysis } from '../types';
 
 // Vite bundles a worker only when `new Worker(new URL(...))` is written inline.
@@ -85,4 +86,34 @@ export function useCertificateAnalysis(data: AppData | null, activePostRollId?: 
     postRoll: post.key === postKey ? post.value : undefined,
     postRollError: post.key === postKey ? post.error : undefined
   };
+}
+
+/**
+ * The best owned certificate for one item (see authenticatePotential), worked out off the main
+ * thread like the Certificates screen. `enabled` false skips it (an item already in the Best Set).
+ */
+export function useTargetCertificate(data: AppData | null, targetId: string, enabled = true) {
+  const owned = Boolean(data?.ownedCertificates.some(c => c.quantity > 0));
+  const key = useMemo(() => data && enabled && owned ? `${certificateInputKey(data)}|target:${targetId}` : '', [data?.gear, data?.settings, data?.rollLog, data?.ownedCertificates, data?.authModel, targetId, enabled, owned]);
+  const [state, setState] = useState<{ result?: AuthenticatePotential; key: string }>({ key: '' });
+  const requestId = useRef(0);
+  useEffect(() => {
+    if (!data || !key || algorithmIssues(data.settings).length) return;
+    const id = ++requestId.current;
+    const done = (result: AuthenticatePotential | undefined) => { if (id === requestId.current) setState({ result, key }); };
+    const foreground = () => { try { done(authenticatePotential(data, targetId)); } catch { done(undefined); } };
+    const worker = certificateWorker();
+    if (!worker) { const timer = setTimeout(foreground, 0); return () => clearTimeout(timer); }
+    worker.onmessage = (event: MessageEvent<{ id: number; target?: AuthenticatePotential | null; error?: string }>) => {
+      if (event.data.id !== id) return;
+      worker.terminate();
+      done(event.data.target ?? undefined);
+    };
+    worker.onerror = () => { worker.terminate(); foreground(); };
+    worker.postMessage({ id, data, mode: 'target', targetId });
+    return () => worker.terminate();
+  }, [key]);
+  // Nothing to check: no certificates owned, or not wanted.
+  if (!key) return { computing: false, result: undefined };
+  return { computing: state.key !== key, result: state.key === key ? state.result : undefined };
 }

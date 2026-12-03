@@ -6,7 +6,8 @@
  * text is used ("3 Star boosts passives by 50%", so k = 1/6). The whole inventory is
  * re-optimised at each grade with the same rules as the Best Set (120% Arrow, then Luck).
  */
-import type { AlgorithmSettings, GearItem, GearStats, GradeObservation } from '../types';
+import type { AlgorithmSettings, AppData, GearItem, GearStats, GradeObservation, OwnedCertificate } from '../types';
+import { analyseCertificate, compareCertificateTargets, type CertificateTargetDecision } from './certificateDecision';
 import { optimise } from './optimizer';
 import { estimateStarValue } from './regrade';
 
@@ -38,4 +39,29 @@ export function gradePotential(gear: GearItem[], settings: AlgorithmSettings, it
     if (inBest(gear.map(g => g.id === itemId ? graded : g))) return stars;
   }
   return undefined;
+}
+
+/** The surer chance of getting into the Best Set first (its lower bound, then its upper), then the certificate engine's own order. */
+const likelier = (a: CertificateTargetDecision, b: CertificateTargetDecision) => b.selectedNeutralChanceLowerPct - a.selectedNeutralChanceLowerPct
+  || b.selectedNeutralChanceUpperPct - a.selectedNeutralChanceUpperPct || compareCertificateTargets(a, b);
+
+export interface AuthenticatePotential { certificate: OwnedCertificate; target: CertificateTargetDecision }
+
+/**
+ * The owned certificate most likely to lift this item into the Best Set when used on it, judged
+ * by the certificate engine (every outcome equally likely, the whole inventory re-optimised), or
+ * undefined when no owned certificate could. Certificates of the same type, grade and mutation
+ * roll the same, so each kind is analysed once.
+ */
+export function authenticatePotential(data: AppData, itemId: string): AuthenticatePotential | undefined {
+  let best: AuthenticatePotential | undefined;
+  const done = new Set<string>();
+  for (const cert of data.ownedCertificates.filter(c => c.quantity > 0)) {
+    const kind = `${cert.type}|${cert.gradeStars ?? ''}|${cert.mutation ?? ''}`;
+    if (done.has(kind)) continue;
+    done.add(kind);
+    const target = analyseCertificate(data, cert, undefined, itemId).targets[0];
+    if (target && (!best || likelier(target, best.target) < 0)) best = { certificate: cert, target };
+  }
+  return best && best.target.selectedNeutralChanceUpperPct > 0 ? best : undefined;
 }
