@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import { resolveProposal, type CompanionProposal } from '../companion/historyChanges';
 import { changedNothing, undoApplied } from '../companion/autoApply';
 import { applyDraft } from '../data/screenshotImport';
-import { useGearAnalysis } from '../hooks/useAnalysis';
+import { useGearAnalysis, useTargetCertificate } from '../hooks/useAnalysis';
+import { chanceText } from '../screens/Certificates';
 import { gradePotential, perStarValue } from '../engine/potential';
 import type { AppData } from '../types';
 import { itemTitle, type SetData } from '../ui';
@@ -46,7 +47,7 @@ function NewItemVerdict({ data, p }: { data: AppData; p: CompanionProposal }) {
 
 /**
  * Equip when it is in the Best Set now; otherwise Grade when grading it would put it there
- * (the lowest grade that does), else the Keep rules' verdict.
+ * (the lowest grade that does); otherwise Authenticate when an owned certificate could; else the Keep rules' verdict.
  */
 function Verdict({ data, id, it }: { data: AppData; id: string; it: { verdict: string; reason: string } }) {
   const grade = useMemo(() => {
@@ -55,8 +56,19 @@ function Verdict({ data, id, it }: { data: AppData; id: string; it: { verdict: s
     const stars = gradePotential(data.gear, data.settings, id, k.perStar);
     return stars === undefined ? undefined : { stars, from: k.from };
   }, [data, id, it.verdict]);
-  const line = grade ? `Grade: at ${grade.stars}★ it would go into your best set${grade.from === 'game help' ? ' (if 3★ adds 50%, as the game says)' : ''}.` : verdictLine(it);
-  return <p className="note verdict">{line}</p>;
+  // Authenticate: only when neither wearing nor grading it puts it into the Best Set.
+  const auth = useTargetCertificate(data, id, it.verdict !== 'EQUIP' && !grade);
+  if (grade) return <p className="note verdict">Grade: at {grade.stars}★ it would go into your best set{grade.from === 'game help' ? ' (if 3★ adds 50%, as the game says)' : ''}.</p>;
+  if (it.verdict === 'EQUIP') return <p className="note verdict">{verdictLine(it)}</p>;
+  if (auth.computing) return <p className="note verdict">{verdictLine(it)} <small className="muted">Checking certificates…</small></p>;
+  if (auth.result) {
+    const t = auth.result.target, c = auth.result.certificate;
+    const label = `${c.type.replace(/ Certificate of Authenticity$/, '').replace(/^Certificate of /, '')}${c.gradeStars ? ` ${c.gradeStars}★` : ''}`;
+    return <p className="note verdict">{t.selectedNeutralChanceLowerPct > 0
+      ? `Authenticate: a ${label} certificate could put it into your best set (${chanceText(t).value} chance).`
+      : `Authenticate: a ${label} certificate could put it into your best set, depending on the roll.`}</p>;
+  }
+  return <p className="note verdict">{verdictLine(it)}</p>;
 }
 
 function verdictLine(it: { verdict: string; reason: string }): string {

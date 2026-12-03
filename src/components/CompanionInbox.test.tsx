@@ -108,6 +108,25 @@ describe('verdict for a new item read on screen', () => {
     const again = await render(<CompanionInbox data={addToInbox(d, worse)} setData={() => {}} />);
     await waitFor(() => expect(again.querySelector('.verdict')?.textContent).toBe('Keep: useful luck/arrow balance.'));
   });
+  it('says Authenticate when an owned certificate could put it into the best set and grading cannot', async () => {
+    const d = makeEmptyData();
+    d.gear = [gear('h', 'Cap', { slot: 'Head', stats: { ...ZERO_STATS, arrowReduction: 60, luck: 10 } }), gear('b', 'Pack', { slot: 'Back', stats: { ...ZERO_STATS, arrowReduction: 40 } }),
+      gear('w', 'Band', { slot: 'Wrist', stats: { ...ZERO_STATS, arrowReduction: 20 } })];
+    // Too little Arrow to wear, already 3★: only a Bid Arrow Speed roll could get it in.
+    const draft = { kind: 'gear' as const, baseName: 'Bullet Hat', mutation: 'None', slot: 'Head' as const, stars: 3, conditionPct: 75, warnings: [],
+      stats: { ...ZERO_STATS, arrowReduction: 45, luck: 30 }, authentication: { kind: 'None' as const, effect: '', value: 0 } };
+    const show = async (types: Array<'Ripped Certificate of Authenticity' | 'Wooden Certificate of Authenticity'>) => {
+      d.ownedCertificates = types.map((type, i) => ({ id: `c${i}`, type, quantity: 1 }));
+      const root = await render(<CompanionInbox data={addToInbox(d, proposeScreenItems(d, [{ source: 'panel', draft, seenAt: '2026-12-01T21:05Z' }]))} setData={() => {}} />);
+      await waitFor(() => expect(root.querySelector('.verdict')?.textContent).toMatch(/^(Authenticate|Keep|Safe)(?!.*Checking)/));
+      const text = root.querySelector('.verdict')!.textContent;
+      await cleanup();
+      return text;
+    };
+    expect(await show(['Wooden Certificate of Authenticity', 'Ripped Certificate of Authenticity'])).toBe('Authenticate: a Ripped certificate could put it into your best set (10% chance).');
+    expect(await show(['Wooden Certificate of Authenticity'])).toBe('Authenticate: a Wooden certificate could put it into your best set, depending on the roll.');
+    expect(await show([])).toMatch(/^(Keep|Safe to sell)/);
+  });
 });
 
 describe('changes made automatically', () => {
