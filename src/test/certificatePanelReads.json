@@ -1,0 +1,74 @@
+{
+ "source": "Windows OCR at 1x on a certificate detail panel, probe run 2 f0017 (rows from Condition up only, so no finder line)",
+ "stars": 3,
+ "frames": [
+  {
+   "frame": "run2-f0017",
+   "lines": [
+    {
+     "Text": "My Inventory",
+     "X": 414,
+     "Y": 145,
+     "Width": 261,
+     "Height": 34
+    },
+    {
+     "Text": "Items",
+     "X": 834,
+     "Y": 149,
+     "Width": 77,
+     "Height": 20
+    },
+    {
+     "Text": "Accessories",
+     "X": 977,
+     "Y": 148,
+     "Width": 145,
+     "Height": 20
+    },
+    {
+     "Text": "78 / 97 items",
+     "X": 1214,
+     "Y": 143,
+     "Width": 198,
+     "Height": 30
+    },
+    {
+     "Text": "x",
+     "X": 1475,
+     "Y": 147,
+     "Width": 24,
+     "Height": 24
+    },
+    {
+     "Text": "Wooden Certificate Of Authenticity",
+     "X": 961,
+     "Y": 290,
+     "Width": 514,
+     "Height": 27
+    },
+    {
+     "Text": "Epic",
+     "X": 964,
+     "Y": 357,
+     "Width": 78,
+     "Height": 37
+    },
+    {
+     "Text": "$3,584",
+     "X": 962,
+     "Y": 423,
+     "Width": 163,
+     "Height": 50
+    },
+    {
+     "Text": "Condition: 74%",
+     "X": 962,
+     "Y": 492,
+     "Width": 245,
+     "Height": 25
+    }
+   ]
+  }
+ ]
+}

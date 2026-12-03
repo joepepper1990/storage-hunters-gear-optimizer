@@ -88,8 +88,8 @@ export function readItemLabels(lines: ColouredLine[], knownSlots: Map<string, Sl
 
 /**
  * The inventory detail panel ("Condition: 74%" in large text, rarity above it, the name with its
- * [Tags] above that). Returns Gavels only: certificates are counted, so seeing one again cannot
- * tell whether it is new, and accessory detail panels have not been recorded yet.
+ * [Tags] above that). Returns Gavels and certificates (accessory detail panels have not been
+ * recorded yet). The panel's "Found by" line is never read.
  */
 export function readDetailPanel(lines: OcrLine[], stars: number): ScreenItem | undefined {
   const condition = lines.find(l => CONDITION.test(squash(l.Text)) && l.Height >= 20);
@@ -101,6 +101,11 @@ export function readDetailPanel(lines: OcrLine[], stars: number): ScreenItem | u
   const name = squash(nameRows.map(l => l.Text).join(' '));
   if (!name || !balanced(name)) return undefined;
   const draft = parsePanel({ infoLines: [name, rarityOf(rarityLine.Text)!, squash(condition.Text)], statLines: [], stars });
+  if (draft.kind === 'certificate') {
+    const valueLine = lines.find(l => l.Y > rarityLine.Y && l.Y < condition.Y && /^\$\d/.test(squash(l.Text)) && Math.abs(l.X - condition.X) <= 30);
+    const value = valueLine ? Number(/^\$([\d,]+(?:\.\d{2})?)$/.exec(squash(valueLine.Text))?.[1]?.replace(/,/g, '')) : undefined;
+    return { source: 'panel', draft, ...(value && Number.isFinite(value) ? { value } : {}) };
+  }
   if (draft.kind !== 'gavel' || !draft.modifiers.length) return undefined;
   // Every tag must have been read as a boost: a tag missing its number means part of the name was lost.
   if ((name.match(/\[/g)?.length ?? 0) !== draft.modifiers.length) return undefined;
@@ -177,4 +182,39 @@ export function readAuctionWon(lines: OcrLine[], utcMinute: string): AuctionWon 
     return { source: 'auction-won', lot, bid, key: `auction|${utcMinute}|${lot.toLowerCase()}|${bid}` };
   }
   return undefined;
+}
+
+/** What the main screen shows around the player: the Luck total, the game clock and an event banner. */
+export interface HudContext { source: 'hud'; luck?: number; clock?: string; event?: string; key: string }
+
+const HUD_LUCK = /^(\d{1,3}(?:,\d{3})*|\d+)%$/;
+const CLOCK = /^(\d{1,2}):(\d{2}) ?([AP])M$/i;
+const EVENT = /^(.+?)\s*HAS\s*STARTED!?$/i;
+
+/** The event's name from a banner read like "RAIN EVENT HAS STARTED" or "RAINGEVENT HAS STARTED". */
+function eventName(read: string): string | undefined {
+  const words = read.toUpperCase().replace(/[^A-Z ]/g, ' ').replace(/\s+/g, ' ').trim().replace(/\s?.?EVENT$/, '').trim();
+  if (words.length < 3 || words.length > 30) return undefined;
+  return words.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase());
+}
+
+/**
+ * The bottom-left Luck total ("1,218%" beside the clover), the clock at the top ("10:18 PM") and
+ * a large "… HAS STARTED" banner, in one frame's OCR lines. Positions are for 1920×1080; `height`
+ * scales them. Undefined when neither the Luck total nor a banner is read (the clock alone says little).
+ */
+export function readHud(lines: OcrLine[], utcMinute: string, height = 1080): HudContext | undefined {
+  const s = height / 1080;
+  const luckLine = lines.find(l => l.X < 220 * s && l.Y > 760 * s && l.Y < 870 * s && l.Height >= 22 * s && HUD_LUCK.test(squash(l.Text)));
+  const luck = luckLine ? Number(HUD_LUCK.exec(squash(luckLine.Text))![1].replace(/,/g, '')) : undefined;
+  const banner = lines.find(l => l.Y < 400 * s && l.Height >= 28 * s && EVENT.test(squash(l.Text)));
+  const event = banner ? eventName(EVENT.exec(squash(banner.Text))![1]) : undefined;
+  if ((luck === undefined || !(luck > 0 && luck < 100000)) && !event) return undefined;
+  const clockLine = lines.find(l => l.Y < 45 * s && l.X > 800 * s && l.X < 1050 * s && CLOCK.test(squash(l.Text)));
+  const m = clockLine ? CLOCK.exec(squash(clockLine.Text)) : null;
+  const clock = m && Number(m[1]) >= 1 && Number(m[1]) <= 12 && Number(m[2]) < 60
+    ? `${String((Number(m[1]) % 12) + (m[3].toUpperCase() === 'P' ? 12 : 0)).padStart(2, '0')}:${m[2]}` : undefined;
+  const goodLuck = luck !== undefined && luck > 0 && luck < 100000 ? luck : undefined;
+  return { source: 'hud', ...(goodLuck !== undefined ? { luck: goodLuck } : {}), ...(clock ? { clock } : {}), ...(event ? { event } : {}),
+    key: `hud|${utcMinute}|${goodLuck ?? ''}|${event ?? ''}` };
 }

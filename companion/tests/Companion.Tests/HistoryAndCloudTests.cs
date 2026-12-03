@@ -92,6 +92,23 @@ public class HistoryTrackerTests
     }
 
     [Fact]
+    public void Keeps_the_main_screen_context_only_when_the_Luck_total_or_event_changes()
+    {
+        var hud = JsonNode.Parse(File.ReadAllText(Path.Combine(Fixtures.Repo(), "src", "test", "hudReads.json")))!["frames"]!.AsArray();
+        string Read(string frame, string minute) => "[" + Fixtures.Core.Call("readHud", hud.First(f => f!["frame"]!.GetValue<string>() == frame)!["lines"]!.ToJsonString(), minute) + "]";
+        var tracker = new HistoryTracker(Fixtures.Core);
+        var now = new DateTimeOffset(2026, 12, 1, 18, 0, 0, TimeSpan.Zero);
+        // Context is research, not an item read: it is kept but never counted as something for the phone.
+        Assert.Equal(0, tracker.AddScreenItems(Read("run2-f0089", "2026-12-01T18:00Z"), now));
+        Assert.Equal(0, tracker.AddScreenItems(Read("run2-f0089", "2026-12-01T18:01Z"), now.AddMinutes(1))); // same Luck and event: not kept again
+        Assert.Equal(0, tracker.AddScreenItems(Read("run2-f0206", "2026-12-01T18:02Z"), now.AddMinutes(2))); // Rain started: kept
+        var kept = JsonNode.Parse(tracker.ItemsJson)!.AsArray().Where(i => i!["source"]!.GetValue<string>() == "hud").Select(i => i!["event"]!.GetValue<string>()).ToList();
+        Assert.Equal(["Fishing Season", "Rain"], kept);
+        var research = JsonNode.Parse(Fixtures.Core.Call("researchRecords", tracker.LogJson, tracker.ItemsJson))!.AsArray();
+        Assert.Equal(2, research.Count(r => r!["kind"]!.GetValue<string>() == "context"));
+    }
+
+    [Fact]
     public void Ignores_screens_that_are_not_Item_History()
     {
         var tracker = new HistoryTracker(Fixtures.Core);

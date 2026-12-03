@@ -34,13 +34,13 @@ function validated(input: CertificateBatchInput): CertificateBatchInput {
 }
 
 /** Adds owned certificates. An identical variant gains quantity; a new variant becomes its own batch. */
-export function addCertificateBatch(data: AppData, input: CertificateBatchInput): AppData {
+export function addCertificateBatch(data: AppData, input: CertificateBatchInput, id: string = crypto.randomUUID()): AppData {
   const batch = validated(input);
   if (batch.quantity < 1) throw new Error('Add at least one certificate.');
   const key = certificateVariantKey(batch);
   const existing = data.ownedCertificates.find(cert => certificateVariantKey(cert) === key);
   if (existing) return setCertificateQuantity(data, existing.id, existing.quantity + batch.quantity);
-  const created: OwnedCertificate = { id: crypto.randomUUID(), type: batch.type, quantity: batch.quantity,
+  const created: OwnedCertificate = { id, type: batch.type, quantity: batch.quantity,
     ...(batch.gradeStars === undefined ? {} : { gradeStars: batch.gradeStars }),
     ...(batch.mutation ? { mutation: batch.mutation } : {}) };
   return { ...data, ownedCertificates: [...data.ownedCertificates, created] };

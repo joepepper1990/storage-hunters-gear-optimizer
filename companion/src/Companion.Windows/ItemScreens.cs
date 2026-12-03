@@ -6,8 +6,8 @@ using Probe;
 namespace Companion.Windows;
 
 /// <summary>
-/// Reads accessories on item labels (auction pickups, placed items) and Gavels in inventory detail
-/// panels from one whole frame. Line colours and star counts are measured from the pixels; the
+/// Reads accessories on item labels (auction pickups, placed items), Gavels and certificates in
+/// inventory detail panels, and the main screen's Luck total, clock and event banner from one whole frame. Line colours and star counts are measured from the pixels; the
 /// website's own reader (shared core) does the rest. Returns a JSON array of items, empty when none.
 /// </summary>
 internal static class ItemScreens
@@ -20,8 +20,14 @@ internal static class ItemScreens
     public static string Read(Frame frame, IReadOnlyList<OcrLine> lines, SharedCore core, double scale, DateTimeOffset? seenAt = null)
     {
         var items = new JsonArray();
-        // Every item screen has percentage stat lines, a condition line or a winning bid; most game frames have none.
-        if (!lines.Any(l => l.Text.StartsWith("Condition", StringComparison.Ordinal) || l.Text.Contains('%') || l.Text.Contains("Winning bid", StringComparison.Ordinal))) return items.ToJsonString();
+        // Every item screen has percentage stat lines, a condition line or a winning bid; the main screen has its Luck total (a %) or an event banner.
+        if (!lines.Any(l => l.Text.StartsWith("Condition", StringComparison.Ordinal) || l.Text.Contains('%') || l.Text.Contains("Winning bid", StringComparison.Ordinal)
+            || l.Text.Contains("STARTED", StringComparison.OrdinalIgnoreCase))) return items.ToJsonString();
+        var minute = (seenAt ?? DateTimeOffset.UtcNow).UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm'Z'");
+        // The main screen: Luck total, game clock and event banner (research context).
+        var hud = JsonNode.Parse(core.Call("readHud", JsonSerializer.Serialize(lines.Select(l => new { l.Text, l.X, l.Y, l.Width, l.Height }), Json), minute,
+            ((int)Math.Round(1080 * scale)).ToString(System.Globalization.CultureInfo.InvariantCulture)));
+        if (hud is not null) items.Add(hud.DeepClone());
         var coloured = JsonSerializer.Serialize(lines.Select(l => new { l.Text, l.X, l.Y, l.Width, l.Height,
             Color = Pixels.LineColour(frame.Bgra, frame.Width, frame.Height, l.X, l.Y, l.Width, l.Height) }), Json);
         foreach (var item in JsonNode.Parse(core.Call("readItemLabels", coloured))!.AsArray()) items.Add(item!.DeepClone());

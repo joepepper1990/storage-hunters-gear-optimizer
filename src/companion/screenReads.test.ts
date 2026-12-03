@@ -44,8 +44,8 @@ describe('Gavel detail panels in the inventory (real Ally OCR, stars counted fro
     expect(panel('run2-f0068')?.draft).toMatchObject({ stars: 1, conditionPct: 57, modifiers: [{ mutation: 'Void', boostPct: 86 }] });
     expect(panel('run2-f0070')?.draft).toMatchObject({ stars: 2, conditionPct: 98, modifiers: [{ mutation: 'Secret', boostPct: 73 }] });
   });
-  it('does not treat a certificate panel as something to add', () => {
-    expect(panel('run2-f0017')).toBeUndefined();
+  it('reads a certificate panel as a certificate (added only when its type and grade are not recorded)', () => {
+    expect(panel('run2-f0017')?.draft).toMatchObject({ kind: 'certificate', type: 'Wooden Certificate of Authenticity', conditionPct: 74 });
   });
 });
 

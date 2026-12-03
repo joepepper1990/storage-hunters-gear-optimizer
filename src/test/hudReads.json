@@ -1,0 +1,149 @@
+{
+ "source": "Windows OCR at 1x on whole frames from probe runs 1 and 2 (lines in the HUD Luck, clock and banner regions only)",
+ "frames": [
+  {
+   "frame": "run1-f0083",
+   "lines": [
+    {
+     "Text": "7:55 AM",
+     "X": 902,
+     "Y": 22,
+     "Width": 114,
+     "Height": 21
+    },
+    {
+     "Text": "My Inventory",
+     "X": 414,
+     "Y": 145,
+     "Width": 261,
+     "Height": 34
+    },
+    {
+     "Text": "1,223%",
+     "X": 98,
+     "Y": 823,
+     "Width": 116,
+     "Height": 29
+    }
+   ]
+  },
+  {
+   "frame": "run1-f0036",
+   "lines": [
+    {
+     "Text": "6:08 AM",
+     "X": 899,
+     "Y": 22,
+     "Width": 121,
+     "Height": 21
+    },
+    {
+     "Text": "RAIN HAS STARTED",
+     "X": 591,
+     "Y": 233,
+     "Width": 739,
+     "Height": 40
+    },
+    {
+     "Text": "1,221%",
+     "X": 98,
+     "Y": 823,
+     "Width": 109,
+     "Height": 29
+    }
+   ]
+  },
+  {
+   "frame": "run2-f0089",
+   "lines": [
+    {
+     "Text": "6:00 AM",
+     "X": 899,
+     "Y": 22,
+     "Width": 121,
+     "Height": 21
+    },
+    {
+     "Text": "FISHING SEASON HAS STARTED",
+     "X": 590,
+     "Y": 237,
+     "Width": 743,
+     "Height": 32
+    },
+    {
+     "Text": "1,319%",
+     "X": 98,
+     "Y": 823,
+     "Width": 110,
+     "Height": 29
+    }
+   ]
+  },
+  {
+   "frame": "run2-f0206",
+   "lines": [
+    {
+     "Text": "1,319%",
+     "X": 98,
+     "Y": 823,
+     "Width": 110,
+     "Height": 29
+    },
+    {
+     "Text": "12:44 PM",
+     "X": 894,
+     "Y": 22,
+     "Width": 130,
+     "Height": 21
+    },
+    {
+     "Text": "RAINGEVENT HAS STARTED",
+     "X": 591,
+     "Y": 235,
+     "Width": 739,
+     "Height": 37
+    }
+   ]
+  },
+  {
+   "frame": "run1-f0003",
+   "lines": [
+    {
+     "Text": "My Inventory",
+     "X": 414,
+     "Y": 145,
+     "Width": 261,
+     "Height": 34
+    },
+    {
+     "Text": "10:18 PM",
+     "X": 897,
+     "Y": 22,
+     "Width": 124,
+     "Height": 21
+    },
+    {
+     "Text": "60 / 97 items",
+     "X": 1213,
+     "Y": 143,
+     "Width": 199,
+     "Height": 30
+    },
+    {
+     "Text": "\u00d6 Quick Sell",
+     "X": 411,
+     "Y": 224,
+     "Width": 165,
+     "Height": 29
+    },
+    {
+     "Text": "0",
+     "X": 302,
+     "Y": 393,
+     "Width": 38,
+     "Height": 53
+    }
+   ]
+  }
+ ]
+}

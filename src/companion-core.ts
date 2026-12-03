@@ -10,7 +10,7 @@ import { addToInbox, proposeAuthentications, proposeChanges, proposeScreenItems,
 import { autoApply, tidyInbox } from './companion/autoApply';
 import { researchRecords } from './companion/research';
 import { readAuthResult, type AuthResult } from './companion/authResults';
-import { readDetailPanel, readItemLabels, readTooltips, readTotalBonuses, readAuctionWon, type AuctionWon, type ColouredLine, type ScreenItem, type WornTotals } from './companion/screenReads';
+import { readDetailPanel, readItemLabels, readTooltips, readTotalBonuses, readAuctionWon, readHud, type AuctionWon, type ColouredLine, type HudContext, type ScreenItem, type WornTotals } from './companion/screenReads';
 import { readSaleToasts } from './companion/liveEvents';
 import type { AppData } from './types';
 
@@ -64,6 +64,9 @@ export const SHCore = {
     JSON.stringify(readTooltips(JSON.parse(linesJson) as ColouredLine[], new Map()).map(i => ({ ...i, key: screenItemKey(i) }))),
   /** OCR lines of one frame → the AUCTION WON screen's lot and winning bid, or null. */
   readAuctionWon: (linesJson: string, utcMinute: string): string => JSON.stringify(readAuctionWon(JSON.parse(linesJson) as OcrLine[], utcMinute) ?? null),
+  /** OCR lines of one frame → the Luck total, game clock and event banner on the main screen, or null. */
+  readHud: (linesJson: string, utcMinute: string, height?: string | number): string =>
+    JSON.stringify(readHud(JSON.parse(linesJson) as OcrLine[], utcMinute, height === undefined ? 1080 : Number(height)) ?? null),
   /** OCR lines of one frame → the worn set's TOTAL BONUSES (Luck and Arrow), or null. */
   readTotalBonuses: (linesJson: string): string => JSON.stringify(readTotalBonuses(JSON.parse(linesJson) as OcrLine[]) ?? null),
   /** OCR lines of one frame plus the star count measured in its panel → a Gavel in an inventory detail panel, or null. */
@@ -88,7 +91,7 @@ export const SHCore = {
   },
   /** Research evidence from the log and items seen (see src/companion/research.ts), each with a stable key. */
   researchRecords: (logJson: string, itemsJson: string): string =>
-    JSON.stringify(researchRecords(JSON.parse(logJson) as HistoryLog, JSON.parse(itemsJson) as Array<(ScreenItem | AuthResult | WornTotals | AuctionWon) & { seenAt: string }>)),
+    JSON.stringify(researchRecords(JSON.parse(logJson) as HistoryLog, JSON.parse(itemsJson) as Array<(ScreenItem | AuthResult | WornTotals | AuctionWon | HudContext) & { seenAt: string }>)),
   /** The inventory with proposals for the log's entries added to its review inbox (nothing applied). */
   proposeFromHistory: (dataJson: string, logJson: string): string => {
     const d = data(dataJson), log = JSON.parse(logJson) as HistoryLog;
