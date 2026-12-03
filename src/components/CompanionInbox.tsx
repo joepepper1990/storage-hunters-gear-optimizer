@@ -3,6 +3,7 @@ import { resolveProposal, type CompanionProposal } from '../companion/historyCha
 import { changedNothing, undoApplied } from '../companion/autoApply';
 import { applyDraft } from '../data/screenshotImport';
 import { useGearAnalysis } from '../hooks/useAnalysis';
+import { gradePotential, perStarValue } from '../engine/potential';
 import type { AppData } from '../types';
 import { itemTitle, type SetData } from '../ui';
 
@@ -29,7 +30,7 @@ function candidateLabel(data: AppData, p: CompanionProposal, id: string): string
 
 /**
  * The one-line verdict for a new accessory, worked out with the whole inventory and the same Keep
- * rules as the Equipment screen (120% Arrow minimum, then Luck): Equip, Keep (with why) or Safe to sell.
+ * rules as the Equipment screen (120% Arrow minimum, then Luck): Equip, Grade, Keep (with why) or Safe to sell.
  */
 function NewItemVerdict({ data, p }: { data: AppData; p: CompanionProposal }) {
   const preview = useMemo(() => {
@@ -40,7 +41,22 @@ function NewItemVerdict({ data, p }: { data: AppData; p: CompanionProposal }) {
   const analysis = useGearAnalysis(preview);
   if (!preview) return null;
   const it = analysis.current ? analysis.analyses.find(a => a.item.id === 'companion-preview') : undefined;
-  return <p className="note verdict">{it ? verdictLine(it) : 'Checking whether to keep it…'}</p>;
+  return it ? <Verdict data={preview} id="companion-preview" it={it} /> : <p className="note verdict">Checking whether to keep it…</p>;
+}
+
+/**
+ * Equip when it is in the Best Set now; otherwise Grade when grading it would put it there
+ * (the lowest grade that does), else the Keep rules' verdict.
+ */
+function Verdict({ data, id, it }: { data: AppData; id: string; it: { verdict: string; reason: string } }) {
+  const grade = useMemo(() => {
+    if (it.verdict === 'EQUIP') return undefined;
+    const k = perStarValue(data.gradeObservations);
+    const stars = gradePotential(data.gear, data.settings, id, k.perStar);
+    return stars === undefined ? undefined : { stars, from: k.from };
+  }, [data, id, it.verdict]);
+  const line = grade ? `Grade: at ${grade.stars}★ it would go into your best set${grade.from === 'game help' ? ' (if 3★ adds 50%, as the game says)' : ''}.` : verdictLine(it);
+  return <p className="note verdict">{line}</p>;
 }
 
 function verdictLine(it: { verdict: string; reason: string }): string {
@@ -73,16 +89,13 @@ function DoneList({ data, setData }: { data: AppData; setData: SetData }) {
   const applied = [...(data.companionInbox?.applied ?? [])].reverse();
   const analysis = useGearAnalysis(applied.some(a => a.kind === 'item') ? data : null);
   if (!applied.length) return null;
-  const verdictFor = (id: string | undefined) => {
-    const it = id && analysis.current ? analysis.analyses.find(x => x.item.id === id) : undefined;
-    return it ? verdictLine(it) : undefined;
-  };
+  const analysed = (id: string | undefined) => id && analysis.current ? analysis.analyses.find(x => x.item.id === id) : undefined;
   return <>
     <h3>Done automatically</h3>
     <ul className="plainList companionInbox" aria-label="Changes made automatically">
       {applied.slice(0, 30).map(a => <li key={a.id} className="inboxItem">
         <p>{a.summary}</p>
-        {a.kind === 'item' && verdictFor(a.undo.collections.gear?.added[0]) && <p className="note verdict">{verdictFor(a.undo.collections.gear?.added[0])}</p>}
+        {a.kind === 'item' && analysed(a.undo.collections.gear?.added[0]) && <Verdict data={data} id={a.undo.collections.gear!.added[0]} it={analysed(a.undo.collections.gear?.added[0])!} />}
         <p className="muted">{new Date(a.at).toLocaleString()}</p>
         {!changedNothing(a) && <div className="buttonGrid"><button className="secondary" onClick={() => setData(undoApplied(data, a.id))}>Undo</button></div>}
       </li>)}
