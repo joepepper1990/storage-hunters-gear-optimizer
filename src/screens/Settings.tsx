@@ -11,6 +11,7 @@ import { CompanionInbox } from '../components/CompanionInbox';
 import { CompanionStatus } from '../components/CompanionStatus';
 import { PushToggle } from '../components/PushToggle';
 import { ResearchSummary } from '../components/ResearchSummary';
+import { ResearchFindings } from '../components/ResearchFindings';
 
 function prepareImportedGear(existing: GearItem[], incoming: GearItem[]): GearItem[] {
   const used = new Set(existing.map(x => x.id));
@@ -39,10 +40,11 @@ export function Settings({ data, setData, cloud }: { data: AppData; setData: Set
       </ErrorBoundary>
     </div>
 
-    {cloud?.session && <div className="prefSection">
+    <div className="prefSection">
       <h2>Research</h2>
-      <ErrorBoundary label="Research"><ResearchSummary client={cloud.session.client} /></ErrorBoundary>
-    </div>}
+      <ErrorBoundary label="Research findings"><ResearchFindings data={data} /></ErrorBoundary>
+      {cloud?.session && <ErrorBoundary label="Research"><h3>Recorded by the Ally</h3><ResearchSummary client={cloud.session.client} /></ErrorBoundary>}
+    </div>
 
     {cloud && <CloudSection cloud={cloud} />}
 

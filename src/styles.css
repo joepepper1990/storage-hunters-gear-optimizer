@@ -233,3 +233,5 @@ input[type=range]::-moz-range-track{height:5px;background:var(--line);border-rad
 .toggleRow input{flex:none;margin-top:3px}
 .toggleRow small{display:block;margin-top:2px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.researchFindings li p{margin:4px 0 10px}
+.researchFindings .chip{margin-left:6px}
