@@ -71,6 +71,7 @@ public sealed class HistoryTracker
         var list = log["screenItems"]?.AsArray() ?? new JsonArray();
         var keys = list.Select(i => i!["key"]!.GetValue<string>()).ToHashSet();
         var added = 0; var changed = false;
+        var addedNow = new HashSet<JsonNode>(ReferenceEqualityComparer.Instance);
         foreach (var item in JsonNode.Parse(itemsJson)!.AsArray())
         {
             var key = item?["key"]?.GetValue<string>();
@@ -97,18 +98,19 @@ public sealed class HistoryTracker
                 if (last is not null && Covers(last, item!)) continue;
             }
             // Where an item is (a grid cell, a placed Gavel): only its latest place matters, so a new place replaces the old.
+            // Identical copies in one frame (both sides of the crate) are all kept: their keys carry the frame's counts.
             var identity = item?["identity"]?.GetValue<string>();
             var place = identity is not null && item?["source"]?.GetValue<string>() is "grid" or "placed";
             if (place && key is not null)
             {
-                var same = list.Where(i => i!["identity"]?.GetValue<string>() == identity).ToList();
-                if (same.LastOrDefault()?["key"]?.GetValue<string>() == key) continue;
+                var same = list.Where(i => !addedNow.Contains(i!) && i!["identity"]?.GetValue<string>() == identity).ToList();
+                if (same.Any(i => i!["key"]?.GetValue<string>() == key)) continue;
                 foreach (var old in same) { list.Remove(old); keys.Remove(old!["key"]!.GetValue<string>()); }
             }
             if (key is null || !keys.Add(key)) continue;
             var copy = item!.DeepClone();
             copy["seenAt"] = now.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm'Z'");
-            list.Add(copy); changed = true;
+            list.Add(copy); addedNow.Add(copy); changed = true;
             if (!hud && !place && !luckPanel) added++;
         }
         while (list.Count > 600) list.RemoveAt(0);

@@ -146,6 +146,27 @@ public class HistoryTrackerTests
     }
 
     [Fact]
+    public void Keeps_identical_copies_seen_in_one_frame()
+    {
+        var grids = JsonNode.Parse(File.ReadAllText(Path.Combine(Fixtures.Repo(), "src", "test", "gridReads.json")))!["grids"]!.AsArray();
+        var items = JsonNode.Parse(Fixtures.Core.Call("readGrid", grids.First(f => f!["frame"]!.GetValue<string>() == "run2-f0057")!["lines"]!.ToJsonString(), "1080"))!.AsArray();
+        var backpack = items.First(i => i!["name"]!.GetValue<string>() == "Dark Heart Backpack")!;
+        // The same backpack on both sides of the crate: one sighting each, with the frame's counts in their keys.
+        var crate = backpack.DeepClone(); crate["key"] = crate["key"]!.GetValue<string>() + "|inventory:1,storage:1";
+        var mine = crate.DeepClone(); mine["area"] = "inventory"; mine["key"] = mine["key"]!.GetValue<string>().Replace("grid|storage|", "grid|inventory|");
+        var tracker = new HistoryTracker(Fixtures.Core);
+        var now = new DateTimeOffset(2026, 12, 1, 20, 30, 0, TimeSpan.Zero);
+        tracker.AddScreenItems(new JsonArray(crate, mine).ToJsonString(), now);
+        string[] Areas() => JsonNode.Parse(tracker.ItemsJson)!.AsArray().Where(i => i!["name"]!.GetValue<string>() == "Dark Heart Backpack")
+            .Select(i => i!["area"]!.GetValue<string>()).Order().ToArray();
+        Assert.Equal(["inventory", "storage"], Areas());
+        tracker.AddScreenItems(new JsonArray(crate.DeepClone(), mine.DeepClone()).ToJsonString(), now.AddMinutes(1)); // the same frame again
+        Assert.Equal(["inventory", "storage"], Areas());
+        tracker.AddScreenItems(new JsonArray(backpack.DeepClone()).ToJsonString(), now.AddMinutes(5)); // a later frame shows one: it replaces both
+        Assert.Equal(["storage"], Areas());
+    }
+
+    [Fact]
     public void Ignores_screens_that_are_not_Item_History()
     {
         var tracker = new HistoryTracker(Fixtures.Core);

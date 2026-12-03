@@ -40,7 +40,7 @@ export const APPLIED_LIMIT = 60;
 
 /** Whether the companion may apply this proposal without asking. */
 export function isConfident(p: CompanionProposal, arrival?: unknown): boolean {
-  if (p.status !== 'matched' || p.conditionDiffers || p.candidateIds.length > 1) return false;
+  if (p.status !== 'matched' || p.conditionDiffers || p.candidateIds.length > 1 || p.confirm) return false;
   switch (p.kind) {
     case 'remove':
     case 'grade':
