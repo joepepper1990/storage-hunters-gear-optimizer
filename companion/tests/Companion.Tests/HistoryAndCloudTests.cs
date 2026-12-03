@@ -109,6 +109,25 @@ public class HistoryTrackerTests
     }
 
     [Fact]
+    public void Keeps_only_the_latest_place_of_each_item_seen_in_a_grid()
+    {
+        var grids = JsonNode.Parse(File.ReadAllText(Path.Combine(Fixtures.Repo(), "src", "test", "gridReads.json")))!["grids"]!.AsArray();
+        string Read(string frame) => Fixtures.Core.Call("readGrid", grids.First(f => f!["frame"]!.GetValue<string>() == frame)!["lines"]!.ToJsonString(), "1080");
+        var tracker = new HistoryTracker(Fixtures.Core);
+        var now = new DateTimeOffset(2026, 12, 1, 20, 30, 0, TimeSpan.Zero);
+        // Where items are is not an item read for the phone: it is kept but not counted.
+        Assert.Equal(0, tracker.AddScreenItems(Read("run2-f0011"), now));
+        string Place() => JsonNode.Parse(tracker.ItemsJson)!.AsArray()
+            .Where(i => i!["identity"]?.GetValue<string>() == "seen|gavel trophy|chrome:123|diamond:34|hologram:124").Select(i => i!["area"]!.GetValue<string>()).Single();
+        Assert.Equal("storage", Place());
+        var count = JsonNode.Parse(tracker.ItemsJson)!.AsArray().Count;
+        tracker.AddScreenItems(Read("run2-f0011"), now.AddMinutes(1)); // the same screen again: nothing new
+        Assert.Equal(count, JsonNode.Parse(tracker.ItemsJson)!.AsArray().Count);
+        tracker.AddScreenItems(Read("run2-f0057"), now.AddMinutes(5)); // taken out of the crate
+        Assert.Equal("inventory", Place());
+    }
+
+    [Fact]
     public void Ignores_screens_that_are_not_Item_History()
     {
         var tracker = new HistoryTracker(Fixtures.Core);

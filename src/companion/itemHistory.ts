@@ -13,7 +13,8 @@
 
 export interface OcrLine { Text: string; X: number; Y: number; Width: number; Height: number }
 
-export type HistoryAction = 'Sold' | 'Returned' | 'Moved' | 'Listed' | 'Used' | 'Updated' | 'Handed in';
+/** 'Seen' marks an item seen in a grid or on the plot (not an Item History action). */
+export type HistoryAction = 'Sold' | 'Returned' | 'Moved' | 'Listed' | 'Used' | 'Updated' | 'Handed in' | 'Seen';
 
 export interface HistoryEntry {
   /** Identity of this action for de-duplication. */

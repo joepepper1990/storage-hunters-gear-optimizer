@@ -27,8 +27,8 @@ for utc, name, action, price in expected:
         problems.append(f'missing {utc} {name} {action} {price}')
 # Item labels and detail panels (whole-frame crops): accessories with stats, Gavels with stars.
 def items(name): return next((s['items'] for s in r.get('screens', []) if s['file'] == name), None)
-def gear(it): return [i['draft'] for i in it or [] if i['draft']['kind'] == 'gear']
-def gavel(it): return [i['draft'] for i in it or [] if i['draft']['kind'] == 'gavel']
+def gear(it): return [i['draft'] for i in it or [] if i.get('draft', {}).get('kind') == 'gear']
+def gavel(it): return [i['draft'] for i in it or [] if i.get('draft', {}).get('kind') == 'gavel']
 sash = gear(items('run2-f0359.png'))
 if not (len(sash) == 1 and sash[0]['baseName'] == 'Bullet Sash' and sash[0]['stats']['arrowReduction'] == 28 and sash[0]['conditionPct'] == 75):
     problems.append(f'Bullet Sash label: {sash}')
@@ -54,12 +54,20 @@ if not (len(won) == 1 and won[0]['lot'] == 'Plastic Crate' and won[0]['bid'] == 
 worn = [i for i in items('run1-f0098-totals.png') or [] if i['source'] == 'totals']
 if not (len(worn) == 1 and worn[0]['luck'] == 164 and worn[0]['arrowReduction'] == 112):
     problems.append(f'TOTAL BONUSES: {worn}')
-cert = [i['draft'] for i in items('run2-f0017.png') or [] if i['draft']['kind'] == 'certificate'] if items('run2-f0017.png') else []
+cert = [i['draft'] for i in items('run2-f0017.png') or [] if i.get('draft', {}).get('kind') == 'certificate'] if items('run2-f0017.png') else []
 if not (len(cert) == 1 and cert[0]['type'] == 'Wooden Certificate of Authenticity' and cert[0]['stars'] == 3 and cert[0]['conditionPct'] == 74):
     problems.append(f'certificate panel: {items("run2-f0017.png")}')
 hud = [i for i in items('run2-f0206-hud.png') or [] if i['source'] == 'hud']
 if not (len(hud) == 1 and hud[0].get('luck') == 1319 and hud[0].get('clock') == '12:44' and hud[0].get('event') == 'Rain'):
     problems.append(f'main screen (Luck total, clock, event): {items("run2-f0206-hud.png")}')
+# Where items are: Gavels on the crate side of a Storage Crate, and Gavels placed on the plot with their charms.
+crate = [i for i in items('run2-f0011-crate.png') or [] if i['source'] == 'grid' and i['name'] == 'Gavel Trophy']
+if not (any(i['area'] == 'storage' and i['boosts'] == [{'mutation': 'Hologram', 'boostPct': 124}, {'mutation': 'Chrome', 'boostPct': 123}, {'mutation': 'Diamond', 'boostPct': 34}]
+            and i['value'] == 87091.2 for i in crate) and crate and all(i['area'] == 'storage' for i in crate)):
+    problems.append(f'Storage Crate grid: {crate}')
+placed = sorted((tuple(f"{b['mutation']}+{b['boostPct']}" for b in i['boosts']), (i.get('charm') or {}).get('type')) for i in items('run2-f0037-placed.png') or [] if i['source'] == 'placed')
+if placed != [(('Rainbow+67',), 'Clover'), (('Secret+132', 'Corrupted+91'), 'Mosaic')]:
+    problems.append(f'placed Gavels: {items("run2-f0037-placed.png")}')
 
 print(f"{r.get('entryCount')} entries from {len(r.get('frames', []))} crops ({r.get('ocrLanguage')})")
 for p in problems: print('PROBLEM:', p)

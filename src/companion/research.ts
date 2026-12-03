@@ -8,6 +8,7 @@ import { plausibleRoll, type AuthResult } from './authResults';
 import { certificateType } from './historyChanges';
 import type { HistoryEntry, HistoryLog } from './itemHistory';
 import type { AuctionWon, HudContext, ScreenItem } from './screenReads';
+import type { SeenItem } from './gridReads';
 
 export interface ResearchRecord { key: string; kind: 'history' | 'item' | 'auth' | 'auction' | 'context'; observedAt: string; data: Record<string, unknown> }
 
@@ -20,14 +21,15 @@ function historyData(e: HistoryEntry): Record<string, unknown> {
   return { ...rest, arrival: ARRIVAL.test(e.detail) };
 }
 
-export function researchRecords(log: HistoryLog, items: Array<(ScreenItem | AuthResult | AuctionWon | HudContext | { source: 'totals' }) & { seenAt: string }>): ResearchRecord[] {
+export function researchRecords(log: HistoryLog, items: Array<(ScreenItem | AuthResult | AuctionWon | HudContext | SeenItem | { source: 'totals' }) & { seenAt: string }>): ResearchRecord[] {
   const out: ResearchRecord[] = [];
   const entries = Object.values(log.entries);
   for (const { entry, count } of entries)
     for (let n = 0; n < count; n++) out.push({ key: `h|${entry.key}#${n}`, kind: 'history', observedAt: iso(entry.utcMinute), data: historyData(entry) });
   const uses = entries.map(x => x.entry).filter(e => e.action === 'Used' && certificateType(e.name) && /Used to authenticate/i.test(e.detail));
   for (const item of items) {
-    if (item.source === 'totals') continue;
+    // The worn totals and where items are kept are inventory state, not research evidence.
+    if (item.source === 'totals' || item.source === 'grid' || item.source === 'placed') continue;
     // What the main screen showed: the Luck total, game clock and any event, for Luck and mutation studies.
     if (item.source === 'hud') {
       const { luck, clock, event } = item;

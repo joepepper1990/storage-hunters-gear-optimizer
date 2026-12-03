@@ -30,8 +30,8 @@ export interface GavelCharm {
 }
 
 /** Where an item is, from the companion's reading of Item History. Metadata only: never identity. */
-export type ItemLocation = 'inventory' | 'storage' | 'shelf' | 'lost-found';
-export const ITEM_LOCATIONS: ItemLocation[] = ['inventory', 'storage', 'shelf', 'lost-found'];
+export type ItemLocation = 'inventory' | 'storage' | 'shelf' | 'lost-found' | 'plot';
+export const ITEM_LOCATIONS: ItemLocation[] = ['inventory', 'storage', 'shelf', 'lost-found', 'plot'];
 
 export interface GavelTrophy {
   location?: ItemLocation;
