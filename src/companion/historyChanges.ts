@@ -95,8 +95,15 @@ const gearTags = (g: GearItem) => tagSet(splitMutation(g.mutation));
 const charmType = (name: string) => /^(Clover|Mosaic|Moon|Diamond|Magnifier|Star) Charm$/i.exec(name.trim())?.[1];
 const charmId = (c: GavelCharm, i: number) => `charm:${i}:${c.type}:${c.value}`;
 
+/**
+ * The stars an entry shows. Item History prints "N Star" on the same line as the condition, so a row
+ * whose condition was read without any star text is an ungraded item. A toast shows neither.
+ */
+const starsShown = (e: HistoryEntry) => e.stars ?? (e.source !== 'toast' && e.conditionPct !== undefined ? 0 : undefined);
+
 function fits(entry: HistoryEntry, stars: number | undefined, condition: number | undefined, checkStars: boolean): boolean {
-  if (checkStars && entry.stars !== undefined && stars !== undefined && entry.stars !== stars) return false;
+  const shown = starsShown(entry);
+  if (checkStars && shown !== undefined && stars !== undefined && shown !== stars) return false;
   if (entry.conditionPct !== undefined && condition !== undefined && entry.conditionPct !== condition) return false;
   return true;
 }
@@ -216,11 +223,13 @@ export function proposeChanges(data: AppData, entries: Array<{ entry: HistoryEnt
       continue;
     }
     // Same condition is the sure match. Otherwise the copies that fit by name, mutation and stars are
-    // offered for the owner to confirm, since condition wears down after it was recorded.
+    // offered for the owner to confirm, since condition wears down after it was recorded. Condition
+    // only goes up by washing (recorded from Item History), so a copy recorded lower is another item.
     let conditionDiffers = false;
     if (kind !== 'new-item' && e.conditionPct !== undefined && candidates.length) {
       const exact = candidates.filter(id => { const c = conditionOf(id); return c === undefined || c === e.conditionPct; });
-      if (exact.length) candidates = exact; else conditionDiffers = true;
+      if (exact.length) candidates = exact;
+      else { candidates = candidates.filter(id => conditionOf(id)! > e.conditionPct!); conditionDiffers = candidates.length > 0; }
     }
     // Already recorded at these stars (graded by hand): nothing to change.
     if (kind === 'grade' && target === 'gear' && candidates.length === 1 && data.gear.find(g => g.id === candidates[0])?.gradeStars === e.stars) continue;

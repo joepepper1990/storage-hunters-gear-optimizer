@@ -3,8 +3,8 @@ import { makeEmptyData, ZERO_STATS } from '../defaults';
 import { importJson } from '../data/storage';
 import type { AppData, GearItem } from '../types';
 import { historyKey, type HistoryEntry } from './itemHistory';
-import { addToInbox, proposeChanges, proposeScreenItems, resolveProposal, splitMutation } from './historyChanges';
-import { autoApply, isConfident, undoApplied } from './autoApply';
+import { addToInbox, proposeChanges, proposeScreenItems, resolveProposal, splitMutation, type CompanionProposal } from './historyChanges';
+import { autoApply, changedNothing, isConfident, tidyInbox, undoApplied } from './autoApply';
 import type { ScreenItem } from './screenReads';
 
 const NOW = '2026-12-02T09:00:00.000Z';
@@ -37,6 +37,18 @@ describe('matching records written by hand', () => {
     // The owner can still confirm it: it is one copy to choose.
     const inbox = addToInbox(d, [p]);
     expect(resolveProposal(inbox, p.id, 'confirm', NOW, 'rc').gear).toEqual([]);
+  });
+
+  it('rules out a copy recorded at lower condition, or graded when the row shows no stars', () => {
+    const d = inventory([gear('t', 'Tactical Vest', { gradeStars: 2, conditionPct: 65 }), gear('m', 'Military Stopwatch Wristband', { gradeStars: 3, conditionPct: 58 })]);
+    // Condition only rises by washing, so 88% sold is not the copy recorded at 65%.
+    expect(proposeChanges(d, one(entry({ name: 'Tactical Vest', conditionPct: 88, price: 1 })))[0].status).toBe('not-owned');
+    // Item History prints "N Star" beside the condition: none shown means ungraded, not the 3★ copy.
+    expect(proposeChanges(d, one(entry({ name: 'Military Stopwatch Wristband', conditionPct: 56, price: 2 })))[0].status).toBe('not-owned');
+    expect(proposeChanges(d, one(entry({ name: 'Military Stopwatch Wristband', conditionPct: 56, stars: 3, price: 3 })))[0])
+      .toMatchObject({ status: 'ambiguous', conditionDiffers: true, candidateIds: ['m'] });
+    // A toast shows neither stars nor condition, so it still matches the graded copy.
+    expect(proposeChanges(d, one(entry({ name: 'Military Stopwatch Wristband', source: 'toast', mutationsUnknown: true, price: 4 })))[0].candidateIds).toEqual(['m']);
   });
 
   it('prefers the copy with the same condition when there are several', () => {
@@ -148,5 +160,47 @@ describe('where items are', () => {
     const d = inventory([gear('a', 'Medic Backpack', { location: 'storage' })]);
     expect(importJson(JSON.stringify(d)).gear[0].location).toBe('storage');
     expect(importJson(JSON.stringify({ ...d, gear: [{ ...d.gear[0], location: 'moon' }] })).gear[0].location).toBeUndefined();
+  });
+});
+
+describe('clearing what never needed the owner', () => {
+  it('records a sale of a copy that was never recorded as done, with nothing to undo', () => {
+    const d = inventory([gear('a', 'Military Stopwatch Wristband', { mutation: 'Corrupted', gradeStars: 2, conditionPct: 69 })]);
+    const [p] = proposeChanges(d, one(entry({ name: 'Military Stopwatch Wristband', mutations: ['Gold'], conditionPct: 82, price: 72933 })));
+    expect(p.status).toBe('not-owned');
+    const next = autoApply(addToInbox(d, [p]), NOW);
+    expect(next.gear).toEqual(d.gear);
+    expect(next.companionInbox!.proposals).toEqual([]);
+    const [done] = next.companionInbox!.applied!;
+    expect(done.summary).toBe('[Gold] Military Stopwatch Wristband: sold for $72,933 (not in your records, so nothing changed).');
+    expect(changedNothing(done)).toBe(true);
+    expect(next.companionInbox!.resolved).toContain(p.id);
+  });
+
+  it('drops a waiting grade that is already recorded, keeps "new" notices, and settles after one pass', () => {
+    const d = inventory([gear('rc', 'Race Car Dominus', { mutation: 'None', gradeStars: 2, conditionPct: 91 }), gear('t', 'Tactical Vest', { gradeStars: 2, conditionPct: 65 })]);
+    const graded = entry({ name: 'Race Car Dominus', action: 'Returned', detail: 'Returned from grading', stars: 2, conditionPct: 71 });
+    const arrived = entry({ name: 'Tactical Vest', action: 'Returned', detail: 'Unloaded to inventory', conditionPct: 80 });
+    // Made by an older version, before a grade already recorded was skipped.
+    const stale: CompanionProposal = { id: `${graded.key}#0`, kind: 'grade', target: 'gear', status: 'not-owned', candidateIds: [], stars: 2, summary: 'old', entry: graded };
+    const [notice] = proposeChanges(d, one(arrived));
+    const before = addToInbox(d, [stale, notice]);
+    const tidied = tidyInbox(before);
+    expect(tidied.companionInbox!.proposals.map(p => p.kind)).toEqual(['new-item']);
+    expect(tidied.companionInbox!.resolved).toContain(stale.id);
+    expect(tidyInbox(tidied)).toBe(tidied);
+    expect(autoApply(tidied, NOW)).toBe(tidied);
+  });
+
+  it('upgrades a waiting sale when its copy is now recorded', () => {
+    const sold = entry({ name: 'Medic Backpack', conditionPct: 52, price: 6545.08 });
+    const empty = inventory([gear('x', 'Medic Backpack', { mutation: 'Gold', conditionPct: 81 })]);
+    const [p] = proposeChanges(empty, one(sold));
+    expect(p.status).toBe('not-owned');
+    const later = { ...addToInbox(empty, [p]) };
+    later.gear = [...later.gear, gear('b', 'Medic Backpack', { conditionPct: 52 })];
+    const tidied = tidyInbox(later);
+    expect(tidied.companionInbox!.proposals[0]).toMatchObject({ id: p.id, status: 'matched', candidateIds: ['b'] });
+    expect(autoApply(tidied, NOW).gear.map(g => g.id)).toEqual(['x']);
   });
 });

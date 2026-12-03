@@ -197,7 +197,9 @@ public class CloudTests
         Assert.Equal("Bearer access", fake.Requests.Last(r => r.Url.EndsWith("/functions/v1/ally-push")).Headers["Authorization"]);
 
         var inbox = JsonNode.Parse(data)!["companionInbox"]!;
-        Assert.True(inbox["proposals"]!.AsArray().Count > 5);
+        // Sales of copies never recorded are listed as done (nothing to change); the rest wait for the owner.
+        var waiting = inbox["proposals"]!.AsArray().Count; var done = inbox["applied"]?.AsArray().Count ?? 0;
+        Assert.True(waiting > 0 && waiting + done > 5, $"waiting {waiting}, done {done}");
         // Nothing in the inventory itself changed: the gear list is the one read from the cloud.
         Assert.Equal(JsonNode.Parse(Fixtures.Core.Normalise(Fixtures.Data))!["gear"]!.ToJsonString(), JsonNode.Parse(data)!["gear"]!.ToJsonString());
         // Delivering the same log again writes nothing.

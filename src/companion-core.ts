@@ -7,7 +7,7 @@ import { makeEmptyData } from './defaults';
 import { CERTIFICATE_CATALOGUE } from './authentication';
 import { mergeReading, readItemHistory, type HistoryLog, type OcrLine } from './companion/itemHistory';
 import { addToInbox, proposeAuthentications, proposeChanges, proposeScreenItems, screenItemKey } from './companion/historyChanges';
-import { autoApply } from './companion/autoApply';
+import { autoApply, tidyInbox } from './companion/autoApply';
 import { researchRecords } from './companion/research';
 import { readAuthResult, type AuthResult } from './companion/authResults';
 import { readDetailPanel, readItemLabels, readTooltips, readTotalBonuses, readAuctionWon, type AuctionWon, type ColouredLine, type ScreenItem, type WornTotals } from './companion/screenReads';
@@ -84,7 +84,7 @@ export const SHCore = {
       ? { ...d, companionInbox: { proposals: [], resolved: [], ...d.companionInbox, worn: { luck: worn.luck, arrowReduction: worn.arrowReduction, seenAt: worn.seenAt } } } : d;
     const inbox = addToInbox(withWorn, [...proposeChanges(d, entries, resolved), ...proposeAuthentications(d, entries, results, resolved), ...proposeScreenItems(d, items)]);
     // Sure changes are made now (each with an Undo on the phone); the rest wait for the owner.
-    return JSON.stringify(autoApply(inbox, now ?? new Date().toISOString(), entries));
+    return JSON.stringify(autoApply(tidyInbox(inbox), now ?? new Date().toISOString(), entries));
   },
   /** Research evidence from the log and items seen (see src/companion/research.ts), each with a stable key. */
   researchRecords: (logJson: string, itemsJson: string): string =>

@@ -229,5 +229,7 @@ input[type=range]::-moz-range-track{height:5px;background:var(--line);border-rad
 .inboxItem p{margin:0}
 .inboxChoice{display:grid;gap:6px;border:0;padding:0;margin:0}
 .inboxChoice label{display:flex;gap:8px;align-items:center}
-.toggleRow{display:flex;gap:8px;align-items:flex-start;margin:4px 0 10px}
+.toggleRow{display:flex;gap:10px;align-items:flex-start;margin:4px 0 10px}
+.toggleRow input{flex:none;margin-top:3px}
+.toggleRow small{display:block;margin-top:2px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

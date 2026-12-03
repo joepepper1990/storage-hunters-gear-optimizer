@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { resolveProposal, type CompanionProposal } from '../companion/historyChanges';
-import { undoApplied } from '../companion/autoApply';
+import { changedNothing, undoApplied } from '../companion/autoApply';
 import { applyDraft } from '../data/screenshotImport';
 import { useGearAnalysis } from '../hooks/useAnalysis';
 import type { AppData } from '../types';
@@ -65,7 +65,7 @@ function AutoApplyToggle({ data, setData }: { data: AppData; setData: SetData })
   const on = data.companionInbox?.autoApply !== false;
   const set = (value: boolean) => setData({ ...data, companionInbox: { proposals: [], resolved: [], ...data.companionInbox, autoApply: value } });
   return <label className="toggleRow"><input type="checkbox" checked={on} onChange={e => set(e.target.checked)} />
-    {' '}Apply sure changes automatically <span className="muted">(an exact match, or an item read in full; each can be undone)</span></label>;
+    <span>Apply sure changes automatically <small className="muted">An exact match, or an item read in full. Each can be undone.</small></span></label>;
 }
 
 /** Changes the companion made by itself, newest first, each with Undo. */
@@ -84,7 +84,7 @@ function DoneList({ data, setData }: { data: AppData; setData: SetData }) {
         <p>{a.summary}</p>
         {a.kind === 'item' && verdictFor(a.undo.collections.gear?.added[0]) && <p className="note verdict">{verdictFor(a.undo.collections.gear?.added[0])}</p>}
         <p className="muted">{new Date(a.at).toLocaleString()}</p>
-        <div className="buttonGrid"><button className="secondary" onClick={() => setData(undoApplied(data, a.id))}>Undo</button></div>
+        {!changedNothing(a) && <div className="buttonGrid"><button className="secondary" onClick={() => setData(undoApplied(data, a.id))}>Undo</button></div>}
       </li>)}
     </ul>
   </>;

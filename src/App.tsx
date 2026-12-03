@@ -20,6 +20,7 @@ import { generateTrophyName } from './naming';
 import type { AppData } from './types';
 import { dateStamp, downloadText } from './ui';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { autoApply, tidyInbox } from './companion/autoApply';
 
 export type Tab = 'Home' | 'Equipment' | 'Certificates' | 'Settings';
 export const TABS: Array<{ tab: Exclude<Tab, 'Settings'>; label: string; icon: string }> = [
@@ -54,6 +55,15 @@ export default function App() {
   const adopted = useRef<AppData | null>(null);
   const edit = (next: AppData) => { dirty.current = true; setData(next); };
   latest.current = data;
+
+  // Waiting Ally changes are re-checked against the inventory as it is now, and sure ones applied, so
+  // the phone clears stale items without waiting for the Ally. Both steps return the same data when
+  // there is nothing to do, so this settles after one pass.
+  useEffect(() => {
+    if (!data?.companionInbox?.proposals.length) return;
+    const tidied = autoApply(tidyInbox(data), new Date().toISOString());
+    if (tidied !== data) edit(tidied);
+  }, [data]);
 
   useEffect(() => { loadData().then(setData).catch(error => setLoadError(error instanceof Error ? error.message : String(error))); }, []);
 
