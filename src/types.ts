@@ -274,6 +274,17 @@ export interface CertificateTarget {
   reasons: string[];
 }
 
+/** A research finding in use: a star's value from regrades, or certificate ranges widened to what was seen. */
+export interface ApprovedFinding {
+  id: string;
+  approvedAt: string;
+  /** Observations behind it when approved. */
+  samples: number;
+  perStar?: number;
+  /** Catalogue rows widened, with their range before, so Stop using can put it back. */
+  rows?: Array<{ id: string; min: number; max: number; before: { min?: number; max?: number } }>;
+}
+
 export interface OwnedCertificate {
   id: string;
   type: 'Wooden Certificate of Authenticity' | 'Ripped Certificate of Authenticity' | 'Premium Certificate of Authenticity' | 'Limited Certificate of Authenticity' | 'Certificate of Clownticity';
@@ -300,6 +311,8 @@ export interface AppData {
   looseCharms?: GavelCharm[];
   /** Stat change seen when an item was regraded, used to work out what a star is worth. */
   gradeObservations: GradeObservation[];
+  /** Research findings the owner chose to use (Settings → Research). Each can be stopped, which puts back what it changed. */
+  approvedFindings?: ApprovedFinding[];
   /**
    * Changes the Ally companion found: `proposals` wait for the owner on the phone, `applied` were
    * made automatically (each can be undone). `autoApply` false turns automatic changes off.

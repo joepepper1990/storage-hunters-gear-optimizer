@@ -5,6 +5,7 @@ import { applyDraft } from '../data/screenshotImport';
 import { useGearAnalysis, useTargetCertificate } from '../hooks/useAnalysis';
 import { chanceText } from '../screens/Certificates';
 import { gradePotential, perStarValue } from '../engine/potential';
+import { approvedPerStar } from '../engine/approvals';
 import type { AppData } from '../types';
 import { itemTitle, type SetData } from '../ui';
 
@@ -52,7 +53,7 @@ function NewItemVerdict({ data, p }: { data: AppData; p: CompanionProposal }) {
 function Verdict({ data, id, it }: { data: AppData; id: string; it: { verdict: string; reason: string } }) {
   const grade = useMemo(() => {
     if (it.verdict === 'EQUIP') return undefined;
-    const k = perStarValue(data.gradeObservations);
+    const k = perStarValue(data.gradeObservations, approvedPerStar(data));
     const stars = gradePotential(data.gear, data.settings, id, k.perStar);
     return stars === undefined ? undefined : { stars, from: k.from };
   }, [data, id, it.verdict]);

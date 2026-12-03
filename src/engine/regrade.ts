@@ -46,7 +46,7 @@ const ADVICE: Record<number, RegradeAdvice> = { 0: 'grade', 1: 'regrade', 2: 'ga
  * help), then 1★ (a regrade can only keep or raise it), then 2★ (equal chance of 1★ or 3★).
  * Within each, Main Auction pieces come before specialist ones, in the user's priority order.
  */
-export function regradeSuggestions(loadouts: GearLoadoutCollection, settings: AlgorithmSettings, observations: GradeObservation[]): {
+export function regradeSuggestions(loadouts: GearLoadoutCollection, settings: AlgorithmSettings, observations: GradeObservation[], approvedPerStar?: number): {
   suggestions: RegradeSuggestion[]; unrecorded: GearItem[]; starValue?: { perStar: number; count: number };
 } {
   const specialistKey = { 'Drink Prep': 'drink', Grading: 'grading', 'Shop / Idle': 'shop' } as const;
@@ -62,7 +62,8 @@ export function regradeSuggestions(loadouts: GearLoadoutCollection, settings: Al
       sets.set(item.id, entry);
     }
   });
-  const starValue = estimateStarValue(observations);
+  // A star value the owner chose to use (Settings → Research) replaces the live estimate.
+  const starValue = approvedPerStar !== undefined ? { perStar: approvedPerStar, count: estimateStarValue(observations)?.count ?? 0 } : estimateStarValue(observations);
   const entries = [...sets.values()];
   const suggestions = entries
     .filter(e => e.item.gradeStars !== undefined && e.item.gradeStars < 3)
