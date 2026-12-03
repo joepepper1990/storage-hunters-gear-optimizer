@@ -258,7 +258,7 @@ export function proposeChanges(data: AppData, entries: Array<{ entry: HistoryEnt
 export function applyProposal(data: AppData, p: CompanionProposal, now: string, chosenId?: string, makeId: () => string = () => crypto.randomUUID()): AppData {
   if (p.kind === 'new-item') return data; // details come from reading the item's panel
   if (p.kind === 'authenticate') return applyAuthentication(data, p, now, chosenId, makeId);
-  if (p.target === 'certificate') {
+  if (p.target === 'certificate' && p.kind !== 'item') {
     const id = chosenId ?? (p.status === 'matched' ? p.candidateIds[0] : undefined);
     if (!id || !p.candidateIds.includes(id) || !data.ownedCertificates.some(c => c.id === id && c.quantity > 0)) return data;
     return { ...data, ownedCertificates: data.ownedCertificates.map(c => c.id === id ? { ...c, quantity: c.quantity - 1 } : c) };
@@ -308,6 +308,7 @@ export function screenItemKey(item: ScreenItem): string {
   if (d.kind === 'gear' && item.source === 'tooltip') return `item|tooltip|${d.baseName.toLowerCase()}|${Object.values(d.stats).join(',')}|${d.authentication.effect}:${d.authentication.value}`;
   if (d.kind === 'gear') return `item|gear|${d.baseName.toLowerCase()}|${d.mutation}|${d.conditionPct ?? ''}|${Object.values(d.stats).join(',')}|${d.authentication.effect}:${d.authentication.value}`;
   if (d.kind === 'gavel') return `item|gavel|${d.modifiers.map(m => `${m.mutation}:${m.boostPct}`).sort().join(',')}|${d.conditionPct ?? ''}|${d.stars}`;
+  if (d.kind === 'certificate') return `item|certificate|${d.type}|${d.mutation ?? ''}|${d.stars}|${d.conditionPct ?? ''}|${item.value ?? ''}`;
   return `item|other|${JSON.stringify(d)}`;
 }
 
@@ -321,6 +322,7 @@ export function proposeScreenItems(data: AppData, items: Array<ScreenItem & { se
   const slots = knownSlots(data), names = data.gear.map(g => g.baseName);
   for (const item of items) {
     let d = item.draft;
+    if (d?.kind === 'certificate' && item.source === 'panel') { const c = proposeCertificate(data, item); if (c) out.push(c); continue; }
     if (!d || (d.kind !== 'gear' && d.kind !== 'gavel')) continue;
     const id = screenItemKey(item);
     if (item.source === 'tooltip') { const r = proposeStatRefresh(data, item, names); if (r) out.push(r); continue; }
@@ -353,6 +355,24 @@ export function proposeScreenItems(data: AppData, items: Array<ScreenItem & { se
       summary: `${line}. This looks like a ${match.name} you already have (${match.changes.join('; ')}). Is it another copy, or has yours changed?` });
   }
   return out;
+}
+
+/**
+ * A certificate's detail panel. Certificates are recorded as stacks, so seeing one again cannot
+ * tell a new copy from a known one: only a type and grade with no recorded stack at all is added.
+ */
+function proposeCertificate(data: AppData, item: ScreenItem & { seenAt: string }): CompanionProposal | undefined {
+  const d = item.draft;
+  if (d.kind !== 'certificate') return undefined;
+  const known = data.ownedCertificates.some(c => c.type === d.type && (c.gradeStars ?? 0) === d.stars && c.quantity > 0 && (c.mutation ?? undefined) === (d.mutation ?? undefined));
+  if (known) return undefined;
+  const id = screenItemKey(item);
+  const name = `${certName(d.type)}${d.mutation ? ` [${d.mutation}]` : ''}`;
+  const facts = [`${d.stars}★`, d.conditionPct !== undefined ? `${d.conditionPct}% condition` : undefined].filter(Boolean).join(', ');
+  const entry: HistoryEntry = { key: id, utcMinute: item.seenAt, name: d.type, mutations: d.mutation ? d.mutation.split(' + ') : [], ...(d.stars ? { stars: d.stars } : {}),
+    action: 'Updated', detail: 'Seen in your inventory', issues: [], source: 'history', ...(d.conditionPct !== undefined ? { conditionPct: d.conditionPct } : {}) };
+  return { id, kind: 'item', target: 'certificate', status: 'matched', candidateIds: [], entry, draft: d,
+    summary: `New: ${name[0].toUpperCase()}${name.slice(1)} (${facts}). Add it to your certificates?` };
 }
 
 const STAT_KEYS = ['luck', 'energy', 'tip', 'walk', 'vehicle', 'recovery', 'zone', 'arrowReduction', 'npc'] as const;
@@ -406,6 +426,7 @@ function applyAuthentication(data: AppData, p: CompanionProposal, now: string, c
  */
 function applyItem(data: AppData, p: CompanionProposal, now: string, chosenId: string | undefined, makeId: () => string): AppData {
   let draft = p.draft;
+  if (draft?.kind === 'certificate') return p.status === 'matched' ? applyDraft(data, draft, now, makeId()) : data;
   if (!draft || (draft.kind !== 'gear' && draft.kind !== 'gavel')) return data;
   if (p.refresh) {
     const stats = draft.kind === 'gear' ? draft.stats : undefined;

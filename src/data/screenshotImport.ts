@@ -146,7 +146,7 @@ export function applyDraft(data: AppData, draft: ImportDraft, now = new Date().t
     if (match.status === 'update') return { ...data, trophies: data.trophies.map(t => t.id === match.id ? { ...t, ...fields, conditionPct: fields.conditionPct ?? t.conditionPct } : t) };
     return { ...data, trophies: [...data.trophies, { id, ...fields, favourite: false, createdAt: now }] };
   }
-  if (draft.kind === 'certificate') return addCertificateBatch(data, { type: draft.type, quantity: 1, gradeStars: draft.stars, mutation: draft.mutation });
+  if (draft.kind === 'certificate') return addCertificateBatch(data, { type: draft.type, quantity: 1, gradeStars: draft.stars, mutation: draft.mutation }, id);
   return data;
 }
 

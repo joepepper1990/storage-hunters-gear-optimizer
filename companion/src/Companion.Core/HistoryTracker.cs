@@ -70,7 +70,7 @@ public sealed class HistoryTracker
         var log = JsonNode.Parse(LogJson)!;
         var list = log["screenItems"]?.AsArray() ?? new JsonArray();
         var keys = list.Select(i => i!["key"]!.GetValue<string>()).ToHashSet();
-        var added = 0;
+        var added = 0; var changed = false;
         foreach (var item in JsonNode.Parse(itemsJson)!.AsArray())
         {
             var key = item?["key"]?.GetValue<string>();
@@ -82,13 +82,21 @@ public sealed class HistoryTracker
                 foreach (var old in list.Where(i => i!["source"]?.GetValue<string>() == "totals").ToList()) list.Remove(old);
                 keys.Remove(key);
             }
+            // The main screen's context: kept only when the Luck total or the event changes, and not counted as an item read.
+            var hud = item?["source"]?.GetValue<string>() == "hud";
+            if (hud)
+            {
+                var last = list.LastOrDefault(i => i!["source"]?.GetValue<string>() == "hud");
+                if (last is not null && last["luck"]?.ToJsonString() == item!["luck"]?.ToJsonString() && last["event"]?.ToJsonString() == item!["event"]?.ToJsonString()) continue;
+            }
             if (key is null || !keys.Add(key)) continue;
             var copy = item!.DeepClone();
             copy["seenAt"] = now.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm'Z'");
-            list.Add(copy); added++;
+            list.Add(copy); changed = true;
+            if (!hud) added++;
         }
         while (list.Count > 300) list.RemoveAt(0);
-        if (added == 0) return 0;
+        if (!changed) return 0;
         if (list.Parent is null) log["screenItems"] = list;
         LogJson = log.ToJsonString(); Save();
         return added;

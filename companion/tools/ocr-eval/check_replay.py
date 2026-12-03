@@ -54,7 +54,12 @@ if not (len(won) == 1 and won[0]['lot'] == 'Plastic Crate' and won[0]['bid'] == 
 worn = [i for i in items('run1-f0098-totals.png') or [] if i['source'] == 'totals']
 if not (len(worn) == 1 and worn[0]['luck'] == 164 and worn[0]['arrowReduction'] == 112):
     problems.append(f'TOTAL BONUSES: {worn}')
-if items('run2-f0017.png') != []: problems.append(f'certificate panel must not be proposed: {items("run2-f0017.png")}')
+cert = [i['draft'] for i in items('run2-f0017.png') or [] if i['draft']['kind'] == 'certificate'] if items('run2-f0017.png') else []
+if not (len(cert) == 1 and cert[0]['type'] == 'Wooden Certificate of Authenticity' and cert[0]['stars'] == 3 and cert[0]['conditionPct'] == 74):
+    problems.append(f'certificate panel: {items("run2-f0017.png")}')
+hud = [i for i in items('run2-f0206-hud.png') or [] if i['source'] == 'hud']
+if not (len(hud) == 1 and hud[0].get('luck') == 1319 and hud[0].get('clock') == '12:44' and hud[0].get('event') == 'Rain'):
+    problems.append(f'main screen (Luck total, clock, event): {items("run2-f0206-hud.png")}')
 
 print(f"{r.get('entryCount')} entries from {len(r.get('frames', []))} crops ({r.get('ocrLanguage')})")
 for p in problems: print('PROBLEM:', p)

@@ -5,7 +5,7 @@ interface Counts { kind: string; observations: number; first_at: string; last_at
 interface Mutation { mutation: string; seen: number; on_arrival: number }
 interface Auth { certificate: string | null; effect: string; rolls: number; average: number; lowest: number; highest: number }
 
-const KIND: Record<string, string> = { history: 'item actions', item: 'items read in full', auth: 'authentication results', auction: 'auctions won' };
+const KIND: Record<string, string> = { history: 'item actions', item: 'items read in full', auth: 'authentication results', auction: 'auctions won', context: 'Luck and event readings' };
 
 /**
  * What the Ally has recorded for the research studies, as plain counts. These are observations,
