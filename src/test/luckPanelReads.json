@@ -1,0 +1,363 @@
+{
+ "source": "Windows OCR at 1x on whole frames from probe run 1 (the Luck panel region only: X 600-1300, Y 200-960)",
+ "frames": [
+  {
+   "frame": "run1-f0266",
+   "lines": [
+    {
+     "Text": "x",
+     "X": 1227,
+     "Y": 231,
+     "Width": 21,
+     "Height": 22
+    },
+    {
+     "Text": "Luck",
+     "X": 722,
+     "Y": 227,
+     "Width": 95,
+     "Height": 29
+    },
+    {
+     "Text": "* 1234%",
+     "X": 801,
+     "Y": 359,
+     "Width": 318,
+     "Height": 74
+    },
+    {
+     "Text": "Overall Luck",
+     "X": 866,
+     "Y": 461,
+     "Width": 189,
+     "Height": 22
+    },
+    {
+     "Text": "@ 39",
+     "X": 1071,
+     "Y": 540,
+     "Width": 84,
+     "Height": 33
+    },
+    {
+     "Text": "Lasts 10 minutes",
+     "X": 849,
+     "Y": 632,
+     "Width": 224,
+     "Height": 21
+    },
+    {
+     "Text": "Luck Sources",
+     "X": 665,
+     "Y": 714,
+     "Width": 128,
+     "Height": 14
+    },
+    {
+     "Text": "Collection Book",
+     "X": 688,
+     "Y": 774,
+     "Width": 197,
+     "Height": 19
+    },
+    {
+     "Text": "Net Worth",
+     "X": 689,
+     "Y": 846,
+     "Width": 120,
+     "Height": 16
+    },
+    {
+     "Text": "Next:",
+     "X": 827,
+     "Y": 879,
+     "Width": 40,
+     "Height": 12
+    },
+    {
+     "Text": "Friends",
+     "X": 689,
+     "Y": 942,
+     "Width": 91,
+     "Height": 19
+    },
+    {
+     "Text": "+454%",
+     "X": 1147,
+     "Y": 776,
+     "Width": 86,
+     "Height": 18
+    },
+    {
+     "Text": "+345%",
+     "X": 1149,
+     "Y": 860,
+     "Width": 84,
+     "Height": 18
+    }
+   ]
+  },
+  {
+   "frame": "run1-f0267",
+   "lines": [
+    {
+     "Text": "Luck",
+     "X": 722,
+     "Y": 227,
+     "Width": 95,
+     "Height": 29
+    },
+    {
+     "Text": "Luck Sources",
+     "X": 665,
+     "Y": 356,
+     "Width": 128,
+     "Height": 14
+    },
+    {
+     "Text": "Collection Book",
+     "X": 688,
+     "Y": 417,
+     "Width": 197,
+     "Height": 19
+    },
+    {
+     "Text": "Net Worth",
+     "X": 689,
+     "Y": 489,
+     "Width": 120,
+     "Height": 16
+    },
+    {
+     "Text": "Next:",
+     "X": 827,
+     "Y": 522,
+     "Width": 40,
+     "Height": 12
+    },
+    {
+     "Text": "Friends",
+     "X": 689,
+     "Y": 584,
+     "Width": 91,
+     "Height": 19
+    },
+    {
+     "Text": "Accessories",
+     "X": 687,
+     "Y": 668,
+     "Width": 148,
+     "Height": 19
+    },
+    {
+     "Text": "Golden Hour",
+     "X": 688,
+     "Y": 753,
+     "Width": 155,
+     "Height": 18
+    },
+    {
+     "Text": "Museum",
+     "X": 689,
+     "Y": 838,
+     "Width": 105,
+     "Height": 17
+    },
+    {
+     "Text": "Club",
+     "X": 688,
+     "Y": 920,
+     "Width": 55,
+     "Height": 18
+    },
+    {
+     "Text": "x",
+     "X": 1227,
+     "Y": 231,
+     "Width": 21,
+     "Height": 22
+    },
+    {
+     "Text": "+454%",
+     "X": 1147,
+     "Y": 419,
+     "Width": 86,
+     "Height": 18
+    },
+    {
+     "Text": "+345%",
+     "X": 1149,
+     "Y": 502,
+     "Width": 84,
+     "Height": 18
+    },
+    {
+     "Text": "+0%",
+     "X": 1180,
+     "Y": 586,
+     "Width": 53,
+     "Height": 18
+    },
+    {
+     "Text": "+164%",
+     "X": 1154,
+     "Y": 670,
+     "Width": 79,
+     "Height": 18
+    },
+    {
+     "Text": "+20.3%",
+     "X": 1143,
+     "Y": 754,
+     "Width": 90,
+     "Height": 18
+    },
+    {
+     "Text": "+44%",
+     "X": 1162,
+     "Y": 838,
+     "Width": 71,
+     "Height": 18
+    },
+    {
+     "Text": "+0%",
+     "X": 1180,
+     "Y": 921,
+     "Width": 53,
+     "Height": 18
+    }
+   ]
+  },
+  {
+   "frame": "run1-f0083",
+   "lines": [
+    {
+     "Text": "WRIST",
+     "X": 839,
+     "Y": 687,
+     "Width": 67,
+     "Height": 15
+    },
+    {
+     "Text": "ACCESSORIES • LOADOUT 1",
+     "X": 988,
+     "Y": 235,
+     "Width": 508,
+     "Height": 26
+    },
+    {
+     "Text": "HEAD",
+     "X": 649,
+     "Y": 331,
+     "Width": 59,
+     "Height": 15
+    },
+    {
+     "Text": "Head",
+     "X": 1044,
+     "Y": 296,
+     "Width": 67,
+     "Height": 20
+    },
+    {
+     "Text": "EQUIPPED",
+     "X": 1136,
+     "Y": 418,
+     "Width": 57,
+     "Height": 10
+    },
+    {
+     "Text": "Spec Ops Dominus",
+     "X": 1016,
+     "Y": 505,
+     "Width": 172,
+     "Height": 18
+    },
+    {
+     "Text": "$965,120",
+     "X": 1068,
+     "Y": 543,
+     "Width": 68,
+     "Height": 16
+    },
+    {
+     "Text": "Cow Dominus",
+     "X": 1011,
+     "Y": 717,
+     "Width": 180,
+     "Height": 19
+    },
+    {
+     "Text": "$73,800",
+     "X": 1070,
+     "Y": 757,
+     "Width": 64,
+     "Height": 16
+    },
+    {
+     "Text": "Back",
+     "X": 1213,
+     "Y": 296,
+     "Width": 64,
+     "Height": 20
+    },
+    {
+     "Text": "[Silver]",
+     "X": 1291,
+     "Y": 495,
+     "Width": 48,
+     "Height": 15
+    },
+    {
+     "Text": "Bear Cap",
+     "X": 1266,
+     "Y": 515,
+     "Width": 99,
+     "Height": 20
+    },
+    {
+     "Text": "$23,328",
+     "X": 1286,
+     "Y": 549,
+     "Width": 59,
+     "Height": 17
+    },
+    {
+     "Text": "Duck Valk",
+     "X": 1247,
+     "Y": 716,
+     "Width": 140,
+     "Height": 21
+    },
+    {
+     "Text": "$29520",
+     "X": 1285,
+     "Y": 757,
+     "Width": 61,
+     "Height": 16
+    },
+    {
+     "Text": "LOAC",
+     "X": 866,
+     "Y": 837,
+     "Width": 51,
+     "Height": 13
+    },
+    {
+     "Text": "a 100",
+     "X": 608,
+     "Y": 857,
+     "Width": 75,
+     "Height": 18
+    },
+    {
+     "Text": "a 200",
+     "X": 746,
+     "Y": 857,
+     "Width": 79,
+     "Height": 18
+    }
+   ]
+  }
+ ]
+}

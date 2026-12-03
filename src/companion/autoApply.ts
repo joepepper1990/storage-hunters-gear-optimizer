@@ -152,7 +152,7 @@ export const changedNothing = (a: AppliedChange) => !Object.keys(a.undo.collecti
 function doneSummary(p: CompanionProposal): string {
   // The summary without its closing question ("Remove it from your inventory?", "Update its stars? Open…").
   const s = p.summary.replace(/\s*[^.?]*\?.*$/, '').trim();
-  if (p.kind === 'move') return p.summary;
+  if (p.kind === 'move' || (p.kind === 'item' && p.existingId && !p.refresh && p.status === 'matched')) return p.summary;
   if (unrecordedRemoval(p)) return `${s.replace(/\.$/, '')} (not in your records, so nothing changed).`;
   const what = p.kind === 'remove' ? 'Removed' : p.kind === 'grade' ? 'Stars updated' : p.kind === 'authenticate' ? 'Authentication recorded'
     : p.refresh ? 'Stats updated' : 'Added';

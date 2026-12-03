@@ -1,4 +1,4 @@
-import type { Authentication, GearStats, OwnedCertificate, Slot, TrophyModifier } from '../types';
+import type { Authentication, GavelCharm, GearStats, OwnedCertificate, Slot, TrophyModifier } from '../types';
 export { AUTH_EFFECTS } from './parser';
 import { bestAuthEffect, bestStatMatch, extractPercentage, inferSlotFromName, LIMITED_EFFECTS, PREMIUM_EFFECTS } from './parser';
 
@@ -18,7 +18,9 @@ export type PanelScan =
   | (Common & { kind: 'gear'; baseName: string; mutation: string; slot?: Slot; stats: GearStats; authentication: Authentication;
       /** Focused changes the shown stats, so its base stats must be checked by hand before saving. */
       baseConfirmed?: boolean })
-  | (Common & { kind: 'gavel'; modifiers: TrophyModifier[] })
+  | (Common & { kind: 'gavel'; modifiers: TrophyModifier[];
+      /** The charm the panel's charm text names, when it shows one (the companion reads it beside the panel). */
+      charm?: GavelCharm })
   | (Common & { kind: 'certificate'; type: OwnedCertificate['type']; mutation?: string })
   | (Common & { kind: 'unknown' });
 

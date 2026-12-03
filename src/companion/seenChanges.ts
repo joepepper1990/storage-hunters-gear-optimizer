@@ -13,7 +13,7 @@
  *
  * Only the latest sighting of each item counts, so an item taken out of the crate is not put back.
  */
-import type { AppData, GavelCharm, GavelTrophy, GearItem, ItemLocation, TrophyModifier } from '../types';
+import type { AppData, GavelCharm, GavelTrophy, GearItem, ItemLocation, Slot, TrophyModifier } from '../types';
 import { splitMutation, type CompanionProposal } from './historyChanges';
 import type { SeenItem } from './gridReads';
 import type { HistoryEntry } from './itemHistory';
@@ -42,6 +42,35 @@ function entryFor(item: SeenItem & { seenAt: string }): HistoryEntry {
 
 const sameCharm = (a: GavelCharm | undefined, b: GavelCharm | undefined) => a?.type === b?.type && a?.value === b?.value;
 const charmWords = (c: GavelCharm) => `${c.type} Charm${c.value ? ` +${c.value}%` : ''}`;
+
+/** Recorded accessories a grid cell could be: by name, then tags, with the shown value picking between identical-looking copies. */
+function gearFits(data: AppData, item: Pick<SeenItem, 'name' | 'tags' | 'value'>): { sameName: GearItem[]; fits: GearItem[] } {
+  const sameName = data.gear.filter((g: GearItem) => lower(g.baseName) === lower(item.name));
+  let fits = sameName.filter(g => tagSet(splitMutation(g.mutation)) === tagSet(item.tags));
+  if (fits.length > 1 && item.value !== undefined) {
+    const byValue = fits.filter(g => g.displayedValue !== undefined && Math.abs(g.displayedValue - item.value!) < 0.01);
+    if (byValue.length === 1) fits = byValue;
+  }
+  return { sameName, fits };
+}
+
+export type WornPieces = Partial<Record<Slot, { id: string; seenAt: string }>>;
+
+/**
+ * Which recorded piece is worn in each slot, from the EQUIPPED badge on the Accessories tab: the
+ * latest badge seen for a slot wins. A badged cell that fits several recorded copies (or none) says nothing.
+ */
+export function wornPieces(data: AppData, items: Array<SeenItem & { seenAt: string }>): WornPieces {
+  const names = [...new Set(data.gear.map(g => g.baseName))];
+  const out: WornPieces = { ...(data.companionInbox?.wornPieces ?? {}) };
+  for (const item of items.filter(i => i.source === 'grid' && i.worn).sort((a, b) => a.seenAt.localeCompare(b.seenAt))) {
+    const { fits } = gearFits(data, { ...item, name: snapName(item.name, names) });
+    if (fits.length !== 1) continue;
+    const g = fits[0], before = out[g.slot];
+    if (!before || before.seenAt <= item.seenAt) out[g.slot] = { id: g.id, seenAt: item.seenAt };
+  }
+  return out;
+}
 
 export function proposeSeen(data: AppData, items: Array<SeenItem & { seenAt: string }>, resolved: ReadonlySet<string> = new Set()): CompanionProposal[] {
   const names = [...new Set(data.gear.map(g => g.baseName))];
@@ -83,12 +112,7 @@ export function proposeSeen(data: AppData, items: Array<SeenItem & { seenAt: str
         candidateIds: [t.id], location: item.area, ...(newCharm ? { newCharm } : {}), summary: `${t.name}: ${what}.`, entry, seen });
       continue;
     }
-    const sameName = data.gear.filter((g: GearItem) => lower(g.baseName) === lower(item.name));
-    let fits = sameName.filter(g => tagSet(splitMutation(g.mutation)) === tagSet(item.tags));
-    if (fits.length > 1 && item.value !== undefined) {
-      const byValue = fits.filter(g => g.displayedValue !== undefined && Math.abs(g.displayedValue - item.value!) < 0.01);
-      if (byValue.length === 1) fits = byValue;
-    }
+    const { sameName, fits } = gearFits(data, item);
     if (!fits.length) { if (item.tags.length || !sameName.length) notice('gear'); continue; }
     if (fits.length > 1 || (fits[0].location ?? 'inventory') === item.area) continue;
     const g = fits[0];

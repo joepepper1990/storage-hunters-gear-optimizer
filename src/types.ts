@@ -25,7 +25,7 @@ export interface TrophyModifier {
 }
 
 export interface GavelCharm {
-  type: 'Clover' | 'Mosaic' | 'Moon' | 'Diamond' | 'Magnifier' | 'Star';
+  type: 'Clover' | 'Mosaic' | 'Moon' | 'Diamond' | 'Magnifier' | 'Star' | 'Stopwatch';
   value: number;
 }
 
@@ -306,7 +306,9 @@ export interface AppData {
    */
   companionInbox?: { proposals: CompanionProposal[]; resolved: string[]; applied?: AppliedChange[]; autoApply?: boolean;
     /** The worn set's totals, as last read from the game's TOTAL BONUSES box. */
-    worn?: { luck: number; arrowReduction: number; seenAt: string } };
+    worn?: { luck: number; arrowReduction: number; seenAt: string };
+    /** The piece worn in each slot, from the EQUIPPED badge on the Accessories tab (record id and when it was seen). */
+    wornPieces?: Partial<Record<Slot, { id: string; seenAt: string }>> };
 }
 
 export interface GradeObservation {

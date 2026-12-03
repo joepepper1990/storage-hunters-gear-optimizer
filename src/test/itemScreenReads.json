@@ -1,5 +1,5 @@
 {
-"source": "Windows OCR lines from probe runs 1-2 on the ROG Ally around item labels (auction pickups, placed items) and inventory detail panels; line colours and star counts measured from the frames; player names removed.",
+"source": "Windows OCR lines from probe runs 1-2 on the ROG Ally around item labels (auction pickups, placed items) and inventory detail panels (with a Gavel's charm text beside its panel); line colours and star counts measured from the frames; player names removed.",
 "labels": [
 {
 "frame": "run2-f0264",
@@ -21,7 +21,7 @@
 "Color": "red"
 },
 {
-"Text": "Military Radio Backpac\u2022",
+"Text": "Military Radio Backpac•",
 "X": 695,
 "Y": 227,
 "Width": 271,
@@ -175,7 +175,7 @@
 "Color": "neutral"
 },
 {
-"Text": "[Ef\u00e9iusive]",
+"Text": "[Eféiusive]",
 "X": 1116,
 "Y": 395,
 "Width": 180,
@@ -1026,6 +1026,38 @@
 "frame": "run2-f0064",
 "lines": [
 {
+"Text": "Star Charm: Adds a grading slot.",
+"X": 451,
+"Y": 302,
+"Width": 469,
+"Height": 28,
+"Color": "neutral"
+},
+{
+"Text": "Only one counts at a time.",
+"X": 451,
+"Y": 337,
+"Width": 385,
+"Height": 28,
+"Color": "neutral"
+},
+{
+"Text": "Works while this gavel is",
+"X": 474,
+"Y": 372,
+"Width": 358,
+"Height": 28,
+"Color": "neutral"
+},
+{
+"Text": "placed.",
+"X": 452,
+"Y": 407,
+"Width": 101,
+"Height": 28,
+"Color": "neutral"
+},
+{
 "Text": "[Hologram +157%] [Chrome +76%]",
 "X": 962,
 "Y": 278,
@@ -1125,6 +1157,38 @@
 {
 "frame": "run2-f0068",
 "lines": [
+{
+"Text": "Stopwatch Charm: G radi ng",
+"X": 450,
+"Y": 301,
+"Width": 373,
+"Height": 26,
+"Color": "neutral"
+},
+{
+"Text": "finishes 25% sooner.",
+"X": 449,
+"Y": 334,
+"Width": 276,
+"Height": 21,
+"Color": "neutral"
+},
+{
+"Text": "Only your best one counts.",
+"X": 450,
+"Y": 367,
+"Width": 367,
+"Height": 26,
+"Color": "neutral"
+},
+{
+"Text": "Works while this gavel is placed.",
+"X": 471,
+"Y": 400,
+"Width": 445,
+"Height": 26,
+"Color": "neutral"
+},
 {
 "Text": "[Void +86%]",
 "X": 963,

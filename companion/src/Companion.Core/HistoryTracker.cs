@@ -89,6 +89,13 @@ public sealed class HistoryTracker
                 var last = list.LastOrDefault(i => i!["source"]?.GetValue<string>() == "hud");
                 if (last is not null && last["luck"]?.ToJsonString() == item!["luck"]?.ToJsonString() && last["event"]?.ToJsonString() == item!["event"]?.ToJsonString()) continue;
             }
+            // The Luck panel: kept only when it shows something the last reading did not (the panel scrolls, so a frame may show only some rows).
+            var luckPanel = item?["source"]?.GetValue<string>() == "luck-panel";
+            if (luckPanel)
+            {
+                var last = list.LastOrDefault(i => i!["source"]?.GetValue<string>() == "luck-panel");
+                if (last is not null && Covers(last, item!)) continue;
+            }
             // Where an item is (a grid cell, a placed Gavel): only its latest place matters, so a new place replaces the old.
             var identity = item?["identity"]?.GetValue<string>();
             var place = identity is not null && item?["source"]?.GetValue<string>() is "grid" or "placed";
@@ -102,13 +109,21 @@ public sealed class HistoryTracker
             var copy = item!.DeepClone();
             copy["seenAt"] = now.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm'Z'");
             list.Add(copy); changed = true;
-            if (!hud && !place) added++;
+            if (!hud && !place && !luckPanel) added++;
         }
         while (list.Count > 600) list.RemoveAt(0);
         if (!changed) return 0;
         if (list.Parent is null) log["screenItems"] = list;
         LogJson = log.ToJsonString(); Save();
         return added;
+    }
+
+    /// <summary>Whether an earlier Luck panel reading already holds everything a new one shows.</summary>
+    private static bool Covers(JsonNode last, JsonNode next)
+    {
+        if (next["overall"] is not null && last["overall"]?.ToJsonString() != next["overall"]!.ToJsonString()) return false;
+        var had = last["sources"]?.AsObject();
+        return next["sources"]?.AsObject().All(kv => had is not null && had[kv.Key]?.ToJsonString() == kv.Value?.ToJsonString()) ?? true;
     }
 
     /// <summary>Named sales read from the toast region while playing. Returns how many were new.</summary>

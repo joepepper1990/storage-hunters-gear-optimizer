@@ -330,8 +330,13 @@ function normalizeCompanionInbox(raw: AppData['companionInbox'] | undefined): Pi
   const autoApply = raw.autoApply === false ? { autoApply: false } : {};
   const w = raw.worn;
   const worn = w && Number.isFinite(w.luck) && Number.isFinite(w.arrowReduction) && typeof w.seenAt === 'string' ? { worn: { luck: w.luck, arrowReduction: w.arrowReduction, seenAt: w.seenAt } } : {};
-  return proposals.length || resolved.length || applied.length || raw.autoApply === false || 'worn' in worn
-    ? { companionInbox: { proposals, resolved, ...(applied.length ? { applied } : {}), ...autoApply, ...worn } } : {};
+  const pieces = Object.fromEntries((['Head', 'Back', 'Wrist'] as const).flatMap(slot => {
+    const p = raw.wornPieces?.[slot];
+    return p && typeof p.id === 'string' && typeof p.seenAt === 'string' ? [[slot, { id: p.id, seenAt: p.seenAt }]] : [];
+  }));
+  const wornPieces = Object.keys(pieces).length ? { wornPieces: pieces } : {};
+  return proposals.length || resolved.length || applied.length || raw.autoApply === false || 'worn' in worn || 'wornPieces' in wornPieces
+    ? { companionInbox: { proposals, resolved, ...(applied.length ? { applied } : {}), ...autoApply, ...worn, ...wornPieces } } : {};
 }
 
 

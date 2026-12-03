@@ -2,7 +2,7 @@ import { canonicalEffect } from '../authentication';
 import { addCertificateBatch } from '../engine/certificateInventory';
 import { generateGearName, generateTrophyName } from '../naming';
 import type { PanelScan } from '../scanner/panel';
-import type { AppData, GavelTrophy, GearItem, Slot } from '../types';
+import type { AppData, GavelCharm, GavelTrophy, GearItem, Slot } from '../types';
 
 /** A screenshot reading after the user's edits, ready to be approved. */
 export type ImportDraft = PanelScan;
@@ -56,6 +56,11 @@ function regradeMatch(data: AppData, draft: Extract<ImportDraft, { kind: 'gear' 
   return undefined;
 }
 
+/** "Mosaic +13%", "Star", "Stopwatch 25%": a charm as a change line shows it. */
+export function charmName(c: GavelCharm): string {
+  return c.type === 'Star' || c.type === 'Magnifier' ? c.type : c.type === 'Stopwatch' ? `Stopwatch ${c.value}%` : `${c.type} +${c.value}%`;
+}
+
 function signature(modifiers: GavelTrophy['modifiers']): string {
   return modifiers.map(m => `${m.mutation.trim().toLowerCase()}:${m.boostPct}`).sort().join('|');
 }
@@ -101,7 +106,8 @@ export function matchDraft(data: AppData, draft: ImportDraft): ImportMatch {
       const found = gavelMatch(data, draft);
       if (!found) return { status: 'new' };
       return { status: 'update', id: found.id, name: found.name, changes: [
-        change('Condition', found.conditionPct, draft.conditionPct, '%'), change('Stars', found.gradeStars, draft.stars)
+        change('Condition', found.conditionPct, draft.conditionPct, '%'), change('Stars', found.gradeStars, draft.stars),
+        draft.charm ? change('Charm', found.charm ? charmName(found.charm) : 'None', charmName(draft.charm)) : undefined
       ].filter((c): c is string => Boolean(c)) };
     }
     case 'certificate': {
@@ -141,9 +147,10 @@ export function applyDraft(data: AppData, draft: ImportDraft, now = new Date().t
   }
   if (draft.kind === 'gavel') {
     const modifiers = draft.modifiers.map(m => ({ mutation: m.mutation.trim(), boostPct: m.boostPct }));
-    const fields = { modifiers, name: generateTrophyName(modifiers), conditionPct: draft.conditionPct, gradeStars: draft.stars, updatedAt: now };
+    const fields = { modifiers, name: generateTrophyName(modifiers), conditionPct: draft.conditionPct, gradeStars: draft.stars, ...(draft.charm ? { charm: draft.charm } : {}), updatedAt: now };
     // Display tooltips show no condition: keep the stored one.
-    if (match.status === 'update') return { ...data, trophies: data.trophies.map(t => t.id === match.id ? { ...t, ...fields, conditionPct: fields.conditionPct ?? t.conditionPct } : t) };
+    // The same boosts give the same Gavel, so its name (perhaps one the owner chose) is kept.
+    if (match.status === 'update') return { ...data, trophies: data.trophies.map(t => t.id === match.id ? { ...t, ...fields, name: t.name, conditionPct: fields.conditionPct ?? t.conditionPct } : t) };
     return { ...data, trophies: [...data.trophies, { id, ...fields, favourite: false, createdAt: now }] };
   }
   if (draft.kind === 'certificate') return addCertificateBatch(data, { type: draft.type, quantity: 1, gradeStars: draft.stars, mutation: draft.mutation }, id);
