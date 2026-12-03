@@ -7,7 +7,8 @@
  * - a grade from Item History for one exactly matching copy;
  * - a new accessory or Gavel read in full from an item label or detail panel;
  * - new stats on a tooltip for the one copy they fit (after grading);
- * - an authentication result paired with one copy and one certificate stack.
+ * - an authentication result paired with one copy and one certificate stack;
+ * - where an item is, when a grid or the plot shows the one copy it can be (and a placed Gavel's charm).
  * Everything else (more than one copy fits, condition differs, slot unknown, something new that
  * still needs its panel read) stays in the review list for the owner.
  *
@@ -17,6 +18,7 @@
 import type { AppData } from '../types';
 import { applyProposal, proposeChanges, RESOLVED_LIMIT, splitMutation, type CompanionProposal } from './historyChanges';
 import type { HistoryEntry } from './itemHistory';
+import { proposeSeen } from './seenChanges';
 
 type IdKey = 'gear' | 'trophies' | 'ownedCertificates' | 'rollLog' | 'gradeObservations' | 'authModel';
 const ID_KEYS: IdKey[] = ['gear', 'trophies', 'ownedCertificates', 'rollLog', 'gradeObservations', 'authModel'];
@@ -111,7 +113,7 @@ export function autoApply(data: AppData, now: string, history: Array<{ entry: Hi
   const applied: AppliedChange[] = [], done = new Set<string>();
   // Each arrival in Item History (or its "new in your inventory" notice) confirms one label item.
   const arrivals = [...history.flatMap(({ entry, count }) => Array.from({ length: count }, (_, n) => ({ id: `${entry.key}#${n}`, entry }))),
-    ...inbox.proposals.filter(n => n.kind === 'new-item').map(n => ({ id: `${n.entry.key}#${n.id.split('#').pop()}`, entry: n.entry }))];
+    ...inbox.proposals.filter(n => n.kind === 'new-item' && !n.seen).map(n => ({ id: `${n.entry.key}#${n.id.split('#').pop()}`, entry: n.entry }))];
   const used = new Set<string>();
   for (const p of inbox.proposals) {
     // A sale or hand-in of a copy that was never recorded: there is nothing to change or ask.
@@ -162,8 +164,8 @@ const FROM_HISTORY: ReadonlySet<CompanionProposal['kind']> = new Set(['remove', 
 /**
  * Re-checks waiting Item History proposals against the inventory as it is now, with the current
  * matching: one that would no longer be made (a grade already recorded, an item since removed) is
- * dropped, and one that now matches differently is replaced. Proposals read from the screen are
- * kept as they are. Returns the same object when nothing changed.
+ * dropped, and one that now matches differently is replaced. Items seen in a grid or on the plot
+ * are re-checked the same way. Other proposals read from the screen are kept as they are. Returns the same object when nothing changed.
  */
 export function tidyInbox(data: AppData): AppData {
   const inbox = data.companionInbox;
@@ -173,6 +175,13 @@ export function tidyInbox(data: AppData): AppData {
   let changed = false;
   const proposals = inbox.proposals.flatMap(p => {
     const n = Number(p.id.split('#').pop());
+    if (p.seen) {
+      const again = proposeSeen(data, [{ ...p.seen, seenAt: p.entry.utcMinute }], resolved).find(x => x.id === p.id);
+      if (!again) { dropped.push(p.id); changed = true; return []; }
+      if (JSON.stringify(again) === JSON.stringify(p)) return [p];
+      changed = true;
+      return [again];
+    }
     if (!FROM_HISTORY.has(p.kind) || p.target === 'certificate' || !Number.isInteger(n) || n < 0) return [p];
     const fresh = proposeChanges(data, [{ entry: p.entry, count: n + 1 }], resolved).find(x => x.id === p.id);
     if (!fresh) { dropped.push(p.id); changed = true; return []; }

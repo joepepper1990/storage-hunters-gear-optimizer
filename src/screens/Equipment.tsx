@@ -41,7 +41,7 @@ export function itemDetail(item: GearItem): string {
 
 /** Where the item is, when it is not simply in the inventory (from Item History via the Ally). */
 export function placeLabel(location: GearItem['location']): string {
-  return location === 'storage' ? 'in a storage box' : location === 'shelf' ? 'on your shelf' : location === 'lost-found' ? 'at Lost & Found' : '';
+  return location === 'storage' ? 'in a storage box' : location === 'shelf' ? 'on your shelf' : location === 'lost-found' ? 'at Lost & Found' : location === 'plot' ? 'placed on your plot' : '';
 }
 
 function gavelLabel(t: GavelTrophy): string {

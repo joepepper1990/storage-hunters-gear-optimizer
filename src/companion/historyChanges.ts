@@ -17,6 +17,7 @@ import { applyDraft, knownSlots, matchDraft } from '../data/screenshotImport';
 import { generateGearName } from '../naming';
 import { snapName, type ScreenItem } from './screenReads';
 import { KNOWN_TAGS, type HistoryEntry } from './itemHistory';
+import type { SeenItem } from './gridReads';
 
 export type ProposalKind = 'remove' | 'grade' | 'new-item' | 'item' | 'authenticate' | 'move';
 export type ProposalTarget = 'gear' | 'gavel' | 'charm' | 'certificate';
@@ -51,6 +52,10 @@ export interface CompanionProposal {
   /** For 'move': where the item went, and its condition after washing. */
   location?: ItemLocation;
   newCondition?: number;
+  /** For a 'move' of a placed Gavel: the charm its tooltip shows. */
+  newCharm?: GavelCharm;
+  /** Seen in a grid or on the plot (not Item History): re-checked from this, see seenChanges.ts. */
+  seen?: SeenItem;
   /** For 'authenticate': the result read on screen, and the certificate stack to take one from. */
   auth?: { effect: string; value: number; certificateType: OwnedCertificate['type'] };
   certificateId?: string;
@@ -68,7 +73,7 @@ export function locationAfter(e: HistoryEntry): ItemLocation | undefined {
   return undefined;
 }
 const WASHED = (e: HistoryEntry) => /Returned from washing/i.test(e.detail);
-const LOCATION_WORDS: Record<ItemLocation, string> = { inventory: 'back in your inventory', storage: 'moved to a storage box', shelf: 'listed on your shelf', 'lost-found': 'moved to Lost & Found' };
+const LOCATION_WORDS: Record<ItemLocation, string> = { inventory: 'back in your inventory', storage: 'moved to a storage box', shelf: 'listed on your shelf', 'lost-found': 'moved to Lost & Found', plot: 'placed on your plot' };
 const GRADED = (e: HistoryEntry) => /Returned from grading/i.test(e.detail) && e.stars !== undefined;
 
 const lower = (s: string) => s.trim().toLowerCase();
@@ -266,6 +271,7 @@ export function applyProposal(data: AppData, p: CompanionProposal, now: string, 
   if (p.kind === 'item') return applyItem(data, p, now, chosenId, makeId);
   if (p.kind === 'move') {
     const id = p.candidateIds[0], at = { location: p.location, ...(p.newCondition !== undefined ? { conditionPct: p.newCondition } : {}), updatedAt: now };
+    if (p.target === 'gavel' && p.newCharm && data.trophies.some(t => t.id === id)) return { ...data, trophies: data.trophies.map(t => t.id === id ? { ...t, ...at, charm: p.newCharm } : t) };
     if (p.target === 'gear' && data.gear.some(g => g.id === id)) return { ...data, gear: data.gear.map(g => g.id === id ? { ...g, ...at } : g) };
     if (p.target === 'gavel' && data.trophies.some(t => t.id === id)) return { ...data, trophies: data.trophies.map(t => t.id === id ? { ...t, ...at } : t) };
     return data;

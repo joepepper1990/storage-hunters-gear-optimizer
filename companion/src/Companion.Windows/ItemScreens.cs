@@ -7,7 +7,7 @@ namespace Companion.Windows;
 
 /// <summary>
 /// Reads accessories on item labels (auction pickups, placed items), Gavels and certificates in
-/// inventory detail panels, and the main screen's Luck total, clock and event banner from one whole frame. Line colours and star counts are measured from the pixels; the
+/// inventory detail panels, Storage Crate and My Inventory grids, Gavels placed on the plot, and the main screen's Luck total, clock and event banner from one whole frame. Line colours and star counts are measured from the pixels; the
 /// website's own reader (shared core) does the rest. Returns a JSON array of items, empty when none.
 /// </summary>
 internal static class ItemScreens
@@ -22,7 +22,7 @@ internal static class ItemScreens
         var items = new JsonArray();
         // Every item screen has percentage stat lines, a condition line or a winning bid; the main screen has its Luck total (a %) or an event banner.
         if (!lines.Any(l => l.Text.StartsWith("Condition", StringComparison.Ordinal) || l.Text.Contains('%') || l.Text.Contains("Winning bid", StringComparison.Ordinal)
-            || l.Text.Contains("STARTED", StringComparison.OrdinalIgnoreCase))) return items.ToJsonString();
+            || l.Text.Contains("STARTED", StringComparison.OrdinalIgnoreCase) || l.Text is "Storage Crate" or "My Inventory")) return items.ToJsonString();
         var minute = (seenAt ?? DateTimeOffset.UtcNow).UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm'Z'");
         // The main screen: Luck total, game clock and event banner (research context).
         var hud = JsonNode.Parse(core.Call("readHud", JsonSerializer.Serialize(lines.Select(l => new { l.Text, l.X, l.Y, l.Width, l.Height }), Json), minute,
@@ -52,6 +52,18 @@ internal static class ItemScreens
             var plain = JsonSerializer.Serialize(lines.Select(l => new { l.Text, l.X, l.Y, l.Width, l.Height }), Json);
             var totals = JsonNode.Parse(core.Call("readTotalBonuses", plain));
             if (totals is not null) items.Add(totals.DeepClone());
+        }
+        // Storage Crate and My Inventory grids, and tooltips over Gavels placed on the plot: where items are kept.
+        var gridScreen = lines.Any(l => l.Text is "Storage Crate" or "My Inventory");
+        var placedGavels = lines.Any(l => l.Text.Contains("creases", StringComparison.Ordinal));
+        if (gridScreen || placedGavels)
+        {
+            var plain = JsonSerializer.Serialize(lines.Select(l => new { l.Text, l.X, l.Y, l.Width, l.Height }), Json);
+            if (gridScreen)
+                foreach (var item in JsonNode.Parse(core.Call("readGrid", plain, ((int)Math.Round(1080 * scale)).ToString(System.Globalization.CultureInfo.InvariantCulture)))!.AsArray())
+                    items.Add(item!.DeepClone());
+            if (placedGavels)
+                foreach (var item in JsonNode.Parse(core.Call("readPlacedGavels", plain))!.AsArray()) items.Add(item!.DeepClone());
         }
         // A detail panel's condition line is large text (labels use small text).
         var panel = lines.FirstOrDefault(l => l.Text.StartsWith("Condition", StringComparison.Ordinal) && l.Height >= 20 * scale);
