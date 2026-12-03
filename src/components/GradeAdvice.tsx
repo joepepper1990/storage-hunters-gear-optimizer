@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import type { GearLoadoutCollection } from '../engine/gearLoadouts';
 import { regradeSuggestions, type RegradeSuggestion } from '../engine/regrade';
+import { approvedPerStar } from '../engine/approvals';
 import type { AppData } from '../types';
 import { itemTitle } from '../ui';
 
@@ -17,10 +18,10 @@ const LINE: Record<RegradeSuggestion['advice'], (s: RegradeSuggestion) => string
  */
 export function GradeAdvice({ data, loadouts }: { data: AppData; loadouts: GearLoadoutCollection }) {
   const advice = useMemo(() => {
-    const all = regradeSuggestions(loadouts, data.settings, data.gradeObservations ?? []);
+    const all = regradeSuggestions(loadouts, data.settings, data.gradeObservations ?? [], approvedPerStar(data));
     const main = new Set(loadouts.main ? [loadouts.main.head.id, loadouts.main.back.id, loadouts.main.wrist.id] : []);
     return { ...all, unrecorded: all.unrecorded.filter(i => main.has(i.id)) };
-  }, [loadouts, data.settings, data.gradeObservations]);
+  }, [loadouts, data.settings, data.gradeObservations, data.approvedFindings]);
   // Home shows one Best Set, so grading advice is about the pieces in it.
   const top = advice.suggestions.filter(s => s.sets.includes('Auction')).slice(0, 3);
   if (!top.length && !advice.unrecorded.length) return null;

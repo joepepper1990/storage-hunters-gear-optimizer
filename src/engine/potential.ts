@@ -14,7 +14,9 @@ import { estimateStarValue } from './regrade';
 /** k from the game's help text: 3 stars add 50%. */
 export const STATED_PER_STAR = 0.5 / 3;
 
-export function perStarValue(observations: GradeObservation[]): { perStar: number; from: 'regrades' | 'game help' } {
+export function perStarValue(observations: GradeObservation[], approved?: number): { perStar: number; from: 'approved' | 'regrades' | 'game help' } {
+  // A value the owner chose to use (Settings → Research) comes first.
+  if (approved !== undefined) return { perStar: approved, from: 'approved' };
   const learned = estimateStarValue(observations);
   return learned ? { perStar: learned.perStar, from: 'regrades' } : { perStar: STATED_PER_STAR, from: 'game help' };
 }

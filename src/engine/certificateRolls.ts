@@ -14,7 +14,7 @@ export function authModelTypeForOwnedCertificate(cert:OwnedCertificate):AuthMode
   return 'Normal Certificate of Authenticity';
 }
 
-function matchingModelEntry(model:AuthModelEntry[],roll:CertificateRollLog):AuthModelEntry|undefined {
+export function matchingModelEntry(model:AuthModelEntry[],roll:CertificateRollLog):AuthModelEntry|undefined {
   const candidates=model.filter(m=>
     m.certificateType===roll.certificateType &&
     (!roll.certificateInventoryType||m.certificateInventoryType===roll.certificateInventoryType) &&

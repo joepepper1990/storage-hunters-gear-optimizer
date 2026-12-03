@@ -311,8 +311,25 @@ export function normalizeData(raw: AppData, options: { preserveInventory?: boole
     looseCharms: raw?.looseCharms??[],
     trophySettings: normalizeTrophySettings(raw?.trophySettings,Number(raw?.schemaVersion)<6),
     gradeObservations: Array.isArray(raw?.gradeObservations) ? raw.gradeObservations.filter(validGradeObservation) : [],
-    ...normalizeCompanionInbox(raw?.companionInbox)
+    ...normalizeCompanionInbox(raw?.companionInbox),
+    ...normalizeApprovedFindings(raw?.approvedFindings)
   };
+}
+
+/** Keeps only well-formed approvals; absent until the owner uses a finding. */
+function normalizeApprovedFindings(raw: unknown): Pick<AppData, 'approvedFindings'> {
+  if (!Array.isArray(raw)) return {};
+  const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+  const range = (b: unknown) => b && typeof b === 'object' ? Object.fromEntries((['min', 'max'] as const).flatMap(k => num((b as Record<string, unknown>)[k]) ? [[k, (b as Record<string, number>)[k]]] : [])) : undefined;
+  const approved = raw.flatMap((a): NonNullable<AppData['approvedFindings']> => {
+    if (!a || typeof a.id !== 'string' || typeof a.approvedAt !== 'string' || !num(a.samples)) return [];
+    const perStar = num(a.perStar) && a.perStar > 0 && a.perStar < 1 ? { perStar: a.perStar } : {};
+    const rows = Array.isArray(a.rows) ? a.rows.filter((r: { id?: unknown; min?: unknown; max?: unknown; before?: unknown }) => r && typeof r.id === 'string' && num(r.min) && num(r.max) && range(r.before))
+      .map((r: { id: string; min: number; max: number; before: unknown }) => ({ id: r.id, min: r.min, max: r.max, before: range(r.before)! })) : [];
+    if (!('perStar' in perStar) && !rows.length) return [];
+    return [{ id: a.id, approvedAt: a.approvedAt, samples: a.samples, ...perStar, ...(rows.length ? { rows } : {}) }];
+  });
+  return approved.length ? { approvedFindings: approved } : {};
 }
 
 /** Keeps only well-formed proposals; the inbox is optional and absent until the companion writes it. */

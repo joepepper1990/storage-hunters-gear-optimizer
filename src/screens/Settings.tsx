@@ -42,7 +42,7 @@ export function Settings({ data, setData, cloud }: { data: AppData; setData: Set
 
     <div className="prefSection">
       <h2>Research</h2>
-      <ErrorBoundary label="Research findings"><ResearchFindings data={data} /></ErrorBoundary>
+      <ErrorBoundary label="Research findings"><ResearchFindings data={data} setData={setData} /></ErrorBoundary>
       {cloud?.session && <ErrorBoundary label="Research"><h3>Recorded by the Ally</h3><ResearchSummary client={cloud.session.client} /></ErrorBoundary>}
     </div>
 
