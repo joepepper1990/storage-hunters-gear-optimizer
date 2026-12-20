@@ -6,6 +6,7 @@ import { analyseOwnedCertificates } from './certificateDecision';
 import { setCertificateTotals } from './certificateInventory';
 import { certificateFamily, currentPool } from '../authentication';
 import { applyRollToItem, authModelTypeForOwnedCertificate } from './certificateRolls';
+import { screenshotCertificates } from '../data/screenshotEquipment';
 
 const cert = (id: string, type: OwnedCertificate['type'], quantity: number, extra: Partial<OwnedCertificate> = {}): OwnedCertificate => ({ id, type, quantity, ...extra });
 const total = (certs: OwnedCertificate[], type: OwnedCertificate['type']) => certs.filter(c => c.type === type).reduce((n, c) => n + c.quantity, 0);
@@ -31,8 +32,8 @@ describe('the owner\'s totals of 20 Dec 2026 (schema 24)', () => {
   const older = (certs: OwnedCertificate[]) => ({ ...makeEmptyData(), schemaVersion: 23, ownedCertificates: certs }) as unknown as AppData;
   it('are applied once to older data', () => {
     const data = normalizeData(older([cert('w1', W, 30, { gradeStars: 0 }), cert('r1', R, 1), cert('l1', L, 9)]));
-    expect(data.schemaVersion).toBe(25);
-    for (const [type, n] of Object.entries(CERTIFICATE_TOTALS_24)) expect(total(data.ownedCertificates, type as OwnedCertificate['type']), type).toBe(n);
+    expect(data.schemaVersion).toBe(26);
+    for (const [type, n] of Object.entries(CERTIFICATE_TOTALS_24)) expect(total(data.ownedCertificates, type as OwnedCertificate['type']), type).toBe(type === P ? 6 : n); // Premium rolls (schema 26)
     expect(data.ownedCertificates.find(c => c.id === 'w1')).toMatchObject({ gradeStars: 0, quantity: 21 });
     expect(data.ownedCertificates.find(c => c.type === T)).toMatchObject({ id: 'cert-totals-24-thanksgiving', quantity: 3 });
     expect(normalizeData(data)).toEqual(data); // current data is not changed again
@@ -67,10 +68,10 @@ describe('a Thanksgiving certificate', () => {
 describe('a new device', () => {
   it('starts with the owner\'s totals, under the same ids the migration gives', () => {
     const fresh = makeInitialData();
-    for (const [type, n] of Object.entries(CERTIFICATE_TOTALS_24)) expect(total(fresh.ownedCertificates, type as OwnedCertificate['type']), type).toBe(n);
+    for (const [type, n] of Object.entries(CERTIFICATE_TOTALS_24)) expect(total(fresh.ownedCertificates, type as OwnedCertificate['type']), type).toBe(type === P ? 6 : n); // Premium rolls (schema 26)
     expect(fresh.ownedCertificates.find(c => c.type === T)).toMatchObject({ id: 'cert-totals-24-thanksgiving', quantity: 3 });
     expect(normalizeData(fresh).ownedCertificates).toEqual(fresh.ownedCertificates);
-    const migrated = normalizeData({ ...fresh, schemaVersion: 23, ownedCertificates: makeInitialData().ownedCertificates } as unknown as AppData);
+    const migrated = normalizeData({ ...makeEmptyData(), schemaVersion: 23, ownedCertificates: screenshotCertificates() } as unknown as AppData);
     expect(migrated.ownedCertificates).toEqual(fresh.ownedCertificates);
   });
 });

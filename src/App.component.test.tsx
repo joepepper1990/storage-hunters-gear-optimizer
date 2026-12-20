@@ -253,9 +253,9 @@ describe('Certificates', () => {
     await type(result, result.options[1].value);
     await type(labelled(document.body, 'Value') as HTMLInputElement, '5');
     await click(button(document.body, 'Save result'));
-    await waitFor(() => expect(lastSaved().rollLog).toHaveLength(1));
+    await waitFor(() => expect(lastSaved().rollLog).toHaveLength(data.rollLog.length + 1));
     expect(lastSaved().ownedCertificates.reduce((n, c) => n + c.quantity, 0)).toBe(before - 1);
-    expect(byText(root, 'summary', /History/).textContent).toBe('History (1)');
+    expect(byText(root, 'summary', /History/).textContent).toBe(`History (${data.rollLog.length + 1})`);
     // Paid reroll prompts are excluded by the owner's policy.
     expect(root.querySelector('.promptCard')).toBeNull();
   }, 120000);
