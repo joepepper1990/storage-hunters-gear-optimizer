@@ -1,6 +1,6 @@
 import { screenshotCertificates } from './data/screenshotEquipment';
 import { currentGavels, currentLooseCharms } from './data/currentGavels';
-import { makeCurrentGear } from './data/currentCollection';
+import { makeDecember20Gear } from './data/currentCollection';
 import { CERTIFICATE_CATALOGUE } from './authentication';
 import { authModelCertificateType } from './engine/authModel';
 import { ARROW_MINIMUM } from './engine/arrowMinimum';
@@ -138,7 +138,7 @@ export function makeDefaultAuthModel(): AuthModelEntry[] {
 
 export function makeEmptyData():AppData{
   return {
-    schemaVersion:24,
+    schemaVersion:25,
     gear:[],
     settings:{...LOCKED_DEFAULT_SETTINGS},
     authModel:makeDefaultAuthModel(),
@@ -153,8 +153,8 @@ export function makeEmptyData():AppData{
 
 export function makeInitialData(): AppData {
   return {
-    schemaVersion: 24,
-    gear: makeCurrentGear(),
+    schemaVersion: 25,
+    gear: makeDecember20Gear(),
     settings: { ...LOCKED_DEFAULT_SETTINGS },
     authModel: makeDefaultAuthModel(),
     rollLog: [],

@@ -3,13 +3,15 @@ import data from '../test/itemScreenReads.json';
 import { knownSlots } from '../data/screenshotImport';
 import { makeEmptyData, makeInitialData, ZERO_STATS } from '../defaults';
 import type { AppData } from '../types';
+import { makeCurrentGear } from '../data/currentCollection';
 import { addToInbox, proposeScreenItems, resolveProposal, screenItemKey } from './historyChanges';
 import { readDetailPanel, readItemLabels, snapName, type ColouredLine } from './screenReads';
 
 const labels = data.labels as { frame: string; lines: ColouredLine[] }[];
 const panels = data.panels as { frame: string; lines: ColouredLine[]; stars: number }[];
 const NOW = '2026-12-02T21:00:00.000Z';
-function inventory(): AppData { const d = makeInitialData(); return d; }
+/** The inventory as it stood when run2 was recorded (1 December): the 21 November gear. */
+function inventory(): AppData { return { ...makeInitialData(), gear: makeCurrentGear() }; }
 const slots = (d: AppData) => { const s = knownSlots(d); s.set('military radio backpack', 'Back'); return s; };
 const label = (frame: string, d = inventory()) =>
   readItemLabels(labels.find(f => f.frame === frame)!.lines, slots(d), [...d.gear.map(g => g.baseName), 'Military Radio Backpack']);

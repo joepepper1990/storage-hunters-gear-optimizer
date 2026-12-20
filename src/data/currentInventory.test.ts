@@ -5,10 +5,11 @@ import {normalizeData,importJson,exportJson,withCertificateTotals24} from './sto
 import {effectiveItemStats} from '../engine/scoring';
 import evidence from '../../docs/audits/2026-11-21-inventory.json';
 import {makeCurrentGear as makeNovember18Gear} from './currentInventory';
+import {makeCurrentGear as makeNovember21Gear} from './currentCollection';
 
 describe('80-copy snapshot plus five reviewed additions',()=>{
  it('seeds 40 Head, 29 Back and 16 Wrist with authentication separate from base stats',()=>{
-  const d=makeInitialData();
+  const d={gear:makeNovember21Gear()};
   expect(d.gear).toHaveLength(85);
   expect(['Head','Back','Wrist'].map(s=>d.gear.filter(g=>g.slot===s).length)).toEqual([40,29,16]);
   const voidBack=d.gear.find(g=>g.baseName==='Elegant Business Backpack'&&g.mutation==='Void')!;
@@ -19,7 +20,7 @@ describe('80-copy snapshot plus five reviewed additions',()=>{
   expect(jelly.stats.walk).toBe(-1);
  });
  it('keeps every evidence copy, including all seven disband recommendations',()=>{
-  const gear=makeInitialData().gear;
+  const gear=makeNovember21Gear();
   expect(new Set(gear.map(g=>g.id)).size).toBe(85);
   expect(gear.slice(0,80).map(g=>g.sourceImage)).toEqual(evidence.items.map(row=>row.source));
   expect(gear.filter(g=>g.sourceImage?.startsWith('IMG_'))).toHaveLength(78);
@@ -28,7 +29,7 @@ describe('80-copy snapshot plus five reviewed additions',()=>{
   for(const row of evidence.items.filter(row=>row.plannedLocation==='Disband'))expect(gear.some(g=>g.sourceImage===row.source)).toBe(true);
  });
  it('converts each displayed numeric authentication exactly once',()=>{
-  const gear=makeInitialData().gear;
+  const gear=makeNovember21Gear();
   for(const row of evidence.items.filter(row=>!row.uncertainFields.length||!row.uncertainFields.some(field=>field==='displayedStats'))){
    const item=gear.find(g=>g.sourceImage===row.source)!;
    const shown=effectiveItemStats(item);
@@ -44,7 +45,7 @@ describe('80-copy snapshot plus five reviewed additions',()=>{
   expect(mutated.every(g=>g.authentication.value===0)).toBe(true);
  });
  it('retains unknown tooltip stats as explicitly unverified records and keeps missing metadata absent',()=>{
-  const gear=makeInitialData().gear;
+  const gear=makeNovember21Gear();
   const unknown=gear.filter(g=>g.needsReview);
   expect(unknown.map(g=>g.sourceImage)).toEqual(['IMG_8407.jpg','IMG_8420.jpg']);
   expect(unknown.every(g=>Boolean(g.reviewNotes)&&Object.values(g.stats).every(value=>Number.isFinite(value)))).toBe(true);
@@ -68,7 +69,7 @@ describe('80-copy snapshot plus five reviewed additions',()=>{
   old.settings.arrowTargetMin=123;old.settings.arrowTargetMax=123;
   old.rollLog=[{id:'roll',date:'2026-11-20',certificateType:'Normal Certificate of Authenticity',itemId:fedora.id,itemName:fedora.name,slot:'Head',previousAuthentication:'',previousValue:0,newAuthentication:'Luck',newValue:5,improvedBestSet:false,bestScoreBefore:0,bestScoreAfter:0}];
   const next=normalizeData(old as never);
-  expect(next.schemaVersion).toBe(24);expect(next.gear).toHaveLength(85);
+  expect(next.schemaVersion).toBe(25);expect(next.gear).toHaveLength(230);
   expect(next.gear.find(g=>g.id==='owner-fedora')).toMatchObject({favourite:true,createdAt:'2020-01-01'});
   expect(next.ownedCertificates).toEqual(withCertificateTotals24(old.ownedCertificates));expect(next.trophies).toEqual(old.trophies);
   expect(next.looseCharms).toEqual(old.looseCharms);expect(next.settings).toEqual(old.settings);expect(next.rollLog).toEqual(old.rollLog);
@@ -82,9 +83,9 @@ describe('80-copy snapshot plus five reviewed additions',()=>{
   const initial=makeInitialData();
   const restored=importJson(exportJson(initial));
   expect(restored.gear).toEqual(initial.gear);
-  const own={...initial,schemaVersion:21,gear:initial.gear.filter(g=>g.needsReview)};
+  const own={...initial,schemaVersion:21,gear:makeNovember21Gear().filter(g=>g.needsReview)};
   const imported=importJson(JSON.stringify(own));
-  expect(imported.schemaVersion).toBe(24);expect(imported.gear).toHaveLength(2);
+  expect(imported.schemaVersion).toBe(25);expect(imported.gear).toHaveLength(2);
   expect(normalizeData(JSON.parse(exportJson(imported))).gear).toEqual(own.gear);
   expect(normalizeData(importJson(JSON.stringify({...own,gear:[]}))).gear).toEqual([]);
  });
@@ -94,7 +95,7 @@ describe('80-copy snapshot plus five reviewed additions',()=>{
   luxury.id='my-luxury';luxury.favourite=true;
   const migrated=normalizeData(old as never);
   const item=migrated.gear.find(g=>g.id==='my-luxury')!;
-  expect(item.sourceImage).toBe('IMG_8383.jpg');
+  expect(item.sourceImage).toBe('IMG_8983.HEIC');
   expect(item.favourite).toBe(true);
   expect(item.authentication).toMatchObject({effect:'Bid Arrow Speed',value:-21});
   item.authentication={kind:'Normal',effect:'Bid Arrow Speed',value:-25};
@@ -108,9 +109,10 @@ describe('80-copy snapshot plus five reviewed additions',()=>{
   const fedora=old.find(g=>g.baseName==='Reactor Fedora')!;
   fedora.id='my-fedora';fedora.favourite=true;fedora.createdAt='2020-01-01';
   const next=normalizeData({...d,schemaVersion:19,gear:old} as never);
-  expect(next.gear).toHaveLength(85);
+  expect(next.gear).toHaveLength(230);
   expect(next.gear.find(g=>g.id==='my-fedora')).toMatchObject({favourite:true,createdAt:'2020-01-01'});
-  expect(next.ownedCertificates).toEqual(withCertificateTotals24(d.ownedCertificates)); // only the schema-24 totals change themexpect(next.trophies).toEqual(d.trophies);
+  expect(next.ownedCertificates).toEqual(withCertificateTotals24(d.ownedCertificates)); // only the schema-24 totals change them
+  expect(next.trophies).toEqual(d.trophies);
   expect(next.rollLog).toEqual(d.rollLog);expect(next.settings).toEqual(d.settings);
   expect(normalizeData({...next,gear:[]}).gear).toEqual([]);
  });

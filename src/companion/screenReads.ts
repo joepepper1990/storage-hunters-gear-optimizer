@@ -20,7 +20,17 @@ export interface ColouredLine extends OcrLine { Color?: PanelLineColor }
 
 const RARITIES = ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary', 'Mythical', 'Exotic', 'Secret', 'Divine', 'Celestial', 'Limited', 'Event', 'Special'];
 const squash = (s: string) => s.replace(/\s+/g, ' ').trim();
-const compact = (s: string) => s.toLowerCase().replace(/[^a-z]/g, '').replace(/rn/g, 'm');
+const compacted = new Map<string, string>();
+/** Letters only, with OCR's "rn" read as "m". Known names repeat on every frame, so results are kept. */
+const compact = (s: string) => {
+  let c = compacted.get(s);
+  if (c === undefined) {
+    c = s.toLowerCase().replace(/[^a-z]/g, '').replace(/rn/g, 'm');
+    if (compacted.size > 5000) compacted.clear();
+    compacted.set(s, c);
+  }
+  return c;
+};
 
 function rarityOf(text: string): string | undefined {
   if (/[[\]]/.test(text)) return undefined; // "[Secret +73%]" is a mutation tag, not the Secret rarity
@@ -37,8 +47,9 @@ export function snapName(read: string, known: Iterable<string>): string {
   const cleaned = squash(read.replace(/[^A-Za-z0-9'&\- ]+$/g, ''));
   if (!cleaned) return cleaned;
   let best: string | undefined;
+  const b = compact(cleaned);
   for (const k of known) {
-    const a = compact(k), b = compact(cleaned);
+    const a = compact(k);
     if (a === b) return k;
     if (b.length >= 6 && a.startsWith(b) && a.length - b.length <= 3 && (!best || k.length < best.length)) best = k;
   }

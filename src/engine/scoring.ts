@@ -9,9 +9,10 @@ export function arrowTargetBand(s: AlgorithmSettings): { min: number; max: numbe
 /** Distance of a combined Arrow reduction from the band: 0 inside it, else points outside.
  * Auction sets rank by this first, so 69% and 91% are equally far and 110% loses to 69%. */
 export function arrowBandDistance(r: number, s: AlgorithmSettings): number {
-  const band = arrowTargetBand(s), eps = 1e-9;
-  if (r < band.min - eps) return band.min - r;
-  if (r > band.max + eps) return r - band.max;
+  // Same as arrowTargetBand, without allocating: this runs once per candidate set.
+  const min = s.arrowTargetMin, max = s.arrowPolicy==='minimum' ? Infinity : Math.max(s.arrowTargetMin, s.arrowTargetMax), eps = 1e-9;
+  if (r < min - eps) return min - r;
+  if (r > max + eps) return r - max;
   return 0;
 }
 
