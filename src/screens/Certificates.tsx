@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { certificateAdvisable } from '../authentication';
 import { applyRecordedCertificateRoll, correctRecordedCertificateRoll, deleteRecordedCertificateRoll } from '../engine/certificateRolls';
 import type { CertificateQueue, CertificateQueueRow } from '../engine/certificateQueue';
 import { addCertificateBatch, certificateLabel, setCertificateQuantity, updateCertificateGroup } from '../engine/certificateInventory';
@@ -105,7 +106,7 @@ export function Certificates({ data, setData, analysis, queue, onRecorded }: {
   const [fixing, setFixing] = useState<CertificateRollLog | null>(null);
   const [editing, setEditing] = useState<OwnedCertificate[] | 'new' | null>(null);
   const [error, setError] = useState('');
-  const available = data.ownedCertificates.filter(c => c.quantity > 0);
+  const available = data.ownedCertificates.filter(c => c.quantity > 0 && certificateAdvisable(c.type));
 
   const next = queue?.rows[0];
   const run = (change: () => AppData) => { try { setData(change()); setEditing(null); setError(''); } catch (e) { setError(e instanceof Error ? e.message : String(e)); } };
@@ -130,7 +131,7 @@ export function Certificates({ data, setData, analysis, queue, onRecorded }: {
       const bestForType=analysis.decisions.find(d=>batches.some(b=>b.id===d.certificate.id))?.recommendedTarget;
       const opportunity=bestForType?chanceText(bestForType):undefined;
       return <div className="certRow" key={label}>
-        <button className="link rowName" onClick={() => setEditing(batches)}><strong>{label}</strong><small>{queue ? statusOf(analysis.decisions, batches, next) : '…'}{queue&&opportunity?` · Improves best set ${opportunity.value}`:''}</small></button>
+        <button className="link rowName" onClick={() => setEditing(batches)}><strong>{label}</strong><small>{!certificateAdvisable(batches[0].type) ? 'Outcomes not known yet: not used for advice' : queue ? statusOf(analysis.decisions, batches, next) : '…'}{queue&&opportunity?` · Improves best set ${opportunity.value}`:''}</small></button>
         <div className="stepper" role="group" aria-label={`${label} quantity`}>
           <button onClick={() => run(() => setCertificateQuantity(data, last.id, last.quantity - 1))} disabled={quantity < 1} aria-label="Remove one">−</button>
           <output aria-live="polite">{quantity}</output>

@@ -116,7 +116,7 @@ describe('verified 26-27 October 2026 accessory inventory',()=>{
     const matching={...one('Reactor Fedora'),id:'my-luxury',favourite:true};
     const old={...makeInitialData(),schemaVersion:8,gear:[matching,changed]} as any;
     const upgraded=normalizeData(old);
-    expect(upgraded.schemaVersion).toBe(23);
+    expect(upgraded.schemaVersion).toBe(24);
     expect(upgraded.gear).toHaveLength(85);
     // An item with the same base stats keeps its ID and favourite; one with other stats is not owned.
     expect(upgraded.gear.find(g=>g.id==='my-luxury')?.favourite).toBe(true);
@@ -166,7 +166,7 @@ describe('29 October inventory update (schema 17)',()=>{
     const old=before();
     expect(old.gear).toHaveLength(29);
     const next=normalizeData(old);
-    expect(next.schemaVersion).toBe(23);
+    expect(next.schemaVersion).toBe(24);
     expect(next.gear).toHaveLength(85); // Latest complete inventory supersedes intermediate batches.
     expect(next.gear.some(g=>g.id.startsWith('old-'))).toBe(false);
     expect(next.gear.some(g=>g.baseName==='Demon Pumpkin Head')).toBe(false);

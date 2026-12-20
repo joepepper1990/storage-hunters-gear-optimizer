@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { certificateAdvisable } from '../authentication';
 import { analyseItems, optimise } from '../engine/optimizer';
 import { analyseOwnedCertificates, type OwnedCertificateDecision } from '../engine/certificateDecision';
 import { analyseActivePostRoll, type PostRollDecision } from '../engine/certificateReroll';
@@ -93,7 +94,7 @@ export function useCertificateAnalysis(data: AppData | null, activePostRollId?: 
  * thread like the Certificates screen. `enabled` false skips it (an item already in the Best Set).
  */
 export function useTargetCertificate(data: AppData | null, targetId: string, enabled = true) {
-  const owned = Boolean(data?.ownedCertificates.some(c => c.quantity > 0));
+  const owned = Boolean(data?.ownedCertificates.some(c => c.quantity > 0 && certificateAdvisable(c.type)));
   const key = useMemo(() => data && enabled && owned ? `${certificateInputKey(data)}|target:${targetId}` : '', [data?.gear, data?.settings, data?.rollLog, data?.ownedCertificates, data?.authModel, targetId, enabled, owned]);
   const [state, setState] = useState<{ result?: AuthenticatePotential; key: string }>({ key: '' });
   const requestId = useRef(0);

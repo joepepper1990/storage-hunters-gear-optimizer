@@ -21,6 +21,9 @@ export interface CatalogueOutcome {
   category: string;
 }
 
+/** Certificates the engine can advise on. Thanksgiving is tracked only: what it can roll is not known yet. */
+export const certificateAdvisable = (type: CertificateInventoryType): boolean => type !== 'Thanksgiving Certificate of Authenticity';
+
 const WOODEN='Wooden Certificate of Authenticity', RIPPED='Ripped Certificate of Authenticity';
 const PREMIUM='Premium Certificate of Authenticity', LIMITED='Limited Certificate of Authenticity';
 

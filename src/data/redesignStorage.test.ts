@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { LOCKED_DEFAULT_SETTINGS, makeInitialData } from '../defaults';
-import { exportJson, importJson, normalizeData } from './storage';
+import { exportJson, importJson, normalizeData, withCertificateTotals24 } from './storage';
 import type { AppData } from '../types';
 
 function roll(overrides:Record<string,unknown>={}) {
@@ -120,12 +120,12 @@ describe('schema 23 accessory migration',()=>{
     Object.assign(d,{vehicleParts:[{id:'p'}],trailers:[{id:'t'}],vehicleProfile:{name:'Truck'},vehicleSettings:{speedWeight:1}});
 
     const migrated=normalizeData(d);
-    expect(migrated.schemaVersion).toBe(23);
+    expect(migrated.schemaVersion).toBe(24);
     expect(migrated.gear).toHaveLength(85);
     const cow=migrated.gear.find(g=>g.baseName==='Reactor Fedora')!;
     expect(cow).toMatchObject({id:'my-cow',favourite:true,createdAt:'2026-10-01T00:00:00.000Z'});
     expect(migrated.gear.some(g=>g.id==='sold')).toBe(false);
-    expect(migrated.ownedCertificates).toEqual(d.ownedCertificates);
+    expect(migrated.ownedCertificates).toEqual(withCertificateTotals24(d.ownedCertificates)); // only the schema-24 totals change them
     expect(migrated.ownedCertificates.some(c=>c.id==='my-cert')).toBe(true);
     expect(migrated.ownedCertificates.some(c=>c.id==='used-cert')).toBe(true);
     expect(migrated.trophies).toHaveLength(3);
