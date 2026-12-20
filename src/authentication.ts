@@ -1,9 +1,9 @@
 import type { AuthModelEntry, OwnedCertificate, Slot } from './types';
 
 export type CertificateInventoryType = OwnedCertificate['type'];
-export type CertificateFamily = 'Normal' | 'Premium' | 'Limited' | 'Carnival';
+export type CertificateFamily = 'Normal' | 'Premium' | 'Limited' | 'Carnival' | 'Alien';
 
-export const CURRENT_AUTH_KINDS = ['Normal','Premium','Limited','Carnival'] as const;
+export const CURRENT_AUTH_KINDS = ['Normal','Premium','Limited','Carnival','Alien'] as const;
 
 /**
  * One factual row of the canonical certificate catalogue: an outcome that can currently
@@ -21,18 +21,19 @@ export interface CatalogueOutcome {
   category: string;
 }
 
-/** Certificates the engine can advise on. Thanksgiving is tracked only: what it can roll is not known yet. */
-export const certificateAdvisable = (type: CertificateInventoryType): boolean => type !== 'Thanksgiving Certificate of Authenticity';
 
 const WOODEN='Wooden Certificate of Authenticity', RIPPED='Ripped Certificate of Authenticity';
 const PREMIUM='Premium Certificate of Authenticity', LIMITED='Limited Certificate of Authenticity';
+/** The owner confirmed it is the game's Certificate of Alienticity: it rolls the Alien effects. */
+const THANKSGIVING='Thanksgiving Certificate of Authenticity' as const;
 
 /**
  * The single source of truth for which outcomes exist. Selectors, the default catalogue
  * rows and the outcome pools are all derived from this list, so they cannot
  * drift. Equal effect probabilities are a modelling assumption, not verified game odds.
  * Plain Luck is not a current Wooden/Ripped outcome (it remains a native gear stat
- * and legacy authentications stay readable). Fossil Finder and Alien effects are historical.
+ * and legacy authentications stay readable). Fossil Finder is historical. The Thanksgiving
+ * certificate is the Certificate of Alienticity; its roll strengths are not known.
  */
 export const CERTIFICATE_CATALOGUE: readonly CatalogueOutcome[] = [
   {type:'Certificate of Clownticity',slot:'Back',effect:'Jestered',confidence:'High',category:'Carnival — chance range unknown'},
@@ -81,7 +82,10 @@ export const CERTIFICATE_CATALOGUE: readonly CatalogueOutcome[] = [
   {type:LIMITED,slot:'Back',effect:'Luck Frenzy',min:10,max:110,confidence:'Medium',category:'Limited passive'},
   {type:LIMITED,slot:'Back',effect:'Featherweight',min:3,max:20,confidence:'High',category:'Limited passive'},
   {type:LIMITED,slot:'Wrist',effect:'Second Chance',min:4,max:33,confidence:'High',category:'Limited passive'},
-  {type:LIMITED,slot:'Wrist',effect:'Steady Hand',min:4,max:33,confidence:'High',category:'Limited passive'}
+  {type:LIMITED,slot:'Wrist',effect:'Steady Hand',min:4,max:33,confidence:'High',category:'Limited passive'},
+
+  ...['Haggler','Anti-Gravity Field','Safecracker','Grade Re-Roll','Exhibitor','Rush'].map(effect=>
+    ({type:THANKSGIVING,slot:'Any' as const,effect,confidence:'Unknown' as const,category:'Alienticity — range unknown'}))
 ];
 
 /** Older or community spellings of the same mechanic. An alias is never a separate outcome. */
@@ -99,7 +103,7 @@ export function canonicalEffect(effect:string):string {
 }
 
 export function certificateFamily(type:CertificateInventoryType|AuthModelEntry['certificateType']):CertificateFamily {
-  return type==='Certificate of Clownticity'?'Carnival':type===PREMIUM?'Premium':type===LIMITED?'Limited':'Normal';
+  return type==='Certificate of Clownticity'?'Carnival':type===PREMIUM?'Premium':type===LIMITED?'Limited':type===THANKSGIVING||type==='Certificate of Alienticity'?'Alien':'Normal';
 }
 
 /** Canonical outcome pool. The probability model assumes equal odds; official odds are unknown. */
@@ -114,7 +118,7 @@ export function catalogueOutcome(type:CertificateInventoryType,slot:Slot,effect:
 }
 
 const FAMILY_TYPES:Record<CertificateFamily,CertificateInventoryType[]>={
-  Normal:[WOODEN,RIPPED],Premium:[PREMIUM],Limited:[LIMITED],Carnival:['Certificate of Clownticity']
+  Normal:[WOODEN,RIPPED],Premium:[PREMIUM],Limited:[LIMITED],Carnival:['Certificate of Clownticity'],Alien:[THANKSGIVING]
 };
 
 function familyPool(family:CertificateFamily,slot?:Slot):string[] {
@@ -134,6 +138,7 @@ export const EXCLUSIVE_AUTH_EFFECTS:Record<Slot,readonly string[]>=bySlot('Norma
 export const PREMIUM_AUTH_EFFECTS:Record<Slot,readonly string[]>=bySlot('Premium');
 export const LIMITED_AUTH_EFFECTS:Record<Slot,readonly string[]>=bySlot('Limited');
 export const CARNIVAL_AUTH_EFFECTS:Record<Slot,readonly string[]>=bySlot('Carnival');
+export const ALIEN_AUTH_EFFECTS:Record<Slot,readonly string[]>=bySlot('Alien');
 export const LEGACY_ALIEN_EFFECTS = ['Haggler','Anti-Gravity Field','Safecracker','Grade Re-Roll','Exhibitor','Rush'] as const;
 /** Readable on old items and logs, never part of a current certificate pool. */
 export const HISTORICAL_EFFECTS = ['Luck','Fossil Finder'] as const;

@@ -19,7 +19,9 @@ export const WANTED_ORDER: Record<CertificateFamily, Record<Slot, readonly strin
   },
   Premium: { Head: ['Mutated Luck'], Back: ['Golden Hour', 'Drought Breaker'], Wrist: [] },
   Carnival: {Head:[],Back:['Intermission','Jestered'],Wrist:[]},
-  Limited: { Head: [], Back: ['Luck Frenzy', 'Featherweight'], Wrist: [] }
+  Limited: { Head: [], Back: ['Luck Frenzy', 'Featherweight'], Wrist: [] },
+  // Alienticity effects add no auction Luck, Arrow or Bid Zone.
+  Alien: { Head: [], Back: [], Wrist: [] }
 };
 
 /** Default order across every wanted Back outcome, for explanations and ties. */
@@ -32,7 +34,8 @@ export const CALCULATED_RANK_EFFECTS = new Set(['Focused', 'Mutated Luck']);
  * score values them. They stay in the odds and in the downside. */
 export const UNWANTED_EFFECTS = new Set([
   'Bid Recovery', 'Tip Chance', 'NPC Offers Bonus', 'Walkspeed', 'Time Keeper', 'Connected',
-  'Club Pact', 'Temporal Split', 'Auto X-Ray', 'Grade Re-Roll', 'Second Chance', 'Steady Hand'
+  'Club Pact', 'Temporal Split', 'Auto X-Ray', 'Grade Re-Roll', 'Second Chance', 'Steady Hand',
+  'Haggler', 'Anti-Gravity Field', 'Safecracker', 'Exhibitor', 'Rush'
 ]);
 
 export function isUnwanted(effect: string): boolean {

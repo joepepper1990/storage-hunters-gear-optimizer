@@ -5,6 +5,7 @@ export function authModelCertificateType(type:OwnedCertificate['type']):AuthMode
   if(type==='Certificate of Clownticity')return 'Certificate of Clownticity';
   if(type==='Premium Certificate of Authenticity')return 'Premium Certificate of Authenticity';
   if(type==='Limited Certificate of Authenticity')return 'Limited Certificate of Authenticity';
+  if(type==='Thanksgiving Certificate of Authenticity')return 'Certificate of Alienticity';
   return 'Normal Certificate of Authenticity';
 }
 

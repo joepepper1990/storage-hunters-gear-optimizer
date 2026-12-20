@@ -30,7 +30,7 @@ Version 3.3.1 appends the five additions once through schema 23, preserving save
 - Golden Hour defaults to +100 Luck; Droughtbreaker defaults to zero stacks with 0–5 control. Intermission defaults to zero with 0–125 control because it is spent on one auction.
 - Equipment: best set, expandable Keep list, conservative discard review, editable inventory and Gavels.
 - Gavels: four explicit recommendations with current charms, preserving Mosaic Luck before a heuristic mutation-value comparison. Descriptive names, attached charm editing, listed spare charms and optional 50-gem single-attachment opportunities. Destination charm unlock is required; no in-game action is performed automatically.
-- Certificates: possible improvements and backup protection; no published chance figures or paid reroll prompts. Unknown ranges stay unknown. Carnival slot restrictions and five effects come from owner-supplied in-game screenshots.
+- Certificates: possible improvements and backup protection; no published chance figures or paid reroll prompts. Unknown ranges stay unknown. Carnival slot restrictions and five effects come from owner-supplied in-game screenshots. The Thanksgiving certificate is the game's Certificate of Alienticity (owner-confirmed): it rolls Haggler, Anti-Gravity Field, Safecracker, Grade Re-Roll, Exhibitor or Rush on any slot. None adds auction Luck, Arrow or Bid Zone, and their strengths are unknown.
 - Settings: theme, backups, optional existing cloud sync and maintenance.
 
 ## Historical inventory and confirmed mechanics (3.1)

@@ -4,7 +4,8 @@ import { CERTIFICATE_TOTALS_24, normalizeData } from '../data/storage';
 import type { AppData, OwnedCertificate } from '../types';
 import { analyseOwnedCertificates } from './certificateDecision';
 import { setCertificateTotals } from './certificateInventory';
-import { authenticatePotential } from './potential';
+import { certificateFamily, currentPool } from '../authentication';
+import { applyRollToItem, authModelTypeForOwnedCertificate } from './certificateRolls';
 
 const cert = (id: string, type: OwnedCertificate['type'], quantity: number, extra: Partial<OwnedCertificate> = {}): OwnedCertificate => ({ id, type, quantity, ...extra });
 const total = (certs: OwnedCertificate[], type: OwnedCertificate['type']) => certs.filter(c => c.type === type).reduce((n, c) => n + c.quantity, 0);
@@ -45,12 +46,21 @@ describe('the owner\'s totals of 20 Dec 2026 (schema 24)', () => {
 });
 
 describe('a Thanksgiving certificate', () => {
-  it('is tracked but never used for advice, since what it can roll is not known yet', () => {
-    const item = { id: 'hat', name: 'Hat', baseName: 'Hat', slot: 'Head' as const, stats: { ...ZERO_STATS, arrowReduction: 50, luck: 10 }, authenticated: false,
-      authentication: { kind: 'None' as const, effect: '', value: 0 }, favourite: false, createdAt: '', updatedAt: '' };
-    const data: AppData = { ...makeEmptyData(), gear: [item], ownedCertificates: [cert('t', T, 3)] };
-    expect(analyseOwnedCertificates(data)).toEqual([]);
-    expect(authenticatePotential(data, 'hat')).toBeUndefined();
+  const piece = (id: string, slot: 'Head' | 'Back' | 'Wrist', luck: number, arrowReduction: number) => ({ id, name: id, baseName: id, slot, stats: { ...ZERO_STATS, luck, arrowReduction },
+    authenticated: false, authentication: { kind: 'None' as const, effect: '', value: 0 }, favourite: false, createdAt: '', updatedAt: '' });
+  it('is the Certificate of Alienticity: it rolls the six Alien effects on every slot', () => {
+    for (const slot of ['Head', 'Back', 'Wrist'] as const)
+      expect(currentPool(T, slot)).toEqual(['Haggler', 'Anti-Gravity Field', 'Safecracker', 'Grade Re-Roll', 'Exhibitor', 'Rush']);
+    expect(certificateFamily(T)).toBe('Alien');
+    expect(authModelTypeForOwnedCertificate(cert('t', T, 1))).toBe('Certificate of Alienticity');
+    expect(applyRollToItem(piece('hat', 'Head', 10, 50), 'Haggler', 0, 'Certificate of Alienticity').authentication).toMatchObject({ kind: 'Alien', effect: 'Haggler' });
+  });
+  it('is advised on, and never improves auction Luck or Arrow', () => {
+    const data: AppData = { ...makeEmptyData(), gear: [piece('hat', 'Head', 10, 50), piece('pack', 'Back', 20, 40), piece('band', 'Wrist', 30, 30)], ownedCertificates: [cert('t', T, 3)] };
+    const [decision] = analyseOwnedCertificates(data);
+    expect(decision.certificate.type).toBe(T);
+    expect(decision.verdict).toBe('HOLD');
+    for (const target of decision.targets) expect(target.improveChancePct).toEqual({ cautious: 0, central: 0, favourable: 0 });
   });
 });
 

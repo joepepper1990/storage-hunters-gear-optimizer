@@ -1,5 +1,5 @@
 import type { AppData, AuthModelEntry, GearItem, GearStats, MainAuctionContext, OwnedCertificate, Slot } from '../types';
-import { canonicalEffect, certificateAdvisable, certificateFamily, currentPool } from '../authentication';
+import { canonicalEffect, certificateFamily, currentPool } from '../authentication';
 import {
   buildGearLoadouts,
   auctionUtilityOf, buildCompanionLoadouts, companionFront, dynamicLuckCache, type CompanionPair,
@@ -946,7 +946,7 @@ export function analyseOwnedCertificates(data:AppData):OwnedCertificateDecision[
   return scoped(data,()=>analyseOwnedIn(data));
 }
 function analyseOwnedIn(data:AppData):OwnedCertificateDecision[] {
-  const owned=data.ownedCertificates.filter(c=>c.quantity>0&&certificateAdvisable(c.type));
+  const owned=data.ownedCertificates.filter(c=>c.quantity>0);
   if(algorithmIssues(data.settings).length)return owned.map(cert=>analyseCertificate(data,cert));
   const baselines=baselinesFor(data);
   const cache=new Map<string,OwnedCertificateDecision>();
