@@ -1,6 +1,5 @@
 import {useMemo} from 'react';
-import {optimise} from '../engine/optimizer';
-import {arrowBandDistance} from '../engine/scoring';
+import {optimise,setRange} from '../engine/optimizer';
 import {ARROW_MINIMUM} from '../engine/arrowMinimum';
 import {optimiseTrophies,placedCharmLuck} from '../engine/trophies';
 import type {GearLoadoutCollection,GearLoadoutResult} from '../engine/gearLoadouts';
@@ -18,8 +17,7 @@ export function Home({data,setData,best,loadouts,view,queue,onOpen}: {
  const gavels=useMemo(()=>optimiseTrophies(data.trophies,data.trophySettings)[0],[data.trophies,data.trophySettings]);
  const charmLuck=gavels?placedCharmLuck(gavels.trophies):0;
  const all=useMemo(()=>optimise(data.gear,data.settings,Math.max(1,data.gear.length**3)),[data.gear,data.settings]);
- const eligible=useMemo(()=>{const min=all.length?Math.min(...all.map(c=>arrowBandDistance(c.stats.arrowReduction,data.settings))):0;return all.filter(c=>Math.abs(arrowBandDistance(c.stats.arrowReduction,data.settings)-min)<1e-9);},[all,data.settings]);
- const bounds=useMemo(()=>({min:eligible.length?Math.min(...eligible.map(c=>c.stats.luck)):0,max:eligible.length?Math.max(...eligible.map(c=>c.stats.luck)):0,arrow:all.length?Math.max(...all.map(c=>c.stats.arrowReduction)):ARROW_MINIMUM}),[all,eligible]);
+ const bounds=useMemo(()=>{const r=setRange(data.gear,data.settings);return r?{min:r.min,max:r.max,arrow:r.arrow}:{min:0,max:0,arrow:ARROW_MINIMUM};},[data.gear,data.settings]);
  const alternatives=useMemo(()=>{
    const seen=new Set<number>();const rows=[];
    for(const c of all){if(c.stats.arrowReduction===best?.stats.arrowReduction||seen.has(c.stats.arrowReduction))continue;seen.add(c.stats.arrowReduction);rows.push(c);if(rows.length===3)break;}

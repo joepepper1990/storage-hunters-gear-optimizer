@@ -1,4 +1,4 @@
-import { reconcileCurrentGear, reconcileSevenAccessories } from './currentCollection';
+import { makeDecember20Gear, reconcileCurrentGear, reconcileSevenAccessories } from './currentCollection';
 import { validateStatDeltas } from './statDeltas';
 import { DEFAULT_TROPHY_SETTINGS, makeInitialData, LOCKED_DEFAULT_SETTINGS } from '../defaults';
 import { canonicalEffect, currentPool } from '../authentication';
@@ -309,10 +309,12 @@ export function normalizeData(raw: AppData, options: { preserveInventory?: boole
   const certificates = !preserveInventory && !(Number(raw?.schemaVersion) >= 24) ? withCertificateTotals24(storedCertificates) : storedCertificates;
   const snapshotGear = !preserveInventory && !(Number(raw?.schemaVersion) >= 22)
     ? reconcileCurrentGear(storedGear) : storedGear;
+  const gear24 = !preserveInventory && !(Number(raw?.schemaVersion) >= 23) ? reconcileSevenAccessories(snapshotGear) : snapshotGear;
+  // Schema 25: the owner's complete gear of 20 Dec 2026 replaces the records once; matched copies keep
+  // their identity, stars, condition and place. Pieces not in it are no longer owned (owner confirmed).
   return {
-    schemaVersion: 24,
-    gear: !preserveInventory && !(Number(raw?.schemaVersion) >= 23)
-      ? reconcileSevenAccessories(snapshotGear) : snapshotGear,
+    schemaVersion: 25,
+    gear: !preserveInventory && !(Number(raw?.schemaVersion) >= 25) ? makeDecember20Gear(gear24) : gear24,
     settings: normalizeSettings(raw?.settings,Number(raw?.schemaVersion)>=21),
     authModel: canonicaliseAuthModel(normalizeAuthModel(raw?.authModel, initial.authModel, Number(raw?.schemaVersion ?? 0)), initial.authModel),
     rollLog: Array.isArray(raw?.rollLog) ? raw.rollLog.map((roll, index) => canonicalRoll(preserveInventory ? normalizeRollLog(roll, index) : coerceStoredRollLog(roll, index))) : [],

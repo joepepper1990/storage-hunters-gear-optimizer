@@ -120,8 +120,8 @@ describe('schema 23 accessory migration',()=>{
     Object.assign(d,{vehicleParts:[{id:'p'}],trailers:[{id:'t'}],vehicleProfile:{name:'Truck'},vehicleSettings:{speedWeight:1}});
 
     const migrated=normalizeData(d);
-    expect(migrated.schemaVersion).toBe(24);
-    expect(migrated.gear).toHaveLength(85);
+    expect(migrated.schemaVersion).toBe(25);
+    expect(migrated.gear).toHaveLength(230);
     const cow=migrated.gear.find(g=>g.baseName==='Reactor Fedora')!;
     expect(cow).toMatchObject({id:'my-cow',favourite:true,createdAt:'2026-10-01T00:00:00.000Z'});
     expect(migrated.gear.some(g=>g.id==='sold')).toBe(false);
@@ -138,7 +138,7 @@ describe('schema 23 accessory migration',()=>{
     // Saved as schema 23: later edits are kept, never re-seeded.
     const edited={...migrated,gear:migrated.gear.slice(1),trophies:migrated.trophies.slice(1),ownedCertificates:[]};
     const reloaded=normalizeData(JSON.parse(exportJson(edited)));
-    expect(reloaded.gear).toHaveLength(84);
+    expect(reloaded.gear).toHaveLength(229);
     expect(reloaded.trophies).toHaveLength(2);
     expect(reloaded.ownedCertificates).toEqual([]);
   });

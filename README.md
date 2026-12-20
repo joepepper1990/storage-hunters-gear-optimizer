@@ -4,9 +4,13 @@ Mobile-first offline PWA for Storage Hunters: Open World.
 
 [Open the app](https://joepepper1990.github.io/storage-hunters-gear-optimizer/)
 
-## Current authoritative inventory and rules — 21 November 2026
+## Current authoritative inventory and rules — 20 December 2026
 
-The current records contain **85 accessories** (40 Head, 29 Back, 16 Wrist). The original 80-copy inventory came from 78 photos and two reports. A follow-up review identified two existing copies and five genuinely missing copies; none was recorded as sold or disbanded.
+The current records contain **230 accessories** (97 Head, 84 Back, 49 Wrist): the owner's complete gear inventory, transcribed from 246 photos and then checked photo by photo. That check corrected 37 values, two stats, two tag sets and two names to what the game shows. It also added stars for 205 pieces and condition for 157. Pieces that are not in this inventory are no longer recorded as owned.
+
+- [20 December complete gear inventory](docs/audits/2026-12-20-gear-inventory.json)
+
+The 21 November records below are kept as history.
 
 - [Full agreed rules](docs/rules/gear-and-collection.md)
 - [Seven-accessory comparison and decisions](docs/audits/2026-11-21-seven-accessories.md)

@@ -1,0 +1,6898 @@
+{
+  "date": "2026-12-20",
+  "source": "Storage_Hunters_Gear_Inventory.xlsx (owner transcription of All gear .zip: 246 photos, 230 distinct items)",
+  "note": "The owner confirmed this is the complete gear inventory. Stars and condition were not recorded in the sheet. Checked against all 246 photos on 20 Dec 2026: 37 values, 2 stats (G155 Bid Recovery 8.6, G200 Luck 36), 2 tag sets and 2 names corrected to what the game shows; stars and condition added where the selected tile shows them.",
+  "items": [
+    {
+      "source": "G001",
+      "photos": [
+        "IMG_8911.HEIC",
+        "IMG_9046.HEIC"
+      ],
+      "baseName": "Beanie",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": 1,
+      "conditionPct": 82,
+      "displayedValue": 161.71,
+      "displayedStats": {
+        "luck": 10,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 2.3,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G002",
+      "photos": [
+        "IMG_8912.HEIC"
+      ],
+      "baseName": "Cardboard Hat",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": 2,
+      "conditionPct": 97,
+      "displayedValue": 63.37,
+      "displayedStats": {
+        "luck": 10,
+        "arrowReduction": 0,
+        "zone": -5,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 1.4,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G003",
+      "photos": [
+        "IMG_8913.HEIC"
+      ],
+      "baseName": "Cow Dominus",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 99630,
+      "displayedStats": {
+        "luck": 73,
+        "arrowReduction": 43,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G004",
+      "photos": [
+        "IMG_8914.HEIC"
+      ],
+      "baseName": "Crab Void Star",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": 1,
+      "conditionPct": null,
+      "displayedValue": 13431.6,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 14,
+        "tip": -2,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G005",
+      "photos": [
+        "IMG_8915.HEIC"
+      ],
+      "baseName": "Crypto Necklace",
+      "slot": "Head",
+      "mutation": "Secret; Corrupted; Pure",
+      "gradeStars": 2,
+      "conditionPct": 86,
+      "displayedValue": 2334063.6,
+      "displayedStats": {
+        "luck": 121,
+        "arrowReduction": -3,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 5.9,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G006",
+      "photos": [
+        "IMG_8916.HEIC"
+      ],
+      "baseName": "Crypto Necklace",
+      "slot": "Head",
+      "mutation": "Secret",
+      "gradeStars": 3,
+      "conditionPct": 84,
+      "displayedValue": 380952,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": -3,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 8.2,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G007",
+      "photos": [
+        "IMG_8917.HEIC"
+      ],
+      "baseName": "Desert Bandit Mask",
+      "slot": "Head",
+      "mutation": "Exclusive; Mint",
+      "gradeStars": 1,
+      "conditionPct": 100,
+      "displayedValue": 2940,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 15,
+        "recovery": -4,
+        "tip": 0,
+        "npc": 4.5,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G008",
+      "photos": [
+        "IMG_8918.HEIC"
+      ],
+      "baseName": "Desert Hood",
+      "slot": "Head",
+      "mutation": "Exclusive",
+      "gradeStars": 2,
+      "conditionPct": 94,
+      "displayedValue": 25034.4,
+      "displayedStats": {
+        "luck": -5,
+        "arrowReduction": 0,
+        "zone": 38,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G009",
+      "photos": [
+        "IMG_8919.HEIC"
+      ],
+      "baseName": "Fruit Skin Helmet",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": 1,
+      "conditionPct": 94,
+      "displayedValue": 72.29,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 1.2,
+        "tip": -2,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G010",
+      "photos": [
+        "IMG_8920.HEIC"
+      ],
+      "baseName": "Fruit Skin Helmet",
+      "slot": "Head",
+      "mutation": "Woven",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 994.3,
+      "displayedStats": {
+        "luck": 6,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0.81,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G011",
+      "photos": [
+        "IMG_8921.HEIC"
+      ],
+      "baseName": "Gede1984's Fedora",
+      "slot": "Head",
+      "mutation": "Limited",
+      "gradeStars": 2,
+      "conditionPct": 90,
+      "displayedValue": 10368,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 20,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G012",
+      "photos": [
+        "IMG_8922.HEIC"
+      ],
+      "baseName": "Gede1984's Fedora",
+      "slot": "Head",
+      "mutation": "Limited; Pure",
+      "gradeStars": 3,
+      "conditionPct": 77,
+      "displayedValue": 21792,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 26,
+        "recovery": 0,
+        "tip": 0,
+        "npc": -1.5,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G013",
+      "photos": [
+        "IMG_8923.HEIC"
+      ],
+      "baseName": "Ice Crown",
+      "slot": "Head",
+      "mutation": "Exclusive",
+      "gradeStars": 2,
+      "conditionPct": 96,
+      "displayedValue": 119556,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": -3,
+        "zone": 0,
+        "energy": 35,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G014",
+      "photos": [
+        "IMG_8924.HEIC"
+      ],
+      "baseName": "Green Ghillie Mask",
+      "slot": "Head",
+      "mutation": "Hologram",
+      "gradeStars": 1,
+      "conditionPct": 73,
+      "displayedValue": 32312.7,
+      "displayedStats": {
+        "luck": 69,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G015",
+      "photos": [
+        "IMG_8925.HEIC"
+      ],
+      "baseName": "Luxury Fedora",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": 3,
+      "conditionPct": 77,
+      "displayedValue": 439472,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 130,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 26,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G016",
+      "photos": [
+        "IMG_8926.HEIC"
+      ],
+      "baseName": "Music Note Aura",
+      "slot": "Head",
+      "mutation": "Limited",
+      "gradeStars": 1,
+      "conditionPct": 94,
+      "displayedValue": 143472,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 15,
+        "tip": 0,
+        "npc": 8.9,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G017",
+      "photos": [
+        "IMG_8927.HEIC"
+      ],
+      "baseName": "Music Note Aura",
+      "slot": "Head",
+      "mutation": "Limited",
+      "gradeStars": 2,
+      "conditionPct": 97,
+      "displayedValue": 186732,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 47,
+        "energy": 32,
+        "recovery": 0,
+        "tip": 0,
+        "npc": -1.5,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G018",
+      "photos": [
+        "IMG_8928.HEIC"
+      ],
+      "baseName": "Music Note Aura",
+      "slot": "Head",
+      "mutation": "Limited",
+      "gradeStars": 3,
+      "conditionPct": 70,
+      "displayedValue": 246400,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 64,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G019",
+      "photos": [
+        "IMG_8929.HEIC"
+      ],
+      "baseName": "Pearl Dominus",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": 1,
+      "conditionPct": 82,
+      "displayedValue": 233856,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 57,
+        "energy": 0,
+        "recovery": 20,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G020",
+      "photos": [
+        "IMG_8930.HEIC"
+      ],
+      "baseName": "Peaspod's Domino Crown",
+      "slot": "Head",
+      "mutation": "Limited",
+      "gradeStars": 2,
+      "conditionPct": 50,
+      "displayedValue": 7776,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 22,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 5.3,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G021",
+      "photos": [
+        "IMG_8931.HEIC"
+      ],
+      "baseName": "Pickle Hat",
+      "slot": "Head",
+      "mutation": "Exclusive",
+      "gradeStars": 1,
+      "conditionPct": 92,
+      "displayedValue": 3049.2,
+      "displayedStats": {
+        "luck": 30,
+        "arrowReduction": -3,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 7.5,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G022",
+      "photos": [
+        "IMG_8932.HEIC"
+      ],
+      "baseName": "Pickle Crown",
+      "slot": "Head",
+      "mutation": "Exclusive",
+      "gradeStars": 2,
+      "conditionPct": 98,
+      "displayedValue": 368280,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 72,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 49
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G023",
+      "photos": [
+        "IMG_8933.HEIC"
+      ],
+      "baseName": "Pilgrim Fedora",
+      "slot": "Head",
+      "mutation": "Limited; Silver",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 18316.8,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 6.1,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G024",
+      "photos": [
+        "IMG_8934.HEIC"
+      ],
+      "baseName": "Pilgrim Hat",
+      "slot": "Head",
+      "mutation": "Limited",
+      "gradeStars": 2,
+      "conditionPct": 60,
+      "displayedValue": 62370,
+      "displayedStats": {
+        "luck": 72,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": -2,
+        "npc": 11,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G025",
+      "photos": [
+        "IMG_8935.HEIC",
+        "IMG_8937.HEIC"
+      ],
+      "baseName": "Pilot Helm",
+      "slot": "Head",
+      "mutation": "Wet; Mint",
+      "gradeStars": 3,
+      "conditionPct": 100,
+      "displayedValue": 2156,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 13,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G026",
+      "photos": [
+        "IMG_8936.HEIC",
+        "IMG_8938.HEIC"
+      ],
+      "baseName": "Race Car Dominus",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": 2,
+      "conditionPct": 71,
+      "displayedValue": 179010,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 57,
+        "energy": 38,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G027",
+      "photos": [
+        "IMG_8939.HEIC"
+      ],
+      "baseName": "Roasted Turkey Hat",
+      "slot": "Head",
+      "mutation": "Limited",
+      "gradeStars": 1,
+      "conditionPct": 90,
+      "displayedValue": 161280,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 39,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 9.9,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G028",
+      "photos": [
+        "IMG_8940.HEIC"
+      ],
+      "baseName": "Scrap Dominus",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": 1,
+      "conditionPct": 94,
+      "displayedValue": 688.31,
+      "displayedStats": {
+        "luck": -5,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 4.7,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G029",
+      "photos": [
+        "IMG_8941.HEIC"
+      ],
+      "baseName": "Scrap Valk",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": 2,
+      "conditionPct": 86,
+      "displayedValue": 615.38,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 14,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": -1
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G030",
+      "photos": [
+        "IMG_8942.HEIC"
+      ],
+      "baseName": "Scrap Valk",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": 1,
+      "conditionPct": 71,
+      "displayedValue": 395.26,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": -6,
+        "recovery": 0,
+        "tip": 3.2,
+        "npc": 3.2,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G031",
+      "photos": [
+        "IMG_8943.HEIC"
+      ],
+      "baseName": "Snowflake Valk",
+      "slot": "Head",
+      "mutation": "Limited",
+      "gradeStars": 2,
+      "conditionPct": 99,
+      "displayedValue": 551286,
+      "displayedStats": {
+        "luck": 76,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 19,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G032",
+      "photos": [
+        "IMG_8944.HEIC"
+      ],
+      "baseName": "Sharkbite Hat",
+      "slot": "Head",
+      "mutation": "Exclusive",
+      "gradeStars": 2,
+      "conditionPct": 90,
+      "displayedValue": 2165.63,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 8.5
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G033",
+      "photos": [
+        "IMG_8945.HEIC"
+      ],
+      "baseName": "Spec Ops Dominus",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": 1,
+      "conditionPct": 81,
+      "displayedValue": 504504,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 62,
+        "energy": 41,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G034",
+      "photos": [
+        "IMG_8946.HEIC"
+      ],
+      "baseName": "Spec Ops Dominus",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": 2,
+      "conditionPct": 61,
+      "displayedValue": 592488,
+      "displayedStats": {
+        "luck": 98,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 15,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G035",
+      "photos": [
+        "IMG_8947.HEIC"
+      ],
+      "baseName": "Spec Ops Dominus",
+      "slot": "Head",
+      "mutation": "Whipped Cream",
+      "gradeStars": 2,
+      "conditionPct": 80,
+      "displayedValue": 2260440,
+      "displayedStats": {
+        "luck": 96,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 24,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G036",
+      "photos": [
+        "IMG_8948.HEIC"
+      ],
+      "baseName": "Spec Ops Dominus",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": 3,
+      "conditionPct": 82,
+      "displayedValue": 965120,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 80,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 34,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G037",
+      "photos": [
+        "IMG_8949.HEIC"
+      ],
+      "baseName": "Spec Ops Fedora",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": 2,
+      "conditionPct": 98,
+      "displayedValue": 99100.8,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 42,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G038",
+      "photos": [
+        "IMG_8950.HEIC"
+      ],
+      "baseName": "Steampunk Goggle",
+      "slot": "Head",
+      "mutation": "Chrome",
+      "gradeStars": 2,
+      "conditionPct": 84,
+      "displayedValue": 227448,
+      "displayedStats": {
+        "luck": 100,
+        "arrowReduction": 27,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G039",
+      "photos": [
+        "IMG_8951.HEIC"
+      ],
+      "baseName": "Steampunk Valk Helm",
+      "slot": "Head",
+      "mutation": "Gold",
+      "gradeStars": 2,
+      "conditionPct": 79,
+      "displayedValue": 64797.84,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": -3,
+        "zone": 31,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G040",
+      "photos": [
+        "IMG_8952.HEIC"
+      ],
+      "baseName": "Steampunk Valk Helm",
+      "slot": "Head",
+      "mutation": "Gummy",
+      "gradeStars": null,
+      "conditionPct": 50,
+      "displayedValue": 22008,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 5.4,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": ""
+    },
+    {
+      "source": "G041",
+      "photos": [
+        "IMG_8953.HEIC"
+      ],
+      "baseName": "Torn Fedora",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": 1,
+      "conditionPct": 66,
+      "displayedValue": 479.71,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 13,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G042",
+      "photos": [
+        "IMG_8954.HEIC"
+      ],
+      "baseName": "Toxic Fedora",
+      "slot": "Head",
+      "mutation": "Exclusive",
+      "gradeStars": null,
+      "conditionPct": 98,
+      "displayedValue": 27081.6,
+      "displayedStats": {
+        "luck": -5,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 9.2,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": ""
+    },
+    {
+      "source": "G043",
+      "photos": [
+        "IMG_8955.HEIC"
+      ],
+      "baseName": "War Bonnet",
+      "slot": "Head",
+      "mutation": "Limited",
+      "gradeStars": 2,
+      "conditionPct": 82,
+      "displayedValue": 212976,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 54,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 13,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G044",
+      "photos": [
+        "IMG_8956.HEIC"
+      ],
+      "baseName": "War Bonnet",
+      "slot": "Head",
+      "mutation": "Limited",
+      "gradeStars": null,
+      "conditionPct": 77,
+      "displayedValue": 208386,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 22,
+        "tip": 0,
+        "npc": 13,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": ""
+    },
+    {
+      "source": "G045",
+      "photos": [
+        "IMG_8957.HEIC"
+      ],
+      "baseName": "Winter Admin Domino Hat",
+      "slot": "Head",
+      "mutation": "Limited",
+      "gradeStars": 3,
+      "conditionPct": null,
+      "displayedValue": 91520,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 110,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G046",
+      "photos": [
+        "IMG_8958.HEIC"
+      ],
+      "baseName": "Winter Admin Domino Hat",
+      "slot": "Head",
+      "mutation": "Limited",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 69795,
+      "displayedStats": {
+        "luck": 88,
+        "arrowReduction": 53,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G047",
+      "photos": [
+        "IMG_8959.HEIC"
+      ],
+      "baseName": "Winter Admin Dominus",
+      "slot": "Head",
+      "mutation": "Limited",
+      "gradeStars": 1,
+      "conditionPct": 98,
+      "displayedValue": 234360,
+      "displayedStats": {
+        "luck": 86,
+        "arrowReduction": 51,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G048",
+      "photos": [
+        "IMG_8960.HEIC"
+      ],
+      "baseName": "Winter Admin Dominus",
+      "slot": "Head",
+      "mutation": "Limited",
+      "gradeStars": null,
+      "conditionPct": 81,
+      "displayedValue": 280665,
+      "displayedStats": {
+        "luck": 86,
+        "arrowReduction": 51,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": ""
+    },
+    {
+      "source": "G049",
+      "photos": [
+        "IMG_8961.HEIC"
+      ],
+      "baseName": "Winter Admin Dominus",
+      "slot": "Head",
+      "mutation": "Limited",
+      "gradeStars": 1,
+      "conditionPct": 80,
+      "displayedValue": 217350,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 14,
+        "npc": 14,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G050",
+      "photos": [
+        "IMG_8962.HEIC"
+      ],
+      "baseName": "Wooden Domino Crown",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": 2,
+      "conditionPct": 65,
+      "displayedValue": 674.93,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 23,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G051",
+      "photos": [
+        "IMG_8963.HEIC"
+      ],
+      "baseName": "loveliestgoat's Opal King of the Night",
+      "slot": "Head",
+      "mutation": "Limited",
+      "gradeStars": 1,
+      "conditionPct": 65,
+      "displayedValue": 7224,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": -5,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 4.8,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G052",
+      "photos": [
+        "IMG_8964.HEIC",
+        "IMG_9093.HEIC"
+      ],
+      "baseName": "Tactical Vest",
+      "slot": "Back",
+      "mutation": "Chrome",
+      "gradeStars": 2,
+      "conditionPct": 71,
+      "displayedValue": 203355.36,
+      "displayedStats": {
+        "luck": 110,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 8.2,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": "Golden Hour",
+        "value": 1.2,
+        "description": "+1.2% luck per minute while equipped, up to 100% per session"
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G053",
+      "photos": [
+        "IMG_8965.HEIC"
+      ],
+      "baseName": "Axolotl Backpack",
+      "slot": "Back",
+      "mutation": "Chrome",
+      "gradeStars": null,
+      "conditionPct": 77,
+      "displayedValue": 44128.8,
+      "displayedStats": {
+        "luck": 94,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 19,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": ""
+    },
+    {
+      "source": "G054",
+      "photos": [
+        "IMG_8966.HEIC"
+      ],
+      "baseName": "Bullet Sash",
+      "slot": "Back",
+      "mutation": "Ruby",
+      "gradeStars": null,
+      "conditionPct": 85,
+      "displayedValue": 1085700,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 25,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": ""
+    },
+    {
+      "source": "G055",
+      "photos": [
+        "IMG_8967.HEIC"
+      ],
+      "baseName": "Bullet Sash",
+      "slot": "Back",
+      "mutation": "None",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 11610,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": -5,
+        "energy": 31,
+        "recovery": 16,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G056",
+      "photos": [
+        "IMG_8968.HEIC"
+      ],
+      "baseName": "Cardboard Backpack",
+      "slot": "Back",
+      "mutation": "None",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 56.61,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0.81,
+        "walk": 2.7
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G057",
+      "photos": [
+        "IMG_8969.HEIC"
+      ],
+      "baseName": "Christmas Suspenders Backpack",
+      "slot": "Back",
+      "mutation": "Limited; Gold",
+      "gradeStars": 1,
+      "conditionPct": null,
+      "displayedValue": 530712,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 31,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G058",
+      "photos": [
+        "IMG_8970.HEIC"
+      ],
+      "baseName": "Cow Backpack",
+      "slot": "Back",
+      "mutation": "Woven",
+      "gradeStars": 3,
+      "conditionPct": 53,
+      "displayedValue": 6090,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": -3,
+        "zone": 6,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G059",
+      "photos": [
+        "IMG_8971.HEIC"
+      ],
+      "baseName": "Christmas Suspenders Backpack",
+      "slot": "Back",
+      "mutation": "Limited",
+      "gradeStars": 1,
+      "conditionPct": null,
+      "displayedValue": 109746,
+      "displayedStats": {
+        "luck": 55,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 28,
+        "recovery": 0,
+        "tip": 0,
+        "npc": -1.5,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G060",
+      "photos": [
+        "IMG_8972.HEIC"
+      ],
+      "baseName": "Crab Backpack",
+      "slot": "Back",
+      "mutation": "Ruby",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 427204.8,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 26,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": -1
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G061",
+      "photos": [
+        "IMG_8973.HEIC"
+      ],
+      "baseName": "Crab Backpack",
+      "slot": "Back",
+      "mutation": "Silver; Sapphire",
+      "gradeStars": 2,
+      "conditionPct": 72,
+      "displayedValue": 445953.6,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 6.1,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G062",
+      "photos": [
+        "IMG_8974.HEIC"
+      ],
+      "baseName": "Dark Heart Backpack",
+      "slot": "Back",
+      "mutation": "Exclusive",
+      "gradeStars": 1,
+      "conditionPct": 83,
+      "displayedValue": 244650,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 40,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 35
+      },
+      "authentication": {
+        "effect": "Droughtbreaker",
+        "value": 18,
+        "description": "+18 Luck per auction without mutation, up to 5 stacks"
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G063",
+      "photos": [
+        "IMG_8975.HEIC"
+      ],
+      "baseName": "Crab Backpack",
+      "slot": "Back",
+      "mutation": "Gold",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 15400.8,
+      "displayedStats": {
+        "luck": 52,
+        "arrowReduction": 19,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": -1
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G064",
+      "photos": [
+        "IMG_8976.HEIC"
+      ],
+      "baseName": "Elegant Business Backpack",
+      "slot": "Back",
+      "mutation": "Void",
+      "gradeStars": 1,
+      "conditionPct": null,
+      "displayedValue": 48914.25,
+      "displayedStats": {
+        "luck": 103,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 11,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": "Focused",
+        "value": 28,
+        "description": "+28% to Luck"
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "focusedBaseLuck": 80.0,
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G065",
+      "photos": [
+        "IMG_8977.HEIC"
+      ],
+      "baseName": "Gede1984 Plushy Backpack",
+      "slot": "Back",
+      "mutation": "Limited",
+      "gradeStars": 2,
+      "conditionPct": 93,
+      "displayedValue": 8529.3,
+      "displayedStats": {
+        "luck": 34,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 5.1,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G066",
+      "photos": [
+        "IMG_8978.HEIC"
+      ],
+      "baseName": "Laptop in Backpack",
+      "slot": "Back",
+      "mutation": "Limited; Silver; Ruby",
+      "gradeStars": 2,
+      "conditionPct": 95,
+      "displayedValue": 582120,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 8.8
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G067",
+      "photos": [
+        "IMG_8979.HEIC"
+      ],
+      "baseName": "Green Ghillie Vest",
+      "slot": "Back",
+      "mutation": "Dune; Sandy",
+      "gradeStars": 1,
+      "conditionPct": null,
+      "displayedValue": 76734,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 7.9,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G068",
+      "photos": [
+        "IMG_8980.HEIC"
+      ],
+      "baseName": "Lethal682 Plushy Backpack",
+      "slot": "Back",
+      "mutation": "Limited",
+      "gradeStars": 2,
+      "conditionPct": 98,
+      "displayedValue": 8704.8,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 22,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G069",
+      "photos": [
+        "IMG_8981.HEIC"
+      ],
+      "baseName": "Luxury Backpack",
+      "slot": "Back",
+      "mutation": "None",
+      "gradeStars": 1,
+      "conditionPct": 82,
+      "displayedValue": 222942.72,
+      "displayedStats": {
+        "luck": 71,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 10,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G070",
+      "photos": [
+        "IMG_8982.HEIC"
+      ],
+      "baseName": "Luxury Backpack",
+      "slot": "Back",
+      "mutation": "None",
+      "gradeStars": 2,
+      "conditionPct": 68,
+      "displayedValue": 269343.36,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 39,
+        "recovery": 19,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G071",
+      "photos": [
+        "IMG_8983.HEIC"
+      ],
+      "baseName": "Luxury Backpack",
+      "slot": "Back",
+      "mutation": "None",
+      "gradeStars": null,
+      "conditionPct": null,
+      "displayedValue": 232502.4,
+      "displayedStats": {
+        "luck": 104,
+        "arrowReduction": 21,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 16,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": "Bid Arrow Speed",
+        "value": -21,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": ""
+    },
+    {
+      "source": "G072",
+      "photos": [
+        "IMG_8984.HEIC"
+      ],
+      "baseName": "Medic Backpack",
+      "slot": "Back",
+      "mutation": "Gold",
+      "gradeStars": 1,
+      "conditionPct": 51,
+      "displayedValue": 36469.44,
+      "displayedStats": {
+        "luck": -5,
+        "arrowReduction": 0,
+        "zone": 28,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G073",
+      "photos": [
+        "IMG_8985.HEIC",
+        "IMG_9038.HEIC"
+      ],
+      "baseName": "Medic Backpack",
+      "slot": "Back",
+      "mutation": "Sapphire",
+      "gradeStars": 3,
+      "conditionPct": 65,
+      "displayedValue": 1114560,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 32,
+        "recovery": -4,
+        "tip": 0,
+        "npc": 9.4,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G074",
+      "photos": [
+        "IMG_8986.HEIC",
+        "IMG_9036.HEIC",
+        "IMG_9037.HEIC"
+      ],
+      "baseName": "Medic Backpack",
+      "slot": "Back",
+      "mutation": "Ruby",
+      "gradeStars": 2,
+      "conditionPct": 92,
+      "displayedValue": 1552478.4,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 19,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 5.5,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G075",
+      "photos": [
+        "IMG_8987.HEIC",
+        "IMG_9035.HEIC"
+      ],
+      "baseName": "Medic Backpack",
+      "slot": "Back",
+      "mutation": "Ruby",
+      "gradeStars": 3,
+      "conditionPct": 91,
+      "displayedValue": 2290464,
+      "displayedStats": {
+        "luck": 58,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 8.6,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G076",
+      "photos": [
+        "IMG_8988.HEIC"
+      ],
+      "baseName": "Medic Backpack",
+      "slot": "Back",
+      "mutation": "None",
+      "gradeStars": 2,
+      "conditionPct": 57,
+      "displayedValue": 12072.24,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": -3,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 11,
+        "tip": 0,
+        "npc": 6.6,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G077",
+      "photos": [
+        "IMG_8989.HEIC"
+      ],
+      "baseName": "Melting Heart Backpack",
+      "slot": "Back",
+      "mutation": "Exclusive",
+      "gradeStars": 2,
+      "conditionPct": 96,
+      "displayedValue": 358668,
+      "displayedStats": {
+        "luck": 92,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 14,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G078",
+      "photos": [
+        "IMG_8990.HEIC"
+      ],
+      "baseName": "Pink Jewel Backpack",
+      "slot": "Back",
+      "mutation": "None",
+      "gradeStars": null,
+      "conditionPct": 79,
+      "displayedValue": 36548.4,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 24,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": ""
+    },
+    {
+      "source": "G079",
+      "photos": [
+        "IMG_8991.HEIC"
+      ],
+      "baseName": "Penguin Backpack",
+      "slot": "Back",
+      "mutation": "Exclusive",
+      "gradeStars": 2,
+      "conditionPct": 83,
+      "displayedValue": 213894,
+      "displayedStats": {
+        "luck": 75,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 19,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G080",
+      "photos": [
+        "IMG_8992.HEIC"
+      ],
+      "baseName": "Roasted Turkey Backpack",
+      "slot": "Back",
+      "mutation": "Limited; Gold",
+      "gradeStars": 2,
+      "conditionPct": 77,
+      "displayedValue": 186321.6,
+      "displayedStats": {
+        "luck": -5,
+        "arrowReduction": 31,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 7.7,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G081",
+      "photos": [
+        "IMG_8993.HEIC"
+      ],
+      "baseName": "Shark Tail Backpack",
+      "slot": "Back",
+      "mutation": "Exclusive",
+      "gradeStars": 2,
+      "conditionPct": 81,
+      "displayedValue": 8571.12,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 9.2,
+        "recovery": 0,
+        "tip": 0,
+        "npc": -1.5,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G082",
+      "photos": [
+        "IMG_8994.HEIC"
+      ],
+      "baseName": "Steampunk Jacket",
+      "slot": "Back",
+      "mutation": "Secret",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 1029510,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 32,
+        "energy": 22,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G083",
+      "photos": [
+        "IMG_8995.HEIC"
+      ],
+      "baseName": "Steampunk Jacket",
+      "slot": "Back",
+      "mutation": "Hologram",
+      "gradeStars": 1,
+      "conditionPct": null,
+      "displayedValue": 232407,
+      "displayedStats": {
+        "luck": 83,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 4.7,
+        "walk": -1
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G084",
+      "photos": [
+        "IMG_8996.HEIC"
+      ],
+      "baseName": "Tactical Vest",
+      "slot": "Back",
+      "mutation": "Gold; Silver; Deep Fried",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 2335979.52,
+      "displayedStats": {
+        "luck": 56,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G085",
+      "photos": [
+        "IMG_8997.HEIC"
+      ],
+      "baseName": "Tactical Vest",
+      "slot": "Back",
+      "mutation": "Gold; Sapphire; Fortified",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 16930944,
+      "displayedStats": {
+        "luck": -5,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 23,
+        "recovery": 12,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G086",
+      "photos": [
+        "IMG_8998.HEIC"
+      ],
+      "baseName": "Tactical Vest",
+      "slot": "Back",
+      "mutation": "None",
+      "gradeStars": 1,
+      "conditionPct": null,
+      "displayedValue": 14194.32,
+      "displayedStats": {
+        "luck": 48,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": -2,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G087",
+      "photos": [
+        "IMG_8999.HEIC"
+      ],
+      "baseName": "Tactical Vest",
+      "slot": "Back",
+      "mutation": "None",
+      "gradeStars": 3,
+      "conditionPct": 66,
+      "displayedValue": 24537.6,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 44,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 11,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G088",
+      "photos": [
+        "IMG_9001.HEIC"
+      ],
+      "baseName": "Tangled in Lights Backpack",
+      "slot": "Back",
+      "mutation": "Limited",
+      "gradeStars": 1,
+      "conditionPct": 56,
+      "displayedValue": 112476,
+      "displayedStats": {
+        "luck": 57,
+        "arrowReduction": 33,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": -2,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G089",
+      "photos": [
+        "IMG_9002.HEIC"
+      ],
+      "baseName": "Tangled in Lights Backpack",
+      "slot": "Back",
+      "mutation": "Limited",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 158652,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 32,
+        "zone": 0,
+        "energy": -6,
+        "recovery": 0,
+        "tip": 8.1,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G090",
+      "photos": [
+        "IMG_9003.HEIC"
+      ],
+      "baseName": "Tangled in Lights Backpack",
+      "slot": "Back",
+      "mutation": "Limited; Gold; Silver",
+      "gradeStars": 1,
+      "conditionPct": 91,
+      "displayedValue": 1052688,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 28,
+        "zone": 0,
+        "energy": -6,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G091",
+      "photos": [
+        "IMG_9004.HEIC"
+      ],
+      "baseName": "Tangled in Lights Backpack",
+      "slot": "Back",
+      "mutation": "Limited",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 157950,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": -3,
+        "zone": 0,
+        "energy": 31,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G092",
+      "photos": [
+        "IMG_9005.HEIC"
+      ],
+      "baseName": "Tunneler's Backpack",
+      "slot": "Back",
+      "mutation": "None",
+      "gradeStars": 2,
+      "conditionPct": 75,
+      "displayedValue": 26730,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 46,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 9.2,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G093",
+      "photos": [
+        "IMG_9006.HEIC"
+      ],
+      "baseName": "Winter Admin Backpack",
+      "slot": "Back",
+      "mutation": "Limited; Secret",
+      "gradeStars": 1,
+      "conditionPct": 51,
+      "displayedValue": 244818,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 23,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 4.5,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G094",
+      "photos": [
+        "IMG_9007.HEIC"
+      ],
+      "baseName": "Winter Shirt",
+      "slot": "Back",
+      "mutation": "Exclusive",
+      "gradeStars": 2,
+      "conditionPct": 87,
+      "displayedValue": 6399,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 15,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G095",
+      "photos": [
+        "IMG_9008.HEIC"
+      ],
+      "baseName": "Winter Bow Backpack",
+      "slot": "Back",
+      "mutation": "Exclusive",
+      "gradeStars": 2,
+      "conditionPct": 98,
+      "displayedValue": 33480,
+      "displayedStats": {
+        "luck": -5,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 11,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G096",
+      "photos": [
+        "IMG_9009.HEIC"
+      ],
+      "baseName": "rahhhdgdg's Black Cat Backpack",
+      "slot": "Back",
+      "mutation": "Limited; Rainbow",
+      "gradeStars": 3,
+      "conditionPct": null,
+      "displayedValue": 1149200,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": -5,
+        "energy": 0,
+        "recovery": 12,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G097",
+      "photos": [
+        "IMG_9010.HEIC"
+      ],
+      "baseName": "rahhhdgdg's Black Cat Backpack",
+      "slot": "Back",
+      "mutation": "Limited",
+      "gradeStars": 3,
+      "conditionPct": 76,
+      "displayedValue": 11752,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 38,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G098",
+      "photos": [
+        "IMG_9011.HEIC",
+        "IMG_9132.HEIC"
+      ],
+      "baseName": "Jellyfish Wristband",
+      "slot": "Wrist",
+      "mutation": "Diamond",
+      "gradeStars": 2,
+      "conditionPct": 73,
+      "displayedValue": 23120.64,
+      "displayedStats": {
+        "luck": 54,
+        "arrowReduction": 32,
+        "zone": 0,
+        "energy": 24,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": -1
+      },
+      "authentication": {
+        "effect": "Energy Drink Time",
+        "value": 24,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G099",
+      "photos": [
+        "IMG_9012.HEIC"
+      ],
+      "baseName": "Admin Watch",
+      "slot": "Wrist",
+      "mutation": "Limited",
+      "gradeStars": 2,
+      "conditionPct": 92,
+      "displayedValue": 7840.8,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 23,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G100",
+      "photos": [
+        "IMG_9013.HEIC"
+      ],
+      "baseName": "Baby Turkey Handbag",
+      "slot": "Wrist",
+      "mutation": "Limited",
+      "gradeStars": 1,
+      "conditionPct": null,
+      "displayedValue": 35683.2,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 49,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 9.9,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G101",
+      "photos": [
+        "IMG_9014.HEIC"
+      ],
+      "baseName": "Autumn Fox Wristband",
+      "slot": "Wrist",
+      "mutation": "Exclusive",
+      "gradeStars": 1,
+      "conditionPct": null,
+      "displayedValue": 77280,
+      "displayedStats": {
+        "luck": 50,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": -6,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G102",
+      "photos": [
+        "IMG_9015.HEIC"
+      ],
+      "baseName": "Christmas Wristband",
+      "slot": "Wrist",
+      "mutation": "Limited",
+      "gradeStars": 1,
+      "conditionPct": null,
+      "displayedValue": 77292.6,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 5.1,
+        "npc": 5.1,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G103",
+      "photos": [
+        "IMG_9016.HEIC"
+      ],
+      "baseName": "Flower Wristband",
+      "slot": "Wrist",
+      "mutation": "None",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 953.28,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 18,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 4.5,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G104",
+      "photos": [
+        "IMG_9017.HEIC"
+      ],
+      "baseName": "Kevlar Shield",
+      "slot": "Wrist",
+      "mutation": "Secret",
+      "gradeStars": 1,
+      "conditionPct": null,
+      "displayedValue": 670341,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 24,
+        "energy": -6,
+        "recovery": 8.3,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G105",
+      "photos": [
+        "IMG_9018.HEIC"
+      ],
+      "baseName": "Jellyfish Wristband",
+      "slot": "Wrist",
+      "mutation": "Corrupted",
+      "gradeStars": 2,
+      "conditionPct": 80,
+      "displayedValue": 17884.8,
+      "displayedStats": {
+        "luck": 57,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G106",
+      "photos": [
+        "IMG_9019.HEIC"
+      ],
+      "baseName": "Kevlar Shield",
+      "slot": "Wrist",
+      "mutation": "Ruby",
+      "gradeStars": 2,
+      "conditionPct": 70,
+      "displayedValue": 1790316,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 26,
+        "zone": 32,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G107",
+      "photos": [
+        "IMG_9020.HEIC"
+      ],
+      "baseName": "Kevlar Shield",
+      "slot": "Wrist",
+      "mutation": "Void; Silver",
+      "gradeStars": 2,
+      "conditionPct": 82,
+      "displayedValue": 1201435.2,
+      "displayedStats": {
+        "luck": -5,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 5.1,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G108",
+      "photos": [
+        "IMG_9021.HEIC"
+      ],
+      "baseName": "Military Bullet Wristband",
+      "slot": "Wrist",
+      "mutation": "Emerald",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 404913.6,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": -4,
+        "tip": 7.8,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G109",
+      "photos": [
+        "IMG_9022.HEIC"
+      ],
+      "baseName": "Luxury Wristband",
+      "slot": "Wrist",
+      "mutation": "None",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 32361.12,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": -5,
+        "energy": 0,
+        "recovery": 16,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G110",
+      "photos": [
+        "IMG_9023.HEIC",
+        "IMG_9039.HEIC"
+      ],
+      "baseName": "Military Bullet Wristband",
+      "slot": "Wrist",
+      "mutation": "Ruby",
+      "gradeStars": 2,
+      "conditionPct": 53,
+      "displayedValue": 1097296.2,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": -5,
+        "energy": 22,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G111",
+      "photos": [
+        "IMG_9024.HEIC"
+      ],
+      "baseName": "Military Bullet Wristband",
+      "slot": "Wrist",
+      "mutation": "Silver; Cranberry Crush",
+      "gradeStars": 2,
+      "conditionPct": 73,
+      "displayedValue": 547911,
+      "displayedStats": {
+        "luck": 50,
+        "arrowReduction": 17,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 18
+      },
+      "authentication": {
+        "effect": "Bid Arrow Speed",
+        "value": -17,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G112",
+      "photos": [
+        "IMG_9025.HEIC"
+      ],
+      "baseName": "Military Stopwatch Wristband",
+      "slot": "Wrist",
+      "mutation": "Corrupted",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 91533.24,
+      "displayedStats": {
+        "luck": -5,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 24,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G113",
+      "photos": [
+        "IMG_9026.HEIC"
+      ],
+      "baseName": "Military Stopwatch Wristband",
+      "slot": "Wrist",
+      "mutation": "Gold; Silver",
+      "gradeStars": 1,
+      "conditionPct": null,
+      "displayedValue": 107493.12,
+      "displayedStats": {
+        "luck": 57,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 5.8,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G114",
+      "photos": [
+        "IMG_9027.HEIC"
+      ],
+      "baseName": "Military Stopwatch Wristband",
+      "slot": "Wrist",
+      "mutation": "Woven",
+      "gradeStars": 1,
+      "conditionPct": null,
+      "displayedValue": 148995,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 17,
+        "zone": -5,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G115",
+      "photos": [
+        "IMG_9028.HEIC"
+      ],
+      "baseName": "Military Stopwatch Wristband",
+      "slot": "Wrist",
+      "mutation": "Chrome",
+      "gradeStars": 2,
+      "conditionPct": 90,
+      "displayedValue": 200620.8,
+      "displayedStats": {
+        "luck": 102,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 23,
+        "recovery": -4,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G116",
+      "photos": [
+        "IMG_9029.HEIC"
+      ],
+      "baseName": "Rope Bracelet",
+      "slot": "Wrist",
+      "mutation": "None",
+      "gradeStars": 2,
+      "conditionPct": 90,
+      "displayedValue": 210.9,
+      "displayedStats": {
+        "luck": -5,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 2.3,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G117",
+      "photos": [
+        "IMG_9030.HEIC"
+      ],
+      "baseName": "Rope Bracelet",
+      "slot": "Wrist",
+      "mutation": "Mint",
+      "gradeStars": 3,
+      "conditionPct": 100,
+      "displayedValue": 308,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 18,
+        "energy": 12,
+        "recovery": -4,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G118",
+      "photos": [
+        "IMG_9031.HEIC"
+      ],
+      "baseName": "Safe Wristband",
+      "slot": "Wrist",
+      "mutation": "None",
+      "gradeStars": 3,
+      "conditionPct": 82,
+      "displayedValue": 850.18,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 7.6,
+        "tip": 0,
+        "npc": 4.6,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G119",
+      "photos": [
+        "IMG_9032.HEIC"
+      ],
+      "baseName": "Santa Staff",
+      "slot": "Wrist",
+      "mutation": "Exclusive",
+      "gradeStars": 1,
+      "conditionPct": null,
+      "displayedValue": 126525,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 44,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 8.6,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G120",
+      "photos": [
+        "IMG_9033.HEIC"
+      ],
+      "baseName": "Snowflake Watch",
+      "slot": "Wrist",
+      "mutation": "Exclusive",
+      "gradeStars": 2,
+      "conditionPct": 81,
+      "displayedValue": 22453.2,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": -3,
+        "zone": 0,
+        "energy": 22,
+        "recovery": 11,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G121",
+      "photos": [
+        "IMG_9034.HEIC"
+      ],
+      "baseName": "Satellite Dish Wristband",
+      "slot": "Wrist",
+      "mutation": "None",
+      "gradeStars": 1,
+      "conditionPct": 93,
+      "displayedValue": 667.82,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 7.5
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G122",
+      "photos": [
+        "IMG_9047.HEIC"
+      ],
+      "baseName": "Airforce Ice Crown",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": 1,
+      "conditionPct": 94,
+      "displayedValue": 97356,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 35,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 6.9,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G123",
+      "photos": [
+        "IMG_9048.HEIC"
+      ],
+      "baseName": "Autumn Dominus",
+      "slot": "Head",
+      "mutation": "Exclusive",
+      "gradeStars": 3,
+      "conditionPct": 85,
+      "displayedValue": 555540,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 82,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 20,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G124",
+      "photos": [
+        "IMG_9049.HEIC",
+        "IMG_9160.HEIC"
+      ],
+      "baseName": "Ancient Golem Dominus",
+      "slot": "Head",
+      "mutation": "Hologram",
+      "gradeStars": 3,
+      "conditionPct": 59,
+      "displayedValue": 6520800,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 60,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 18,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G125",
+      "photos": [
+        "IMG_9050.HEIC"
+      ],
+      "baseName": "Autumn Valk",
+      "slot": "Head",
+      "mutation": "Exclusive",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 255960,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 12,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G126",
+      "photos": [
+        "IMG_9051.HEIC"
+      ],
+      "baseName": "Bear Cap",
+      "slot": "Head",
+      "mutation": "Silver",
+      "gradeStars": 2,
+      "conditionPct": 56,
+      "displayedValue": 31492.8,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 16,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 16
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G127",
+      "photos": [
+        "IMG_9052.HEIC"
+      ],
+      "baseName": "Candy Corn Antlers",
+      "slot": "Head",
+      "mutation": "Limited",
+      "gradeStars": null,
+      "conditionPct": 91,
+      "displayedValue": 3643.92,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 3,
+        "npc": -1.5,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": ""
+    },
+    {
+      "source": "G128",
+      "photos": [
+        "IMG_9053.HEIC"
+      ],
+      "baseName": "Builder Hat",
+      "slot": "Head",
+      "mutation": "Limited",
+      "gradeStars": null,
+      "conditionPct": 58,
+      "displayedValue": 1048.32,
+      "displayedStats": {
+        "luck": 13,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 2,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": ""
+    },
+    {
+      "source": "G129",
+      "photos": [
+        "IMG_9054.HEIC"
+      ],
+      "baseName": "Cow Dominus",
+      "slot": "Head",
+      "mutation": "Gold",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 382320,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 50,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 10,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G130",
+      "photos": [
+        "IMG_9055.HEIC"
+      ],
+      "baseName": "Drumstick Crown",
+      "slot": "Head",
+      "mutation": "Limited",
+      "gradeStars": null,
+      "conditionPct": 83,
+      "displayedValue": 57784,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": -6,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 27
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": ""
+    },
+    {
+      "source": "G131",
+      "photos": [
+        "IMG_9056.HEIC"
+      ],
+      "baseName": "Electrical Fedora",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 109350,
+      "displayedStats": {
+        "luck": 73,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 11,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G132",
+      "photos": [
+        "IMG_9057.HEIC"
+      ],
+      "baseName": "Duck Valk",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 39852,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 13,
+        "tip": 7.6,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G133",
+      "photos": [
+        "IMG_9058.HEIC"
+      ],
+      "baseName": "Fireman Hat",
+      "slot": "Head",
+      "mutation": "Gem",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 34131.24,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 31,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G134",
+      "photos": [
+        "IMG_9059.HEIC"
+      ],
+      "baseName": "Forest Spirit Hat",
+      "slot": "Head",
+      "mutation": "Exclusive",
+      "gradeStars": 1,
+      "conditionPct": 74,
+      "displayedValue": 541.55,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": -5,
+        "energy": 21,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G135",
+      "photos": [
+        "IMG_9060.HEIC"
+      ],
+      "baseName": "Lethal682's Antlers",
+      "slot": "Head",
+      "mutation": "Limited",
+      "gradeStars": 1,
+      "conditionPct": 67,
+      "displayedValue": 5286.12,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 30,
+        "zone": 0,
+        "energy": -6,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 25
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G136",
+      "photos": [
+        "IMG_9061.HEIC"
+      ],
+      "baseName": "Green Ghillie Mask",
+      "slot": "Head",
+      "mutation": "Void",
+      "gradeStars": null,
+      "conditionPct": 68,
+      "displayedValue": 94764.6,
+      "displayedStats": {
+        "luck": 88,
+        "arrowReduction": -3,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": ""
+    },
+    {
+      "source": "G137",
+      "photos": [
+        "IMG_9062.HEIC"
+      ],
+      "baseName": "Luxury Crown",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": 1,
+      "conditionPct": null,
+      "displayedValue": 36516.48,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 29,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 7.2,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G138",
+      "photos": [
+        "IMG_9063.HEIC"
+      ],
+      "baseName": "Moose Hat",
+      "slot": "Head",
+      "mutation": "Exclusive",
+      "gradeStars": null,
+      "conditionPct": 99,
+      "displayedValue": 73206,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 7.8,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": ""
+    },
+    {
+      "source": "G139",
+      "photos": [
+        "IMG_9064.HEIC"
+      ],
+      "baseName": "Pickle Hat",
+      "slot": "Head",
+      "mutation": "Exclusive",
+      "gradeStars": 2,
+      "conditionPct": 90,
+      "displayedValue": null,
+      "displayedStats": {
+        "luck": 46,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 11,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "Value not visible",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G140",
+      "photos": [
+        "IMG_9065.HEIC"
+      ],
+      "baseName": "Pearl Dominus",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": null,
+      "conditionPct": 92,
+      "displayedValue": null,
+      "displayedStats": {
+        "luck": 84,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 13,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "Value not visible"
+    },
+    {
+      "source": "G141",
+      "photos": [
+        "IMG_9066.HEIC"
+      ],
+      "baseName": "Pickle Necklace",
+      "slot": "Head",
+      "mutation": "Exclusive",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 5088.96,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 9.2,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G142",
+      "photos": [
+        "IMG_9067.HEIC"
+      ],
+      "baseName": "Pickle Necklace",
+      "slot": "Head",
+      "mutation": "Exclusive",
+      "gradeStars": 1,
+      "conditionPct": 95,
+      "displayedValue": 3910.2,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 23,
+        "energy": -6,
+        "recovery": 0,
+        "tip": 4.7,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G143",
+      "photos": [
+        "IMG_9068.HEIC"
+      ],
+      "baseName": "Programmer Sombrero",
+      "slot": "Head",
+      "mutation": "Limited",
+      "gradeStars": null,
+      "conditionPct": 65,
+      "displayedValue": 5805,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 6.3,
+        "npc": 6.3,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": ""
+    },
+    {
+      "source": "G144",
+      "photos": [
+        "IMG_9069.HEIC"
+      ],
+      "baseName": "Pilgrim Fedora",
+      "slot": "Head",
+      "mutation": "Limited",
+      "gradeStars": 1,
+      "conditionPct": 77,
+      "displayedValue": 7627.2,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 8.4,
+        "tip": 0,
+        "npc": -1.5,
+        "walk": 17
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G145",
+      "photos": [
+        "IMG_9070.HEIC"
+      ],
+      "baseName": "Pumpkin Boss Hat",
+      "slot": "Head",
+      "mutation": "Limited",
+      "gradeStars": 3,
+      "conditionPct": null,
+      "displayedValue": 88000,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 14,
+        "walk": -1
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G146",
+      "photos": [
+        "IMG_9071.HEIC"
+      ],
+      "baseName": "Race Car Dominus",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": null,
+      "conditionPct": 91,
+      "displayedValue": 195210,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 45,
+        "zone": 0,
+        "energy": 38,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": ""
+    },
+    {
+      "source": "G147",
+      "photos": [
+        "IMG_9072.HEIC"
+      ],
+      "baseName": "Reactor Dominus",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": 1,
+      "conditionPct": null,
+      "displayedValue": 155232,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 16,
+        "tip": 0,
+        "npc": 0,
+        "walk": 31
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G148",
+      "photos": [
+        "IMG_9073.HEIC"
+      ],
+      "baseName": "Race Valk",
+      "slot": "Head",
+      "mutation": "Cobwebbed",
+      "gradeStars": 3,
+      "conditionPct": 56,
+      "displayedValue": 118656,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 76,
+        "zone": 0,
+        "energy": 64,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 7.7,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": "NPC Offers Bonus",
+        "value": 7.7,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G149",
+      "photos": [
+        "IMG_9074.HEIC"
+      ],
+      "baseName": "Reactor Dominus",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": 2,
+      "conditionPct": 58,
+      "displayedValue": 185328,
+      "displayedStats": {
+        "luck": 73,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 36,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G150",
+      "photos": [
+        "IMG_9075.HEIC"
+      ],
+      "baseName": "Reactor Fedora",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 53136,
+      "displayedStats": {
+        "luck": 75,
+        "arrowReduction": 45,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": "Mutated Luck",
+        "value": null,
+        "description": "Each worn accessory adds luck based on its mutator"
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G151",
+      "photos": [
+        "IMG_9076.HEIC"
+      ],
+      "baseName": "Royal Dominus",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": 3,
+      "conditionPct": null,
+      "displayedValue": 493960,
+      "displayedStats": {
+        "luck": 120,
+        "arrowReduction": 0,
+        "zone": 90,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": "Overcharged",
+        "value": 6,
+        "description": "Energy Drinks grant 6% more luck"
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G152",
+      "photos": [
+        "IMG_9077.HEIC"
+      ],
+      "baseName": "Roasted Turkey Dominus",
+      "slot": "Head",
+      "mutation": "Limited",
+      "gradeStars": null,
+      "conditionPct": 73,
+      "displayedValue": 210735,
+      "displayedStats": {
+        "luck": 67,
+        "arrowReduction": 40,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": ""
+    },
+    {
+      "source": "G153",
+      "photos": [
+        "IMG_9078.HEIC"
+      ],
+      "baseName": "Rubber Duck",
+      "slot": "Head",
+      "mutation": "Exclusive",
+      "gradeStars": 1,
+      "conditionPct": 87,
+      "displayedValue": 143.22,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 7.5,
+        "recovery": 3.8,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G154",
+      "photos": [
+        "IMG_9079.HEIC"
+      ],
+      "baseName": "Santa's Hat",
+      "slot": "Head",
+      "mutation": "Limited; Silver",
+      "gradeStars": 1,
+      "conditionPct": 69,
+      "displayedValue": 220752,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 35,
+        "zone": 44,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G155",
+      "photos": [
+        "IMG_9080.HEIC"
+      ],
+      "baseName": "Sharkbite Hat",
+      "slot": "Head",
+      "mutation": "Exclusive; Spotless",
+      "gradeStars": null,
+      "conditionPct": 98,
+      "displayedValue": 6154.16,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 8.6,
+        "tip": 5.1,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": ""
+    },
+    {
+      "source": "G156",
+      "photos": [
+        "IMG_9081.HEIC"
+      ],
+      "baseName": "Santa's Scarf",
+      "slot": "Head",
+      "mutation": "Limited",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 128898,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 47,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": -1.5,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G157",
+      "photos": [
+        "IMG_9082.HEIC"
+      ],
+      "baseName": "Skull Domino Crown",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": 1,
+      "conditionPct": null,
+      "displayedValue": 4536,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 4.4,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G158",
+      "photos": [
+        "IMG_9083.HEIC"
+      ],
+      "baseName": "Snowman Fedora",
+      "slot": "Head",
+      "mutation": "Exclusive",
+      "gradeStars": 2,
+      "conditionPct": 93,
+      "displayedValue": 15746.4,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 31,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": -1
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G159",
+      "photos": [
+        "IMG_9084.HEIC",
+        "IMG_9159.HEIC"
+      ],
+      "baseName": "Spec Ops Fedora",
+      "slot": "Head",
+      "mutation": "Ruby",
+      "gradeStars": 2,
+      "conditionPct": 97,
+      "displayedValue": 10857132,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 8.8,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G160",
+      "photos": [
+        "IMG_9085.HEIC"
+      ],
+      "baseName": "Spec Ops Dominus",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": 2,
+      "conditionPct": 95,
+      "displayedValue": 687960,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 54,
+        "zone": 68,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G161",
+      "photos": [
+        "IMG_9086.HEIC"
+      ],
+      "baseName": "Spec Ops Fedora",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": 3,
+      "conditionPct": 87,
+      "displayedValue": 140304,
+      "displayedStats": {
+        "luck": 88,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G162",
+      "photos": [
+        "IMG_9087.HEIC"
+      ],
+      "baseName": "Steampunk Fedora",
+      "slot": "Head",
+      "mutation": "None",
+      "gradeStars": 2,
+      "conditionPct": 82,
+      "displayedValue": 110246.4,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 18,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G163",
+      "photos": [
+        "IMG_9088.HEIC"
+      ],
+      "baseName": "Tactical Mask",
+      "slot": "Head",
+      "mutation": "Silver",
+      "gradeStars": 1,
+      "conditionPct": null,
+      "displayedValue": 5197.92,
+      "displayedStats": {
+        "luck": 36,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 6,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G164",
+      "photos": [
+        "IMG_9089.HEIC"
+      ],
+      "baseName": "Steampunk Goggle",
+      "slot": "Head",
+      "mutation": "Diamond; Silver",
+      "gradeStars": 3,
+      "conditionPct": null,
+      "displayedValue": 451200,
+      "displayedStats": {
+        "luck": 136,
+        "arrowReduction": 0,
+        "zone": 64,
+        "energy": 0,
+        "recovery": 0,
+        "tip": -2,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": "Mutated Luck",
+        "value": null,
+        "description": "Each worn accessory adds luck based on its mutator"
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G165",
+      "photos": [
+        "IMG_9090.HEIC"
+      ],
+      "baseName": "Toxic Bucket Hat",
+      "slot": "Head",
+      "mutation": "Exclusive",
+      "gradeStars": 1,
+      "conditionPct": null,
+      "displayedValue": 3704.4,
+      "displayedStats": {
+        "luck": 33,
+        "arrowReduction": 0,
+        "zone": 24,
+        "energy": -6,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G166",
+      "photos": [
+        "IMG_9091.HEIC"
+      ],
+      "baseName": "Toxic Dominus",
+      "slot": "Head",
+      "mutation": "Exclusive",
+      "gradeStars": 3,
+      "conditionPct": null,
+      "displayedValue": 559120,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 36,
+        "tip": 22,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G167",
+      "photos": [
+        "IMG_9092.HEIC"
+      ],
+      "baseName": "Zombie Head Helm",
+      "slot": "Head",
+      "mutation": "Limited; Sandy",
+      "gradeStars": 2,
+      "conditionPct": 92,
+      "displayedValue": 5292.54,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 19,
+        "zone": 0,
+        "energy": 16,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": -1
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G168",
+      "photos": [
+        "IMG_9094.HEIC"
+      ],
+      "baseName": "Beach Boombox Backpack",
+      "slot": "Back",
+      "mutation": "None",
+      "gradeStars": 3,
+      "conditionPct": 53,
+      "displayedValue": 308560,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 70,
+        "zone": 88,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G169",
+      "photos": [
+        "IMG_9095.HEIC",
+        "IMG_9162.HEIC"
+      ],
+      "baseName": "Bullet Sash",
+      "slot": "Back",
+      "mutation": "Ruby",
+      "gradeStars": 3,
+      "conditionPct": 81,
+      "displayedValue": 2032800,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": -5,
+        "energy": 0,
+        "recovery": 18,
+        "tip": 11,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G170",
+      "photos": [
+        "IMG_9096.HEIC"
+      ],
+      "baseName": "Bullet Sash",
+      "slot": "Back",
+      "mutation": "Corrupted",
+      "gradeStars": 2,
+      "conditionPct": 83,
+      "displayedValue": 75492,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 28,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G171",
+      "photos": [
+        "IMG_9097.HEIC"
+      ],
+      "baseName": "Bullet Sash",
+      "slot": "Back",
+      "mutation": "Void",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 404460,
+      "displayedStats": {
+        "luck": 114,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": -4,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G172",
+      "photos": [
+        "IMG_9098.HEIC"
+      ],
+      "baseName": "Bullet Sash",
+      "slot": "Back",
+      "mutation": "Secret",
+      "gradeStars": 2,
+      "conditionPct": 92,
+      "displayedValue": 653400,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 32,
+        "zone": 0,
+        "energy": -6,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G173",
+      "photos": [
+        "IMG_9099.HEIC"
+      ],
+      "baseName": "Christmas Suspenders Backpack",
+      "slot": "Back",
+      "mutation": "Limited",
+      "gradeStars": 2,
+      "conditionPct": 99,
+      "displayedValue": 174798,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 11,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G174",
+      "photos": [
+        "IMG_9100.HEIC"
+      ],
+      "baseName": "Bunny Balloon Backpack",
+      "slot": "Back",
+      "mutation": "None",
+      "gradeStars": 2,
+      "conditionPct": 97,
+      "displayedValue": 66690,
+      "displayedStats": {
+        "luck": 53,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 27
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G175",
+      "photos": [
+        "IMG_9101.HEIC"
+      ],
+      "baseName": "Christmas Suspenders Backpack",
+      "slot": "Back",
+      "mutation": "Limited",
+      "gradeStars": 2,
+      "conditionPct": 82,
+      "displayedValue": 162864,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 8.5,
+        "walk": 28
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G176",
+      "photos": [
+        "IMG_9102.HEIC"
+      ],
+      "baseName": "Cow Backpack",
+      "slot": "Back",
+      "mutation": "None",
+      "gradeStars": 1,
+      "conditionPct": null,
+      "displayedValue": 286.56,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 1.2,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G177",
+      "photos": [
+        "IMG_9103.HEIC"
+      ],
+      "baseName": "Green Ghillie Vest",
+      "slot": "Back",
+      "mutation": "Secret",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 169128,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 14,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 3.4,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G178",
+      "photos": [
+        "IMG_9104.HEIC"
+      ],
+      "baseName": "Gem Backpack",
+      "slot": "Back",
+      "mutation": "Gold",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 6075,
+      "displayedStats": {
+        "luck": -5,
+        "arrowReduction": 11,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 2.8,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G179",
+      "photos": [
+        "IMG_9105.HEIC"
+      ],
+      "baseName": "Halloween Boombox",
+      "slot": "Back",
+      "mutation": "Limited",
+      "gradeStars": 2,
+      "conditionPct": 67,
+      "displayedValue": 210924,
+      "displayedStats": {
+        "luck": 91,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 46
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G180",
+      "photos": [
+        "IMG_9106.HEIC"
+      ],
+      "baseName": "Harp Backpack",
+      "slot": "Back",
+      "mutation": "Limited",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 244188,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 41,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 10,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G181",
+      "photos": [
+        "IMG_9107.HEIC"
+      ],
+      "baseName": "Medic Backpack",
+      "slot": "Back",
+      "mutation": "Firefly; Spotless",
+      "gradeStars": 1,
+      "conditionPct": 73,
+      "displayedValue": 126441,
+      "displayedStats": {
+        "luck": 41,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 20,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G182",
+      "photos": [
+        "IMG_9108.HEIC",
+        "IMG_9163.HEIC"
+      ],
+      "baseName": "Medic Backpack",
+      "slot": "Back",
+      "mutation": "Ruby",
+      "gradeStars": 2,
+      "conditionPct": 89,
+      "displayedValue": 1533232.8,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 36,
+        "energy": -6,
+        "recovery": 12,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G183",
+      "photos": [
+        "IMG_9109.HEIC"
+      ],
+      "baseName": "Medic Backpack",
+      "slot": "Back",
+      "mutation": "Secret",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 691092,
+      "displayedStats": {
+        "luck": 125,
+        "arrowReduction": 26,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G184",
+      "photos": [
+        "IMG_9110.HEIC"
+      ],
+      "baseName": "Medic Backpack",
+      "slot": "Back",
+      "mutation": "Secret",
+      "gradeStars": 2,
+      "conditionPct": 61,
+      "displayedValue": 615276,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 42,
+        "energy": 0,
+        "recovery": 0,
+        "tip": -2,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G185",
+      "photos": [
+        "IMG_9111.HEIC"
+      ],
+      "baseName": "Military Fanny Pack",
+      "slot": "Back",
+      "mutation": "None",
+      "gradeStars": 2,
+      "conditionPct": 50,
+      "displayedValue": 2403,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 3.5,
+        "npc": 3.5,
+        "walk": -1
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G186",
+      "photos": [
+        "IMG_9112.HEIC"
+      ],
+      "baseName": "Military Fanny Pack",
+      "slot": "Back",
+      "mutation": "None",
+      "gradeStars": 2,
+      "conditionPct": 84,
+      "displayedValue": 2811.51,
+      "displayedStats": {
+        "luck": 21,
+        "arrowReduction": 12,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G187",
+      "photos": [
+        "IMG_9113.HEIC",
+        "IMG_9161.HEIC"
+      ],
+      "baseName": "Military Radio Backpack",
+      "slot": "Back",
+      "mutation": "Gold; Sapphire",
+      "gradeStars": 2,
+      "conditionPct": 50,
+      "displayedValue": 3188160,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": -2,
+        "npc": 7.4,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G188",
+      "photos": [
+        "IMG_9114.HEIC"
+      ],
+      "baseName": "Military Radio Backpack",
+      "slot": "Back",
+      "mutation": "Corrupted",
+      "gradeStars": 1,
+      "conditionPct": 86,
+      "displayedValue": 73150.56,
+      "displayedStats": {
+        "luck": 55,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": -4,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G189",
+      "photos": [
+        "IMG_9115.HEIC"
+      ],
+      "baseName": "MrMelagi's Pug in Backpack",
+      "slot": "Back",
+      "mutation": "Limited",
+      "gradeStars": 1,
+      "conditionPct": 62,
+      "displayedValue": 5787.6,
+      "displayedStats": {
+        "luck": 30,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": -1.5,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G190",
+      "photos": [
+        "IMG_9116.HEIC"
+      ],
+      "baseName": "Military Radio Backpack",
+      "slot": "Back",
+      "mutation": "None",
+      "gradeStars": 3,
+      "conditionPct": 64,
+      "displayedValue": 21057.6,
+      "displayedStats": {
+        "luck": 68,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 10,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G191",
+      "photos": [
+        "IMG_9117.HEIC"
+      ],
+      "baseName": "Peaspod Plushy Backpack",
+      "slot": "Back",
+      "mutation": "Limited",
+      "gradeStars": 2,
+      "conditionPct": 72,
+      "displayedValue": 7792.2,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 30,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 20
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G192",
+      "photos": [
+        "IMG_9118.HEIC"
+      ],
+      "baseName": "Pickle Backpack",
+      "slot": "Back",
+      "mutation": "Exclusive",
+      "gradeStars": 2,
+      "conditionPct": 83,
+      "displayedValue": 42778.8,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 47,
+        "energy": -6,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G193",
+      "photos": [
+        "IMG_9119.HEIC"
+      ],
+      "baseName": "Sailor Bag",
+      "slot": "Back",
+      "mutation": "Gold",
+      "gradeStars": 1,
+      "conditionPct": 89,
+      "displayedValue": 13250.16,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 8.6,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G194",
+      "photos": [
+        "IMG_9120.HEIC"
+      ],
+      "baseName": "Pink Baloon Sling Bag",
+      "slot": "Back",
+      "mutation": "Limited",
+      "gradeStars": 1,
+      "conditionPct": 94,
+      "displayedValue": 1537.2,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 9.7,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 8
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G195",
+      "photos": [
+        "IMG_9121.HEIC"
+      ],
+      "baseName": "Shark Tail Backpack",
+      "slot": "Back",
+      "mutation": "Exclusive; Spotless",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 5940.24,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 15,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G196",
+      "photos": [
+        "IMG_9122.HEIC"
+      ],
+      "baseName": "SirEddie1234's Work ID",
+      "slot": "Back",
+      "mutation": "Limited",
+      "gradeStars": 2,
+      "conditionPct": 80,
+      "displayedValue": 6210,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 23
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G197",
+      "photos": [
+        "IMG_9123.HEIC"
+      ],
+      "baseName": "Steampunk Backpack",
+      "slot": "Back",
+      "mutation": "None",
+      "gradeStars": null,
+      "conditionPct": 96,
+      "displayedValue": 119556,
+      "displayedStats": {
+        "luck": 57,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 15,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": ""
+    },
+    {
+      "source": "G198",
+      "photos": [
+        "IMG_9124.HEIC"
+      ],
+      "baseName": "Staff ID Card",
+      "slot": "Back",
+      "mutation": "Limited",
+      "gradeStars": null,
+      "conditionPct": 96,
+      "displayedValue": 1261.09,
+      "displayedStats": {
+        "luck": -5,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 2.4,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": ""
+    },
+    {
+      "source": "G199",
+      "photos": [
+        "IMG_9125.HEIC"
+      ],
+      "baseName": "Tactical Vest",
+      "slot": "Back",
+      "mutation": "Emerald",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 739195.2,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 34,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G200",
+      "photos": [
+        "IMG_9126.HEIC"
+      ],
+      "baseName": "Tactical Vest",
+      "slot": "Back",
+      "mutation": "Emerald",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 717724.8,
+      "displayedStats": {
+        "luck": 36,
+        "arrowReduction": 20,
+        "zone": 0,
+        "energy": 0,
+        "recovery": -4,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G201",
+      "photos": [
+        "IMG_9127.HEIC"
+      ],
+      "baseName": "Turkey Sling Bag",
+      "slot": "Back",
+      "mutation": "Limited",
+      "gradeStars": 1,
+      "conditionPct": 71,
+      "displayedValue": 6033.3,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 7.2,
+        "tip": 4.4,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G202",
+      "photos": [
+        "IMG_9128.HEIC"
+      ],
+      "baseName": "Tactical Vest",
+      "slot": "Back",
+      "mutation": "Corrupted",
+      "gradeStars": 3,
+      "conditionPct": null,
+      "displayedValue": 140409.6,
+      "displayedStats": {
+        "luck": 110,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 17,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G203",
+      "photos": [
+        "IMG_9129.HEIC"
+      ],
+      "baseName": "Turkey Tail Backpack",
+      "slot": "Back",
+      "mutation": "Limited",
+      "gradeStars": 1,
+      "conditionPct": null,
+      "displayedValue": 178710,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 16,
+        "tip": 0,
+        "npc": 0,
+        "walk": 32
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G204",
+      "photos": [
+        "IMG_9130.HEIC"
+      ],
+      "baseName": "Winter Bow Backpack",
+      "slot": "Back",
+      "mutation": "Exclusive",
+      "gradeStars": 1,
+      "conditionPct": null,
+      "displayedValue": 25410,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 23,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 5.9,
+        "walk": -1
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G205",
+      "photos": [
+        "IMG_9131.HEIC"
+      ],
+      "baseName": "Witch Robe",
+      "slot": "Back",
+      "mutation": "Limited",
+      "gradeStars": null,
+      "conditionPct": 92,
+      "displayedValue": 6606.6,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 22,
+        "zone": 28,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": ""
+    },
+    {
+      "source": "G206",
+      "photos": [
+        "IMG_9133.HEIC"
+      ],
+      "baseName": "Autumn Fox Wristband",
+      "slot": "Wrist",
+      "mutation": "Exclusive",
+      "gradeStars": null,
+      "conditionPct": 81,
+      "displayedValue": 99792,
+      "displayedStats": {
+        "luck": 73,
+        "arrowReduction": 0,
+        "zone": 55,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 5.4,
+        "npc": -1.5,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": "Tip Chance",
+        "value": 5.4,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": ""
+    },
+    {
+      "source": "G207",
+      "photos": [
+        "IMG_9134.HEIC"
+      ],
+      "baseName": "Bat Wristband",
+      "slot": "Wrist",
+      "mutation": "Exclusive",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 29462.4,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 30,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G208",
+      "photos": [
+        "IMG_9135.HEIC"
+      ],
+      "baseName": "Baby Turkey Handbag",
+      "slot": "Wrist",
+      "mutation": "Limited",
+      "gradeStars": 1,
+      "conditionPct": null,
+      "displayedValue": 37044,
+      "displayedStats": {
+        "luck": 49,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": -6,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G209",
+      "photos": [
+        "IMG_9136.HEIC"
+      ],
+      "baseName": "C4 Wristband",
+      "slot": "Wrist",
+      "mutation": "None",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 13635,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 27,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 8.1,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G210",
+      "photos": [
+        "IMG_9137.HEIC"
+      ],
+      "baseName": "Christmas Wristband",
+      "slot": "Wrist",
+      "mutation": "Limited",
+      "gradeStars": 2,
+      "conditionPct": 96,
+      "displayedValue": 102286.8,
+      "displayedStats": {
+        "luck": 38,
+        "arrowReduction": 23,
+        "zone": -5,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G211",
+      "photos": [
+        "IMG_9138.HEIC"
+      ],
+      "baseName": "Flower Wristband",
+      "slot": "Wrist",
+      "mutation": "None",
+      "gradeStars": 1,
+      "conditionPct": null,
+      "displayedValue": 756.45,
+      "displayedStats": {
+        "luck": 22,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 11,
+        "recovery": 0,
+        "tip": -2,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G212",
+      "photos": [
+        "IMG_9139.HEIC"
+      ],
+      "baseName": "Feather Wristband",
+      "slot": "Wrist",
+      "mutation": "Limited",
+      "gradeStars": 3,
+      "conditionPct": null,
+      "displayedValue": 185680,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 90,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 60
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G213",
+      "photos": [
+        "IMG_9140.HEIC"
+      ],
+      "baseName": "Flower Wristband",
+      "slot": "Wrist",
+      "mutation": "None",
+      "gradeStars": 1,
+      "conditionPct": null,
+      "displayedValue": 828.24,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 14,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": -2,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G214",
+      "photos": [
+        "IMG_9141.HEIC"
+      ],
+      "baseName": "Hazard Wristband",
+      "slot": "Wrist",
+      "mutation": "Exclusive",
+      "gradeStars": null,
+      "conditionPct": 98,
+      "displayedValue": 4285.44,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 26,
+        "zone": 0,
+        "energy": -6,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": ""
+    },
+    {
+      "source": "G215",
+      "photos": [
+        "IMG_9142.HEIC"
+      ],
+      "baseName": "Kevlar Shield",
+      "slot": "Wrist",
+      "mutation": "Corrupted",
+      "gradeStars": null,
+      "conditionPct": null,
+      "displayedValue": 81821.88,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 4.9,
+        "walk": -1
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": ""
+    },
+    {
+      "source": "G216",
+      "photos": [
+        "IMG_9143.HEIC"
+      ],
+      "baseName": "Jellyfish Wristband",
+      "slot": "Wrist",
+      "mutation": "None",
+      "gradeStars": 2,
+      "conditionPct": 61,
+      "displayedValue": 2734.56,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 23,
+        "zone": 28,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G217",
+      "photos": [
+        "IMG_9144.HEIC"
+      ],
+      "baseName": "Luxury Watch",
+      "slot": "Wrist",
+      "mutation": "Corrupted",
+      "gradeStars": 1,
+      "conditionPct": 60,
+      "displayedValue": 185220,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 23,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G218",
+      "photos": [
+        "IMG_9145.HEIC"
+      ],
+      "baseName": "Military Bullet Wristband",
+      "slot": "Wrist",
+      "mutation": "Sapphire",
+      "gradeStars": 3,
+      "conditionPct": 79,
+      "displayedValue": 1000272,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 34,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G219",
+      "photos": [
+        "IMG_9146.HEIC"
+      ],
+      "baseName": "Military Bullet Wristband",
+      "slot": "Wrist",
+      "mutation": "Ruby",
+      "gradeStars": 2,
+      "conditionPct": 92,
+      "displayedValue": 1308106.8,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 28,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 19
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G220",
+      "photos": [
+        "IMG_9147.HEIC"
+      ],
+      "baseName": "Military Bullet Wristband",
+      "slot": "Wrist",
+      "mutation": "Chrome",
+      "gradeStars": 1,
+      "conditionPct": 85,
+      "displayedValue": 107780.4,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 18,
+        "recovery": 0,
+        "tip": 5.4,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G221",
+      "photos": [
+        "IMG_9148.HEIC"
+      ],
+      "baseName": "Military Bullet Wristband",
+      "slot": "Wrist",
+      "mutation": "Emerald",
+      "gradeStars": 1,
+      "conditionPct": 82,
+      "displayedValue": 354681.6,
+      "displayedStats": {
+        "luck": 33,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": -4,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G222",
+      "photos": [
+        "IMG_9149.HEIC"
+      ],
+      "baseName": "Military Stopwatch Wristband",
+      "slot": "Wrist",
+      "mutation": "Gold",
+      "gradeStars": null,
+      "conditionPct": 86,
+      "displayedValue": 65759.04,
+      "displayedStats": {
+        "luck": 73,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": -6,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 26
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": ""
+    },
+    {
+      "source": "G223",
+      "photos": [
+        "IMG_9150.HEIC"
+      ],
+      "baseName": "Pickle Wristband",
+      "slot": "Wrist",
+      "mutation": "Exclusive",
+      "gradeStars": 2,
+      "conditionPct": 87,
+      "displayedValue": 4351.32,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 5.7,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G224",
+      "photos": [
+        "IMG_9151.HEIC"
+      ],
+      "baseName": "Military Stopwatch Wristband",
+      "slot": "Wrist",
+      "mutation": "Secret; Silver; Mint",
+      "gradeStars": 1,
+      "conditionPct": 100,
+      "displayedValue": 1354500,
+      "displayedStats": {
+        "luck": -5,
+        "arrowReduction": 0,
+        "zone": 29,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 5.8,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G225",
+      "photos": [
+        "IMG_9152.HEIC"
+      ],
+      "baseName": "Pickle Wristband",
+      "slot": "Wrist",
+      "mutation": "Exclusive",
+      "gradeStars": 2,
+      "conditionPct": 88,
+      "displayedValue": 4369.68,
+      "displayedStats": {
+        "luck": 45,
+        "arrowReduction": 0,
+        "zone": 34,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    },
+    {
+      "source": "G226",
+      "photos": [
+        "IMG_9153.HEIC"
+      ],
+      "baseName": "Safe Wristband",
+      "slot": "Wrist",
+      "mutation": "None",
+      "gradeStars": 1,
+      "conditionPct": null,
+      "displayedValue": 396.85,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 20,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 13
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G227",
+      "photos": [
+        "IMG_9154.HEIC"
+      ],
+      "baseName": "Safe Wristband",
+      "slot": "Wrist",
+      "mutation": "None",
+      "gradeStars": 3,
+      "conditionPct": 55,
+      "displayedValue": 700.44,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 0,
+        "energy": 19,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": -1
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "gold"
+    },
+    {
+      "source": "G228",
+      "photos": [
+        "IMG_9155.HEIC"
+      ],
+      "baseName": "Safe Wristband",
+      "slot": "Wrist",
+      "mutation": "None",
+      "gradeStars": 1,
+      "conditionPct": 89,
+      "displayedValue": 466.73,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 15,
+        "energy": -6,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 9.8
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G229",
+      "photos": [
+        "IMG_9156.HEIC"
+      ],
+      "baseName": "Safe Wristband",
+      "slot": "Wrist",
+      "mutation": "None",
+      "gradeStars": 1,
+      "conditionPct": null,
+      "displayedValue": 475.46,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 0,
+        "zone": 15,
+        "energy": -6,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 9.8
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "orange"
+    },
+    {
+      "source": "G230",
+      "photos": [
+        "IMG_9157.HEIC"
+      ],
+      "baseName": "Thanksgiving Wristband",
+      "slot": "Wrist",
+      "mutation": "Limited",
+      "gradeStars": 2,
+      "conditionPct": null,
+      "displayedValue": 6615,
+      "displayedStats": {
+        "luck": 0,
+        "arrowReduction": 19,
+        "zone": 0,
+        "energy": 0,
+        "recovery": 0,
+        "tip": 0,
+        "npc": 0,
+        "walk": 0
+      },
+      "authentication": {
+        "effect": null,
+        "value": null,
+        "description": null
+      },
+      "uncertainFields": [],
+      "notes": "",
+      "gradeStarColour": "white"
+    }
+  ]
+}

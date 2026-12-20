@@ -1,18 +1,19 @@
 import {expect,it} from 'vitest';
 import {makeInitialData} from '../defaults';
-import {optimise} from './optimizer';
+import {optimise,setRange} from './optimizer';
 import {buildGearLoadouts,defaultDynamicState} from './gearLoadouts';
 it('locks passive assumptions even when old preferences exist',()=>{
  const d=makeInitialData();expect(defaultDynamicState({...d.settings,goldenHourLuck:4,droughtbreakerStacks:5,intermissionLuck:125})).toMatchObject({goldenHourLuck:100,droughtbreakerStacks:0,intermissionLuck:0});
 });
 it('selects Luck endpoints and intermediate targets consistently in both engines',()=>{
- const d=makeInitialData();const all=optimise(d.gear,d.settings,10000);const minShortfall=Math.min(...all.map(c=>Math.max(0,d.settings.arrowTargetMin-c.stats.arrowReduction)));const lucks=all.filter(c=>Math.max(0,d.settings.arrowTargetMin-c.stats.arrowReduction)===minShortfall).map(c=>c.stats.luck);
- for(const target of [Math.min(...lucks),Math.max(...lucks),(Math.min(...lucks)+Math.max(...lucks))/2]){
+ const d=makeInitialData();const range=setRange(d.gear,d.settings)!;
+ for(const target of [range.min,range.max,(range.min+range.max)/2]){
  const settings={...d.settings,goalMode:'luck' as const,luckTarget:target};const result=optimise(d.gear,settings,1)[0];const best=buildGearLoadouts(d.gear,settings).main!;
- expect(Math.abs(result.stats.luck-target)).toBeCloseTo(Math.min(...lucks.map(l=>Math.abs(l-target))));
+ if(target!==(range.min+range.max)/2)expect(result.stats.luck).toBeCloseTo(target);
+ else expect(Math.abs(result.stats.luck-target)).toBeCloseTo(Math.abs(optimise(d.gear,settings,1,Infinity)[0].stats.luck-target));
  expect([best.head.id,best.back.id,best.wrist.id]).toEqual([result.head.id,result.back.id,result.wrist.id]);
  }
-});
+},20000);
 
 it('uses the same final tie-break and keeps lower-Luck future alternatives',async()=>{
  const {ZERO_STATS}=await import('../defaults');const {hasSafeReplacement}=await import('./retention');

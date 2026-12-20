@@ -1,7 +1,8 @@
-import type { AppData, AuthModelEntry, GearItem, MainAuctionContext, OwnedCertificate, Slot } from '../types';
+import type { AppData, AuthModelEntry, GearItem, GearStats, MainAuctionContext, OwnedCertificate, Slot } from '../types';
 import { canonicalEffect, certificateAdvisable, certificateFamily, currentPool } from '../authentication';
 import {
   buildGearLoadouts,
+  auctionUtilityOf, buildCompanionLoadouts, companionFront, dynamicLuckCache, type CompanionPair,
   compareGoalStats,
   compareAuctionSecondary,
   gradeRerollExpectedValueGainPct,
@@ -14,7 +15,7 @@ import { catalogueRowsFor } from './authModel';
 import { algorithmIssues } from './settingsValidation';
 import { MODEL_ASSUMPTIONS } from './modelAssumptions';
 import { arrowNeeded, CALCULATED_RANK_EFFECTS, isUnwanted, preferenceOrder, preferenceRank, wantedChance, wantedEffects } from './certificatePolicy';
-import { arrowTargetBand, effectiveItemStats } from './scoring';
+import { arrowTargetBand, combineStats, effectiveItemStats } from './scoring';
 
 /**
  * Certificate decisions sit on top of the one authoritative loadout engine. For every
@@ -309,7 +310,7 @@ function rollSupports(def:CertificateOutcomeDefinition,data:AppData,slot:Slot,ce
     if(def.effect==='Bid Arrow Speed'){
       const candidates=new Set<number>();
       for(const item of target?[target]:data.gear.filter(g=>g.slot===slot))for(const pair of companionPairs(data,item)){
-        const needed=item.stats.arrowReduction+pair.reduce((n,g)=>n+effectiveItemStats(g).arrowReduction,0)-data.settings.arrowTargetMin;
+        const needed=item.stats.arrowReduction+pair.arrow-data.settings.arrowTargetMin;
         if(needed>=min&&needed<=max)candidates.add(needed);
       }
       for(const value of candidates)prior.push({value,weight:0,unresolved:mechanicUnknown,integrationCellMass:maxCellMass});
@@ -390,8 +391,25 @@ function auctionOnly(loadouts:Loadouts):Loadouts {
   return {main:loadouts.main,day:loadouts.day,night:loadouts.night,rain:loadouts.rain};
 }
 
+const auctionSettings=(data:AppData)=>({...data.settings,drinkPriority:0,gradingPriority:0,shopPriority:0});
 function auctionLoadouts(gear:GearItem[],data:AppData,state:DynamicScenario):Loadouts {
-  return auctionOnly(buildGearLoadouts(gear,{...data.settings,drinkPriority:0,gradingPriority:0,shopPriority:0},state));
+  return auctionOnly(buildGearLoadouts(gear,auctionSettings(data),state));
+}
+/** Work shared by every target within one analysis call. Nothing is kept between calls, so an
+ * inventory edited in place is always read afresh. */
+interface AnalysisScope { data:AppData; pairs:Map<Slot,PairInfo[]>; fronts:Map<Slot,CompanionPair[]> }
+let scope:AnalysisScope|undefined;
+function scoped<T>(data:AppData,run:()=>T):T {
+  if(scope)return run();
+  scope={data,pairs:new Map(),fronts:new Map()};
+  try{return run();}finally{scope=undefined;}
+}
+function companionsFor(data:AppData,slot:Slot):CompanionPair[] {
+  const shared=scope?.data===data?scope:undefined;
+  const cached=shared?.fronts.get(slot);if(cached)return cached;
+  const pairs=companionFront(data.gear.filter(g=>g.slot!==slot),slot,auctionSettings(data));
+  shared?.fronts.set(slot,pairs);
+  return pairs;
 }
 
 interface StateOutcome {
@@ -456,10 +474,22 @@ function integrationError(branches:Branch[],pick:(b:Branch)=>number):number {
   },0);
 }
 
-function companionPairs(data:AppData,item:GearItem):GearItem[][] {
+/** Every pair from the other two slots, with its summed stats worked out once per inventory. */
+interface PairInfo { items:[GearItem,GearItem]; own:GearStats; arrow:number }
+function companionPairs(data:AppData,item:GearItem):PairInfo[] {
+  const shared=scope?.data===data?scope:undefined;
+  const cached=shared?.pairs.get(item.slot);if(cached)return cached;
   const slots=(['Head','Back','Wrist'] as Slot[]).filter(slot=>slot!==item.slot);
-  return data.gear.filter(g=>!g.needsReview&&g.slot===slots[0]).flatMap(a=>
-    data.gear.filter(g=>!g.needsReview&&g.slot===slots[1]).map(b=>[a,b]));
+  const first=data.gear.filter(g=>!g.needsReview&&g.slot===slots[0]),second=data.gear.filter(g=>!g.needsReview&&g.slot===slots[1]);
+  const own=new Map(first.concat(second).map(g=>[g,combineStats([g])]));
+  const pairs=first.flatMap(a=>second.map(b=>{
+    const x=own.get(a)!,y=own.get(b)!;
+    return {items:[a,b] as [GearItem,GearItem],arrow:effectiveItemStats(a).arrowReduction+effectiveItemStats(b).arrowReduction,
+      own:{luck:x.luck+y.luck,energy:x.energy+y.energy,tip:x.tip+y.tip,walk:x.walk+y.walk,vehicle:x.vehicle+y.vehicle,
+        recovery:x.recovery+y.recovery,zone:x.zone+y.zone,arrowReduction:x.arrowReduction+y.arrowReduction,npc:x.npc+y.npc}};
+  }));
+  shared?.pairs.set(item.slot,pairs);
+  return pairs;
 }
 
 /** Arrow is nonmonotone across its band. Certify only cells in which no affected
@@ -471,7 +501,7 @@ function certifiedCell(data:AppData,item:GearItem,effect:string,min:number,max:n
   const band=arrowTargetBand(data.settings);
   let inside=false,below=false,above=false;
   for(const pair of companionPairs(data,item)){
-    const base=item.stats.arrowReduction+pair.reduce((sum,g)=>sum+effectiveItemStats(g).arrowReduction,0);
+    const base=item.stats.arrowReduction+pair.arrow;
     const lo=base-max,hi=base-min;
     if(lo>=band.min&&hi<=band.max)inside=true;
     else if(hi<band.min)below=true;
@@ -487,8 +517,15 @@ function certifiedCell(data:AppData,item:GearItem,effect:string,min:number,max:n
 function cellMainLower(data:AppData,item:GearItem,cert:OwnedCertificate,effect:string,min:number,max:number,before:Loadout,unaffected:Loadouts):number {
   if(data.settings.goalMode==='luck')return -Infinity;
   let floor=unaffected.main?.utility??Infinity;
-  for(const pair of companionPairs(data,item))for(const value of [min,max]){
-    floor=Math.min(floor,mainAuctionUtility([...pair,replaceAuthentication(item,cert,effect,value)],data.settings,'Neutral','low'));
+  // mainAuctionUtility([...pair, changed]) for every pair, with the stats summed in the same order.
+  const setLuck=dynamicLuckCache('Neutral','low'),pairs=companionPairs(data,item);
+  for(const value of [min,max]){
+    const changed=replaceAuthentication(item,cert,effect,value),c=combineStats([changed]);
+    for(const {items:[first,second],own:p} of pairs){
+      const stats:GearStats={luck:p.luck+c.luck,energy:p.energy+c.energy,tip:p.tip+c.tip,walk:p.walk+c.walk,vehicle:p.vehicle+c.vehicle,
+        recovery:p.recovery+c.recovery,zone:p.zone+c.zone,arrowReduction:p.arrowReduction+c.arrowReduction,npc:p.npc+c.npc};
+      floor=Math.min(floor,auctionUtilityOf(stats.luck+setLuck([first,second,changed]),stats,data.settings));
+    }
   }
   return Math.min(-ARROW_BAND_CHANGE_PCT,pct(floor,before.utility));
 }
@@ -630,8 +667,12 @@ function targetDecision(data:AppData,cert:OwnedCertificate,item:GearItem,baselin
 
   const unaffectedGear=data.gear.filter(g=>g.id!==item.id);
   const unaffected={} as Record<DynamicScenario,Loadouts>;
-  for(const state of STATES)unaffected[state]=auctionLoadouts(unaffectedGear,data,state);
-  const others=data.gear.filter(g=>g.slot!==item.slot);
+  // Removing a piece that is in no best set and tied with none leaves every set unchanged.
+  const involved=(sets:Loadouts)=>Object.values(sets).some(set=>set&&(set.tiedItemIds.has(item.id)||[set.head,set.back,set.wrist].some(g=>g.id===item.id)));
+  for(const state of STATES)unaffected[state]=involved(baselines[state])?auctionLoadouts(unaffectedGear,data,state):baselines[state];
+  // Every set tried below holds the changed piece, so only companion pairs that no other pair
+  // beats outright can win (exact: see companionFront). They are found once per slot.
+  const pairs=companionsFor(data,item.slot);
 
   const branches:Branch[]=[];
   const neutralBounds=new Map<string,{lower:number;upper:number}>();
@@ -640,11 +681,12 @@ function targetDecision(data:AppData,cert:OwnedCertificate,item:GearItem,baselin
     const evaluated=new Map<number,{next:Record<DynamicScenario,Loadouts>;states:Record<DynamicScenario,StateOutcome>;selectedNeutralImproves:boolean}>();
     const evaluate=(value:number)=>{
       const cached=evaluated.get(value);if(cached)return cached;
-      const gear=others.concat(replaceAuthentication(item,cert,def.effect,value));
+      const changed=replaceAuthentication(item,cert,def.effect,value);
       const next={} as Record<DynamicScenario,Loadouts>,states={} as Record<DynamicScenario,StateOutcome>;
       let selectedNeutralImproves=false;
-      for(const state of STATES){
-        const affected=auctionLoadouts(gear,data,state);
+      const built=buildCompanionLoadouts(changed,pairs,auctionSettings(data),STATES);
+      for(const [index,state] of STATES.entries()){
+        const affected=auctionOnly(built[index]);
         next[state]=mergeLoadouts(unaffected[state],affected);
         states[state]=judge(baselines[state],next[state],data,eligible);
         if(state==='low'){
@@ -873,6 +915,9 @@ function baselinesFor(data:AppData):Baselines {
 }
 
 export function analyseCertificate(data:AppData,cert:OwnedCertificate,sharedBaselines?:Baselines,targetId?:string):OwnedCertificateDecision {
+  return scoped(data,()=>analyseCertificateIn(data,cert,sharedBaselines,targetId));
+}
+function analyseCertificateIn(data:AppData,cert:OwnedCertificate,sharedBaselines?:Baselines,targetId?:string):OwnedCertificateDecision {
   if(algorithmIssues(data.settings).length)return {certificate:cert,verdict:'HOLD',targets:[],modelNotes:['Invalid algorithm settings: '+algorithmIssues(data.settings).join('; ')]};
   const baselines=sharedBaselines??baselinesFor(data);
   const targets=data.gear
@@ -898,6 +943,9 @@ export function analyseCertificate(data:AppData,cert:OwnedCertificate,sharedBase
 }
 
 export function analyseOwnedCertificates(data:AppData):OwnedCertificateDecision[] {
+  return scoped(data,()=>analyseOwnedIn(data));
+}
+function analyseOwnedIn(data:AppData):OwnedCertificateDecision[] {
   const owned=data.ownedCertificates.filter(c=>c.quantity>0&&certificateAdvisable(c.type));
   if(algorithmIssues(data.settings).length)return owned.map(cert=>analyseCertificate(data,cert));
   const baselines=baselinesFor(data);
