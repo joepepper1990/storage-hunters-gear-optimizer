@@ -30,7 +30,7 @@ Owner-confirmed on 21 November 2026; Arrow minimum raised to 120% by the owner o
 
 ## Luck, authenticating and displayed stats
 
-- Fixed routine assumptions: **Golden Hour +100 Luck**, **Droughtbreaker 0 stacks**, **Intermission 0 Luck**. Golden Hour is its maximum, not guaranteed immediate session Luck. Intermission is a one-auction boost, not routine permanent Luck.
+- Fixed routine assumptions: **Golden Hour +100 Luck**, **Droughtbreaker 0 stacks**, **Intermission 0 Luck**. Golden Hour is its maximum, not guaranteed immediate session Luck. Its rolled number (0.5–2%) is only the charging rate: once charged it stays charged, and auctions do not use it up (owner-confirmed 20 Dec 2026), so the rate does not change its value in the optimiser. Intermission is a one-auction boost, not routine permanent Luck.
 - Droughtbreaker can add its recorded Luck per stack, up to five stacks. Use active/sensitivity states to protect useful alternative items without claiming a published average.
 - Gear Luck, conditional Luck and gavel/charm Luck must not be silently mixed in comparisons. Display comparisons on the same basis.
 - The photographed numeric stats already include any displayed authentication changes. Keep native stats and authentication separate before importing into the runtime `GearItem` format.

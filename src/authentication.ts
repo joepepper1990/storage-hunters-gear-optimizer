@@ -73,6 +73,7 @@ export const CERTIFICATE_CATALOGUE: readonly CatalogueOutcome[] = [
 
   {type:PREMIUM,slot:'Head',effect:'Mutated Luck',confidence:'High',category:'Premium perk'},
   // The rolled number is a charging rate (owner-reported range); the Luck is +100 at its maximum.
+  // Once charged it stays charged and auctions do not use it up, so the rate does not change its value.
   {type:PREMIUM,slot:'Back',effect:'Golden Hour',min:0.5,max:2,confidence:'Medium',category:'Premium perk — charging rate 0.5–2%'},
   {type:PREMIUM,slot:'Back',effect:'Drought Breaker',confidence:'Low',category:'Premium perk'},
   {type:PREMIUM,slot:'Wrist',effect:'Club Pact',confidence:'Medium',category:'Premium perk'},
