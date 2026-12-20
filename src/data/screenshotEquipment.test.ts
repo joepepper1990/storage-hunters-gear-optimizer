@@ -1,7 +1,7 @@
 import {describe,it,expect} from 'vitest';
 import {makeInitialData,DEFAULT_TROPHY_SETTINGS} from '../test/legacyDefaults';
 import {screenshotTrophies,screenshotCertificates,replaceWithVerifiedTrophies,replaceWithVerifiedCertificates} from './screenshotEquipment';
-import {exportJson,importJson,normalizeData} from './storage';
+import {exportJson,importJson,normalizeData,withCertificateTotals24} from './storage';
 import {optimiseTrophies,specialistTrophyLoadout,analyseTrophyRetention,evaluateTrophySet} from '../engine/trophies';
 
 describe('October screenshot inventory — schema 15',()=>{
@@ -91,10 +91,10 @@ describe('October screenshot inventory — schema 15',()=>{
     legacy.ownedCertificates=[{id:'stale-cert',type:'Wooden Certificate of Authenticity',quantity:99}];
     legacy.trophies=[screenshotTrophies()[0]];
     const first=normalizeData(legacy);
-    expect(first.schemaVersion).toBe(23);
+    expect(first.schemaVersion).toBe(24);
     expect(first.gear).toHaveLength(85);
     expect(first.trophies).toHaveLength(1);
-    expect(first.ownedCertificates).toEqual(legacy.ownedCertificates);
+    expect(first.ownedCertificates).toEqual(withCertificateTotals24(legacy.ownedCertificates));
     expect(first.ownedCertificates.some(c=>c.id==='stale-cert')).toBe(true);
 
     // Once schema 23 is saved, deliberate later removals stay removed.

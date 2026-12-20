@@ -287,7 +287,9 @@ export interface ApprovedFinding {
 
 export interface OwnedCertificate {
   id: string;
-  type: 'Wooden Certificate of Authenticity' | 'Ripped Certificate of Authenticity' | 'Premium Certificate of Authenticity' | 'Limited Certificate of Authenticity' | 'Certificate of Clownticity';
+  type: 'Wooden Certificate of Authenticity' | 'Ripped Certificate of Authenticity' | 'Premium Certificate of Authenticity' | 'Limited Certificate of Authenticity' | 'Certificate of Clownticity'
+    /** Tracked only: its outcomes are not known yet, so it is never used for advice (see certificateAdvisable). */
+    | 'Thanksgiving Certificate of Authenticity';
   quantity: number;
   displayedValue?: number;
   conditionPct?: number;
@@ -299,7 +301,7 @@ export interface OwnedCertificate {
 }
 
 export interface AppData {
-  schemaVersion: 23;
+  schemaVersion: 24;
   gear: GearItem[];
   settings: AlgorithmSettings;
   authModel: AuthModelEntry[];

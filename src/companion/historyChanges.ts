@@ -138,7 +138,7 @@ export function proposalBase(e: HistoryEntry): string {
 }
 
 const CERTIFICATE_TYPES: OwnedCertificate['type'][] = ['Wooden Certificate of Authenticity', 'Ripped Certificate of Authenticity',
-  'Premium Certificate of Authenticity', 'Limited Certificate of Authenticity', 'Certificate of Clownticity'];
+  'Premium Certificate of Authenticity', 'Limited Certificate of Authenticity', 'Certificate of Clownticity', 'Thanksgiving Certificate of Authenticity'];
 export const certificateType = (name: string) => CERTIFICATE_TYPES.find(t => t.toLowerCase() === name.trim().toLowerCase());
 const minutes = (utcMinute: string) => Date.parse(utcMinute.replace('Z', ':00Z')) / 60000;
 const certName = (t: string) => t.replace(' Certificate of Authenticity', ' certificate').replace('Certificate of Clownticity', 'Clownticity certificate');

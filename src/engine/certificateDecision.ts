@@ -1,5 +1,5 @@
 import type { AppData, AuthModelEntry, GearItem, MainAuctionContext, OwnedCertificate, Slot } from '../types';
-import { canonicalEffect, certificateFamily, currentPool } from '../authentication';
+import { canonicalEffect, certificateAdvisable, certificateFamily, currentPool } from '../authentication';
 import {
   buildGearLoadouts,
   compareGoalStats,
@@ -898,10 +898,11 @@ export function analyseCertificate(data:AppData,cert:OwnedCertificate,sharedBase
 }
 
 export function analyseOwnedCertificates(data:AppData):OwnedCertificateDecision[] {
-  if(algorithmIssues(data.settings).length)return data.ownedCertificates.filter(c=>c.quantity>0).map(cert=>analyseCertificate(data,cert));
+  const owned=data.ownedCertificates.filter(c=>c.quantity>0&&certificateAdvisable(c.type));
+  if(algorithmIssues(data.settings).length)return owned.map(cert=>analyseCertificate(data,cert));
   const baselines=baselinesFor(data);
   const cache=new Map<string,OwnedCertificateDecision>();
-  return data.ownedCertificates.filter(c=>c.quantity>0).map(cert=>{
+  return owned.map(cert=>{
     const catalogueSignature=data.authModel
       .filter(m=>m.certificateInventoryType===cert.type)
       .map(m=>[m.id,m.slot,m.outcome,m.min,m.typical,m.max,m.confidence,m.observedSampleCount].join(':'))

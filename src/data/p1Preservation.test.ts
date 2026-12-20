@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { makeEmptyData, makeInitialData } from '../test/legacyDefaults';
 import { csvToGear, gearToCsv } from './csv';
-import { exportJson, importJson, normalizeData } from './storage';
+import { exportJson, importJson, normalizeData, withCertificateTotals24 } from './storage';
 
 function oldBackup(schemaVersion: number) {
   const data = makeEmptyData();
@@ -36,7 +36,7 @@ describe('P1 backup preservation', () => {
     const migrated = normalizeData(oldBackup(1));
     expect(migrated.gear).toHaveLength(85);
     expect(migrated.gear.some(item => item.id === 'custom-gear')).toBe(false);
-    expect(migrated.ownedCertificates).toEqual([]);
+    expect(migrated.ownedCertificates).toEqual(withCertificateTotals24([])); // the owner's schema-24 totals
     expect(migrated.trophies.map(item=>item.id)).toEqual(['custom-trophy']);
     expect('vehicleParts' in migrated).toBe(false);
   });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { makeInitialData } from '../defaults';
-import { normalizeData, importJson, exportJson } from './storage';
+import { normalizeData, importJson, exportJson, withCertificateTotals24 } from './storage';
 import { buildGearLoadouts } from '../engine/gearLoadouts';
 import { classifyCollection } from '../engine/collection';
 
@@ -28,7 +28,7 @@ describe('seven-accessory owner review', () => {
   expect(next.gear.filter(g=>g.displayedValue===21465.60)).toHaveLength(1);
   expect(next.gear.find(g=>g.id==='owner-entered-watch')?.favourite).toBe(true);
   expect(next.gear[0].stats.luck).toBe(777);
-  expect(next.ownedCertificates).toEqual(old.ownedCertificates);
+  expect(next.ownedCertificates).toEqual(withCertificateTotals24(old.ownedCertificates)); // only the schema-24 totals change them
   expect(next.rollLog).toEqual(old.rollLog);
   const removed={...next,gear:next.gear.filter(g=>g.displayedValue!==13250.16)};
   expect(normalizeData(removed).gear).toHaveLength(84);

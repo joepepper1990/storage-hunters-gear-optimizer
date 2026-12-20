@@ -6,6 +6,7 @@
  * text is used ("3 Star boosts passives by 50%", so k = 1/6). The whole inventory is
  * re-optimised at each grade with the same rules as the Best Set (120% Arrow, then Luck).
  */
+import { certificateAdvisable } from '../authentication';
 import type { AlgorithmSettings, AppData, GearItem, GearStats, GradeObservation, OwnedCertificate } from '../types';
 import { analyseCertificate, compareCertificateTargets, type CertificateTargetDecision } from './certificateDecision';
 import { optimise } from './optimizer';
@@ -58,7 +59,7 @@ export interface AuthenticatePotential { certificate: OwnedCertificate; target: 
 export function authenticatePotential(data: AppData, itemId: string): AuthenticatePotential | undefined {
   let best: AuthenticatePotential | undefined;
   const done = new Set<string>();
-  for (const cert of data.ownedCertificates.filter(c => c.quantity > 0)) {
+  for (const cert of data.ownedCertificates.filter(c => c.quantity > 0 && certificateAdvisable(c.type))) {
     const kind = `${cert.type}|${cert.gradeStars ?? ''}|${cert.mutation ?? ''}`;
     if (done.has(kind)) continue;
     done.add(kind);

@@ -5,7 +5,8 @@ export const CERTIFICATE_TYPES: OwnedCertificate['type'][] = [
   'Ripped Certificate of Authenticity',
   'Premium Certificate of Authenticity',
   'Limited Certificate of Authenticity',
-  'Certificate of Clownticity'
+  'Certificate of Clownticity',
+  'Thanksgiving Certificate of Authenticity'
 ];
 
 export interface CertificateBatchInput {
@@ -31,6 +32,27 @@ function validated(input: CertificateBatchInput): CertificateBatchInput {
   if (input.gradeStars !== undefined && (!Number.isSafeInteger(input.gradeStars) || input.gradeStars < 0 || input.gradeStars > 5)) throw new Error('Grade must be 0 to 5 stars.');
   const mutation = input.mutation?.trim();
   return { ...input, mutation: mutation && mutation.toLowerCase() !== 'none' ? mutation : undefined };
+}
+
+/**
+ * Makes each listed type's owned total equal its target (a count the owner gave). Too many: batches
+ * are reduced from the last backwards, so graded batches early in the list keep their stars. Too few:
+ * the difference goes to the type's ungraded batch, made (with `idFor`) if there is none. Other types are untouched.
+ */
+export function setCertificateTotals(certs: OwnedCertificate[], totals: Partial<Record<OwnedCertificate['type'], number>>,
+  idFor: (type: OwnedCertificate['type']) => string = () => crypto.randomUUID()): OwnedCertificate[] {
+  let out = certs.map(c => ({ ...c }));
+  for (const [type, target] of Object.entries(totals) as Array<[OwnedCertificate['type'], number]>) {
+    const mine = out.filter(c => c.type === type);
+    let diff = target - mine.reduce((n, c) => n + c.quantity, 0);
+    for (const c of [...mine].reverse()) { if (diff >= 0) break; const take = Math.min(c.quantity, -diff); c.quantity -= take; diff += take; }
+    if (diff > 0) {
+      const plain = mine.find(c => c.gradeStars === undefined && !c.mutation);
+      if (plain) plain.quantity += diff;
+      else out = [...out, { id: idFor(type), type, quantity: diff }];
+    }
+  }
+  return out;
 }
 
 /** Adds owned certificates. An identical variant gains quantity; a new variant becomes its own batch. */
