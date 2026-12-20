@@ -2,7 +2,7 @@ import { makeDecember20Gear, reconcileCurrentGear, reconcileSevenAccessories } f
 import { validateStatDeltas } from './statDeltas';
 import { DEFAULT_TROPHY_SETTINGS, makeInitialData, LOCKED_DEFAULT_SETTINGS } from '../defaults';
 import { canonicalEffect, currentPool } from '../authentication';
-import { setCertificateTotals } from '../engine/certificateInventory';
+import { withCertificateTotals24 } from './certificateTotals';
 import { RESOLVED_LIMIT } from '../companion/historyChanges';
 import { APPLIED_LIMIT } from '../companion/autoApply';
 import { ARROW_MINIMUM } from '../engine/arrowMinimum';
@@ -287,13 +287,7 @@ function request<T = unknown>(req: IDBRequest<T>): Promise<T> {
   return new Promise((resolve, reject) => { req.onsuccess = () => resolve(req.result); req.onerror = () => reject(req.error); });
 }
 
-/** What the owner reported owning on 20 Dec 2026. */
-export const CERTIFICATE_TOTALS_24 = { 'Wooden Certificate of Authenticity': 21, 'Ripped Certificate of Authenticity': 2,
-  'Premium Certificate of Authenticity': 9, 'Limited Certificate of Authenticity': 9, 'Thanksgiving Certificate of Authenticity': 3 } as const;
-
-/** The schema-24 totals applied to a list of certificates (new batches get fixed ids, the same on every device). */
-export const withCertificateTotals24 = (certs: AppData['ownedCertificates']) =>
-  setCertificateTotals(certs, CERTIFICATE_TOTALS_24, type => `cert-totals-24-${type.split(' ')[0].toLowerCase()}`);
+export { CERTIFICATE_TOTALS_24, withCertificateTotals24 } from './certificateTotals';
 
 export function normalizeData(raw: AppData, options: { preserveInventory?: boolean } = {}): AppData {
   const initial = makeInitialData();
