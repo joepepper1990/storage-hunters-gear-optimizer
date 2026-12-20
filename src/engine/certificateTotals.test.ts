@@ -74,3 +74,16 @@ describe('a new device', () => {
     expect(migrated.ownedCertificates).toEqual(fresh.ownedCertificates);
   });
 });
+
+describe('Golden Hour', () => {
+  it('rolls a 0.5–2% charging rate, filled into stored rows that have no range', () => {
+    const row = (d: AppData) => d.authModel.find(m => m.certificateInventoryType === P && m.outcome === 'Golden Hour')!;
+    const fresh = makeInitialData();
+    expect(row(fresh)).toMatchObject({ min: 0.5, max: 2 });
+    const blank = { ...fresh, authModel: fresh.authModel.map(m => m === row(fresh) ? { ...m, min: undefined, max: undefined } : m) };
+    expect(row(normalizeData(blank))).toMatchObject({ min: 0.5, max: 2 });
+    const edited = { ...fresh, authModel: fresh.authModel.map(m => m === row(fresh) ? { ...m, min: 1, max: 3 } : m) };
+    expect(row(normalizeData(edited))).toMatchObject({ min: 1, max: 3 });
+  });
+});
+

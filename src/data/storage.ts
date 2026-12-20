@@ -480,6 +480,8 @@ function normalizeAuthModel(raw: AppData['authModel'] | undefined, defaults: App
  * rows that are not current outcomes of their tier (plain Luck on Wooden/Ripped, Fossil
  * Finder, custom rows) stay readable but are marked legacy. Pool membership never comes
  * from these rows, so `enabled` cannot change outcome probabilities. */
+/** Catalogue ranges added after rows were first stored (Golden Hour: owner-reported 20 Dec 2026). */
+const LEARNED_RANGES=new Set(['Premium Certificate of Authenticity|Golden Hour']);
 function canonicaliseAuthModel(rows: AppData['authModel'], defaults: AppData['authModel']): AppData['authModel'] {
   const key=(e:AppData['authModel'][number])=>`${e.certificateInventoryType??'legacy'}|${e.certificateType}|${e.slot}|${e.outcome}`;
   const merged=new Map<string,AppData['authModel'][number]>();
@@ -492,7 +494,13 @@ function canonicaliseAuthModel(rows: AppData['authModel'], defaults: AppData['au
     }else merged.set(key(next),next);
   }
   for(const row of defaults)if(!merged.has(key(row)))merged.set(key(row),{...row,observedValues:[]});
-  return [...merged.values()].map(row=>{
+  const defaultByKey=new Map(defaults.map(row=>[key(row),row]));
+  return [...merged.values()].map(stored=>{
+    // Ranges learned after a device stored its rows fill those rows once they are still blank;
+    // a range the owner entered is kept.
+    const known=LEARNED_RANGES.has(stored.certificateInventoryType+'|'+stored.outcome)?defaultByKey.get(key(stored)):undefined;
+    const row=known&&stored.min===undefined&&stored.max===undefined
+      ?{...stored,min:known.min,typical:known.typical,max:known.max}:stored;
     const type=row.certificateInventoryType;
     const current=type&&(['Head','Back','Wrist'] as const).some(slot=>(row.slot==='Any'||row.slot===slot)&&currentPool(type,slot).includes(row.outcome));
     if(current||!row.enabled||!type)return row;
