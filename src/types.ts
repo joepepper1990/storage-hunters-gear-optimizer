@@ -288,7 +288,7 @@ export interface ApprovedFinding {
 export interface OwnedCertificate {
   id: string;
   type: 'Wooden Certificate of Authenticity' | 'Ripped Certificate of Authenticity' | 'Premium Certificate of Authenticity' | 'Limited Certificate of Authenticity' | 'Certificate of Clownticity'
-    /** Tracked only: its outcomes are not known yet, so it is never used for advice (see certificateAdvisable). */
+    /** The game's Certificate of Alienticity: it rolls the Alien effects (see CERTIFICATE_CATALOGUE). */
     | 'Thanksgiving Certificate of Authenticity';
   quantity: number;
   displayedValue?: number;

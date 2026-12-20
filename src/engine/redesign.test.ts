@@ -7,7 +7,6 @@ import { analyseCertificate, analyseOwnedCertificates, compareCertificateTargets
 import { buildCertificateQueue } from './certificateQueue';
 import { addCertificateBatch, removeCertificateBatch, setCertificateQuantity, updateCertificateBatch } from './certificateInventory';
 import { applyRecordedCertificateRoll } from './certificateRolls';
-import { certificateAdvisable } from '../authentication';
 import { optimiseTrophies } from './trophies';
 import { combineStats, arrowTargetBand, effectiveItemStats, scoreStandalone } from './scoring';
 
@@ -122,9 +121,7 @@ describe('certificate action queue',()=>{
       newAuthentication:'Bid Recovery',newValue:5,improvedBestSet:false,bestScoreBefore:0,bestScoreAfter:0},updated);
     const after=buildCertificateQueue(analyseOwnedCertificates(recorded));
     const total=(d:AppData)=>d.ownedCertificates.reduce((n,c)=>n+c.quantity,0);
-    // Certificates tracked without advice yet (Thanksgiving) are not queued.
-    const advisable=(d:AppData)=>d.ownedCertificates.filter(c=>certificateAdvisable(c.type)).reduce((n,c)=>n+c.quantity,0);
-    expect(after.rows.length+after.hold.reduce((n,h)=>n+h.quantity,0)).toBe(advisable(recorded));
+    expect(after.rows.length+after.hold.reduce((n,h)=>n+h.quantity,0)).toBe(total(recorded));
     expect(total(recorded)).toBe(total(data)-1);
     // Later rows are always evaluated against the item's current recorded authentication.
     const again=after.rows.find(r=>r.target.item.id===item.id);

@@ -39,7 +39,7 @@ export function itemTitle(item: Pick<GearItem, 'baseName' | 'name'>): string {
 
 export function authSummary(item: GearItem): string {
   if (!item.authenticated || item.authentication.kind === 'None' || !item.authentication.effect) return '';
-  const kind = item.authentication.kind === 'Alien' ? 'Legacy Alien' : item.authentication.kind;
+  const kind = item.authentication.kind;
   const value = item.authentication.value ? ` ${num(item.authentication.value)}%` : '';
   return `${kind}: ${item.authentication.effect}${value}`;
 }
