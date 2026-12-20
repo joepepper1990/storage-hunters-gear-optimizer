@@ -91,7 +91,7 @@ describe('October screenshot inventory — schema 15',()=>{
     legacy.ownedCertificates=[{id:'stale-cert',type:'Wooden Certificate of Authenticity',quantity:99}];
     legacy.trophies=[screenshotTrophies()[0]];
     const first=normalizeData(legacy);
-    expect(first.schemaVersion).toBe(25);
+    expect(first.schemaVersion).toBe(26);
     expect(first.gear).toHaveLength(230);
     expect(first.trophies).toHaveLength(1);
     expect(first.ownedCertificates).toEqual(withCertificateTotals24(legacy.ownedCertificates));

@@ -1,6 +1,7 @@
 import { makeDecember20Gear, reconcileCurrentGear, reconcileSevenAccessories } from './currentCollection';
 import { validateStatDeltas } from './statDeltas';
-import { DEFAULT_TROPHY_SETTINGS, makeInitialData, LOCKED_DEFAULT_SETTINGS } from '../defaults';
+import { DEFAULT_TROPHY_SETTINGS, makeDefaultAuthModel, makeInitialData, LOCKED_DEFAULT_SETTINGS } from '../defaults';
+import { applyDecember20Rolls } from './december20Rolls';
 import { canonicalEffect, currentPool } from '../authentication';
 import { withCertificateTotals24 } from './certificateTotals';
 import { RESOLVED_LIMIT } from '../companion/historyChanges';
@@ -290,7 +291,7 @@ function request<T = unknown>(req: IDBRequest<T>): Promise<T> {
 export { CERTIFICATE_TOTALS_24, withCertificateTotals24 } from './certificateTotals';
 
 export function normalizeData(raw: AppData, options: { preserveInventory?: boolean } = {}): AppData {
-  const initial = makeInitialData();
+  const initialAuthModel = makeDefaultAuthModel();
   const preserveInventory = options.preserveInventory === true;
   // Schema 22 replaces accessories once using the complete 80-copy evidence.
   // No new complete certificate/gavel/charm inventory was supplied: preserve those
@@ -306,11 +307,11 @@ export function normalizeData(raw: AppData, options: { preserveInventory?: boole
   const gear24 = !preserveInventory && !(Number(raw?.schemaVersion) >= 23) ? reconcileSevenAccessories(snapshotGear) : snapshotGear;
   // Schema 25: the owner's complete gear of 20 Dec 2026 replaces the records once; matched copies keep
   // their identity, stars, condition and place. Pieces not in it are no longer owned (owner confirmed).
-  return {
-    schemaVersion: 25,
+  const data: AppData = {
+    schemaVersion: 26,
     gear: !preserveInventory && !(Number(raw?.schemaVersion) >= 25) ? makeDecember20Gear(gear24) : gear24,
     settings: normalizeSettings(raw?.settings,Number(raw?.schemaVersion)>=21),
-    authModel: canonicaliseAuthModel(normalizeAuthModel(raw?.authModel, initial.authModel, Number(raw?.schemaVersion ?? 0)), initial.authModel),
+    authModel: canonicaliseAuthModel(normalizeAuthModel(raw?.authModel, initialAuthModel, Number(raw?.schemaVersion ?? 0)), initialAuthModel),
     rollLog: Array.isArray(raw?.rollLog) ? raw.rollLog.map((roll, index) => canonicalRoll(preserveInventory ? normalizeRollLog(roll, index) : coerceStoredRollLog(roll, index))) : [],
     ownedCertificates: certificates,
     theme: raw?.theme ?? 'system',
@@ -321,6 +322,8 @@ export function normalizeData(raw: AppData, options: { preserveInventory?: boole
     ...normalizeCompanionInbox(raw?.companionInbox),
     ...normalizeApprovedFindings(raw?.approvedFindings)
   };
+  // Schema 26: the owner's two Premium certificate rolls of 20 Dec 2026, recorded once.
+  return !preserveInventory && !(Number(raw?.schemaVersion) >= 26) ? applyDecember20Rolls(data) : data;
 }
 
 /** Keeps only well-formed approvals; absent until the owner uses a finding. */

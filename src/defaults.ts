@@ -2,6 +2,7 @@ import { screenshotCertificates } from './data/screenshotEquipment';
 import { withCertificateTotals24 } from './data/certificateTotals';
 import { currentGavels, currentLooseCharms } from './data/currentGavels';
 import { makeDecember20Gear } from './data/currentCollection';
+import { applyDecember20Rolls } from './data/december20Rolls';
 import { CERTIFICATE_CATALOGUE } from './authentication';
 import { authModelCertificateType } from './engine/authModel';
 import { ARROW_MINIMUM } from './engine/arrowMinimum';
@@ -139,7 +140,7 @@ export function makeDefaultAuthModel(): AuthModelEntry[] {
 
 export function makeEmptyData():AppData{
   return {
-    schemaVersion:25,
+    schemaVersion:26,
     gear:[],
     settings:{...LOCKED_DEFAULT_SETTINGS},
     authModel:makeDefaultAuthModel(),
@@ -153,8 +154,9 @@ export function makeEmptyData():AppData{
 }
 
 export function makeInitialData(): AppData {
-  return {
-    schemaVersion: 25,
+  // The owner's Premium rolls of 20 Dec 2026 are recorded as if made in the app.
+  return applyDecember20Rolls({
+    schemaVersion: 26,
     gear: makeDecember20Gear(),
     settings: { ...LOCKED_DEFAULT_SETTINGS },
     authModel: makeDefaultAuthModel(),
@@ -166,5 +168,5 @@ export function makeInitialData(): AppData {
     looseCharms: currentLooseCharms(),
     trophySettings: structuredClone(DEFAULT_TROPHY_SETTINGS),
     gradeObservations: []
-  };
+  });
 }
