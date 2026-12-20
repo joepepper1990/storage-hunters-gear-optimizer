@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { makeEmptyData, ZERO_STATS } from '../defaults';
+import { makeEmptyData, makeInitialData, ZERO_STATS } from '../defaults';
 import { CERTIFICATE_TOTALS_24, normalizeData } from '../data/storage';
 import type { AppData, OwnedCertificate } from '../types';
 import { analyseOwnedCertificates } from './certificateDecision';
@@ -51,5 +51,16 @@ describe('a Thanksgiving certificate', () => {
     const data: AppData = { ...makeEmptyData(), gear: [item], ownedCertificates: [cert('t', T, 3)] };
     expect(analyseOwnedCertificates(data)).toEqual([]);
     expect(authenticatePotential(data, 'hat')).toBeUndefined();
+  });
+});
+
+describe('a new device', () => {
+  it('starts with the owner\'s totals, under the same ids the migration gives', () => {
+    const fresh = makeInitialData();
+    for (const [type, n] of Object.entries(CERTIFICATE_TOTALS_24)) expect(total(fresh.ownedCertificates, type as OwnedCertificate['type']), type).toBe(n);
+    expect(fresh.ownedCertificates.find(c => c.type === T)).toMatchObject({ id: 'cert-totals-24-thanksgiving', quantity: 3 });
+    expect(normalizeData(fresh).ownedCertificates).toEqual(fresh.ownedCertificates);
+    const migrated = normalizeData({ ...fresh, schemaVersion: 23, ownedCertificates: makeInitialData().ownedCertificates } as unknown as AppData);
+    expect(migrated.ownedCertificates).toEqual(fresh.ownedCertificates);
   });
 });

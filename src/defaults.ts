@@ -1,4 +1,5 @@
 import { screenshotCertificates } from './data/screenshotEquipment';
+import { withCertificateTotals24 } from './data/certificateTotals';
 import { currentGavels, currentLooseCharms } from './data/currentGavels';
 import { makeDecember20Gear } from './data/currentCollection';
 import { CERTIFICATE_CATALOGUE } from './authentication';
@@ -158,7 +159,8 @@ export function makeInitialData(): AppData {
     settings: { ...LOCKED_DEFAULT_SETTINGS },
     authModel: makeDefaultAuthModel(),
     rollLog: [],
-    ownedCertificates: screenshotCertificates(),
+    // The owner's certificate totals of 20 Dec 2026, so a new device starts with them too.
+    ownedCertificates: withCertificateTotals24(screenshotCertificates()),
     theme: 'system',
     trophies: currentGavels(),
     looseCharms: currentLooseCharms(),
