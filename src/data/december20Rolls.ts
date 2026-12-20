@@ -1,8 +1,11 @@
 import { canonicalEffect } from '../authentication';
 import { applyRecordedCertificateRoll, applyRollToItem, buildRecordedRoll } from '../engine/certificateRolls';
+import { setCertificateTotals } from '../engine/certificateInventory';
 import type { AppData, GearItem } from '../types';
 
 const PREMIUM = 'Premium Certificate of Authenticity';
+/** Premium certificates the owner has left after these rolls (they reported 7 after the first). */
+export const PREMIUM_LEFT_20261220 = 6;
 
 /** The owner's Premium certificate rolls of 20 Dec 2026, recorded once. Each piece is found by
  * its stats, since a device may know it under an older id. */
@@ -15,9 +18,10 @@ const ROLLS: Array<{ id: string; date: string; effect: string; value: number; is
 
 /** Applies each roll as if recorded in the app: the piece gains the authentication, one Premium
  * certificate is used and the roll joins the history. A roll already recorded, or a piece that
- * already has that effect, is left alone. */
+ * already has that effect, is left alone. When any roll is recorded, the Premium total is then set
+ * to the count the owner reported. */
 export function applyDecember20Rolls(data: AppData): AppData {
-  return ROLLS.reduce((current, roll) => {
+  const rolled = ROLLS.reduce((current, roll) => {
     if (current.rollLog.some(r => r.id === roll.id)) return current;
     const matches = current.gear.filter(roll.is);
     if (matches.length !== 1) return current;
@@ -30,4 +34,9 @@ export function applyDecember20Rolls(data: AppData): AppData {
     return applyRecordedCertificateRoll(current, certificate.id,
       buildRecordedRoll(current, certificate, item, updated, roll.effect, roll.value, roll.date, roll.id), updated);
   }, data);
+  if (rolled === data) return data;
+  // Only ever lowers the count, so no new batch (with a random id) is made.
+  const left = rolled.ownedCertificates.filter(c => c.type === PREMIUM).reduce((n, c) => n + c.quantity, 0);
+  return left <= PREMIUM_LEFT_20261220 ? rolled
+    : { ...rolled, ownedCertificates: setCertificateTotals(rolled.ownedCertificates, { [PREMIUM]: PREMIUM_LEFT_20261220 }) };
 }
