@@ -6,9 +6,15 @@ import type { AlgorithmSettings, GearItem, GradeObservation } from '../types';
  * Grading. A regrade drink removes an item's grade and grading gives 1, 2 or 3 stars at
  * random (the owner's Remove Replica purchase rules out failures). Each star raises the
  * item's base stats by an amount the game does not publish, so the app learns it from
- * regrades the owner records. Star odds are taken as equal, which is also unpublished.
+ * regrades the owner records. Star odds are as the owner reported: 1★ 36%, 2★ 54%, 3★ 10%.
  */
-const OUTCOMES = [1, 2, 3];
+export const GRADE_ODDS: Record<1 | 2 | 3, number> = { 1: 0.36, 2: 0.54, 3: 0.10 };
+const OUTCOMES = [1, 2, 3] as const;
+
+/** Chance one grading gives at least `stars` (1★ 100%, 2★ 64%, 3★ 10%). */
+export function chanceOfAtLeast(stars: number): number {
+  return OUTCOMES.filter(t => t >= stars).reduce((p, t) => p + GRADE_ODDS[t], 0);
+}
 
 /** What one star adds, as a fraction of base stats, from recorded regrades (median). */
 export function estimateStarValue(observations: GradeObservation[]): { perStar: number; count: number } | undefined {
@@ -25,10 +31,10 @@ export function estimateStarValue(observations: GradeObservation[]): { perStar: 
 
 /** Average change in an item's stats from grading it at `stars` now, if a star is worth `perStar`. */
 export function expectedRegradeChange(stars: number, perStar: number): number {
-  return OUTCOMES.reduce((sum, t) => sum + (1 + perStar * t) / (1 + perStar * stars), 0) / OUTCOMES.length - 1;
+  return OUTCOMES.reduce((sum, t) => sum + GRADE_ODDS[t] * (1 + perStar * t) / (1 + perStar * stars), 0) - 1;
 }
 
-export type RegradeAdvice = 'grade' | 'regrade' | 'gamble';
+export type RegradeAdvice = 'grade' | 'regrade';
 export interface RegradeSuggestion {
   item: GearItem;
   stars: number;
@@ -39,11 +45,12 @@ export interface RegradeSuggestion {
   expectedChange?: number;
 }
 
-const ADVICE: Record<number, RegradeAdvice> = { 0: 'grade', 1: 'regrade', 2: 'gamble' };
+const ADVICE: Record<number, RegradeAdvice> = { 0: 'grade', 1: 'regrade' };
 
 /**
  * Items worth grading, from the sets they are in now. Ungraded items first (grading can only
- * help), then 1★ (a regrade can only keep or raise it), then 2★ (equal chance of 1★ or 3★).
+ * help), then 1★ (a regrade can only keep or raise it). 2★ is kept: a regrade drops it to 1★
+ * (36%) more often than it raises it to 3★ (10%), and loses stats on average.
  * Within each, Main Auction pieces come before specialist ones, in the user's priority order.
  */
 export function regradeSuggestions(loadouts: GearLoadoutCollection, settings: AlgorithmSettings, observations: GradeObservation[], approvedPerStar?: number): {
@@ -66,7 +73,7 @@ export function regradeSuggestions(loadouts: GearLoadoutCollection, settings: Al
   const starValue = approvedPerStar !== undefined ? { perStar: approvedPerStar, count: estimateStarValue(observations)?.count ?? 0 } : estimateStarValue(observations);
   const entries = [...sets.values()];
   const suggestions = entries
-    .filter(e => e.item.gradeStars !== undefined && e.item.gradeStars < 3)
+    .filter(e => e.item.gradeStars !== undefined && e.item.gradeStars < 2)
     .map(e => ({ item: e.item, stars: e.item.gradeStars!, advice: ADVICE[e.item.gradeStars!], sets: e.sets, rank: e.rank,
       ...(starValue ? { expectedChange: expectedRegradeChange(e.item.gradeStars!, starValue.perStar) } : {}) }))
     .sort((a, b) => a.stars - b.stars || a.rank - b.rank)
