@@ -1,4 +1,5 @@
 import { makeDecember20Gear, reconcileCurrentGear, reconcileSevenAccessories } from './currentCollection';
+import { currentLooseCharms, reconcileCurrentGavels } from './currentGavels';
 import { validateStatDeltas } from './statDeltas';
 import { DEFAULT_TROPHY_SETTINGS, makeDefaultAuthModel, makeInitialData, LOCKED_DEFAULT_SETTINGS } from '../defaults';
 import { applyDecember20Rolls } from './december20Rolls';
@@ -307,17 +308,19 @@ export function normalizeData(raw: AppData, options: { preserveInventory?: boole
   const gear24 = !preserveInventory && !(Number(raw?.schemaVersion) >= 23) ? reconcileSevenAccessories(snapshotGear) : snapshotGear;
   // Schema 25: the owner's complete gear of 20 Dec 2026 replaces the records once; matched copies keep
   // their identity, stars, condition and place. Pieces not in it are no longer owned (owner confirmed).
+  const gavels27 = !preserveInventory && !(Number(raw?.schemaVersion) >= 27);
   const data: AppData = {
-    schemaVersion: 26,
+    schemaVersion: 27,
     gear: !preserveInventory && !(Number(raw?.schemaVersion) >= 25) ? makeDecember20Gear(gear24) : gear24,
     settings: normalizeSettings(raw?.settings,Number(raw?.schemaVersion)>=21),
     authModel: canonicaliseAuthModel(normalizeAuthModel(raw?.authModel, initialAuthModel, Number(raw?.schemaVersion ?? 0)), initialAuthModel),
     rollLog: Array.isArray(raw?.rollLog) ? raw.rollLog.map((roll, index) => canonicalRoll(preserveInventory ? normalizeRollLog(roll, index) : coerceStoredRollLog(roll, index))) : [],
     ownedCertificates: certificates,
     theme: raw?.theme ?? 'system',
-    trophies: storedTrophies,
-    looseCharms: raw?.looseCharms??[],
-    trophySettings: normalizeTrophySettings(raw?.trophySettings,Number(raw?.schemaVersion)<6),
+    // Schema 27: the owner's complete gavels and charms of 21 Dec 2026, and five placed gavels, once.
+    trophies: gavels27 ? reconcileCurrentGavels(storedTrophies) : storedTrophies,
+    looseCharms: gavels27 ? currentLooseCharms() : raw?.looseCharms??[],
+    trophySettings: gavels27 ? { ...normalizeTrophySettings(raw?.trophySettings,Number(raw?.schemaVersion)<6), maxActive: 5 } : normalizeTrophySettings(raw?.trophySettings,Number(raw?.schemaVersion)<6),
     gradeObservations: Array.isArray(raw?.gradeObservations) ? raw.gradeObservations.filter(validGradeObservation) : [],
     ...normalizeCompanionInbox(raw?.companionInbox),
     ...normalizeApprovedFindings(raw?.approvedFindings)
@@ -391,7 +394,7 @@ function normalizeTrophy(item: GavelTrophy): GavelTrophy {
 
 function normalizeTrophySettings(raw: Partial<TrophyOptimiserSettings> | undefined,upgradeOldWet=false): TrophyOptimiserSettings {
   const defaults = structuredClone(DEFAULT_TROPHY_SETTINGS);
-  const maxActive = raw?.maxActive === 3 ? 3 : 4; // 3 standard, 4 with Extra Gavel Trophy gamepass.
+  const maxActive = [3, 4, 5].includes(Number(raw?.maxActive)) ? Number(raw?.maxActive) : 5; // 5 placed gavels (owner, 21 Dec 2026).
   const supplied = Array.isArray(raw?.mutationWeights) ? raw.mutationWeights : [];
   const merged = new Map(defaults.mutationWeights.map(w => [w.mutation, w]));
   for (const w of supplied) {

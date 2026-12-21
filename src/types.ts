@@ -301,7 +301,7 @@ export interface OwnedCertificate {
 }
 
 export interface AppData {
-  schemaVersion: 26;
+  schemaVersion: 27;
   gear: GearItem[];
   settings: AlgorithmSettings;
   authModel: AuthModelEntry[];

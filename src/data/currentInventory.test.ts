@@ -7,6 +7,7 @@ import evidence from '../../docs/audits/2026-11-21-inventory.json';
 import {makeCurrentGear as makeNovember18Gear} from './currentInventory';
 import {makeCurrentGear as makeNovember21Gear} from './currentCollection';
 import { DECEMBER20_ROLL_IDS, withDecember20PremiumsUsed } from './december20Rolls.testing';
+import { currentLooseCharms, reconcileCurrentGavels } from './currentGavels';
 
 describe('80-copy snapshot plus five reviewed additions',()=>{
  it('seeds 40 Head, 29 Back and 16 Wrist with authentication separate from base stats',()=>{
@@ -70,10 +71,10 @@ describe('80-copy snapshot plus five reviewed additions',()=>{
   old.settings.arrowTargetMin=123;old.settings.arrowTargetMax=123;
   old.rollLog=[{id:'roll',date:'2026-11-20',certificateType:'Normal Certificate of Authenticity',itemId:fedora.id,itemName:fedora.name,slot:'Head',previousAuthentication:'',previousValue:0,newAuthentication:'Luck',newValue:5,improvedBestSet:false,bestScoreBefore:0,bestScoreAfter:0}];
   const next=normalizeData(old as never);
-  expect(next.schemaVersion).toBe(26);expect(next.gear).toHaveLength(230);
+  expect(next.schemaVersion).toBe(27);expect(next.gear).toHaveLength(230);
   expect(next.gear.find(g=>g.id==='owner-fedora')).toMatchObject({favourite:true,createdAt:'2020-01-01'});
-  expect(next.ownedCertificates).toEqual(withDecember20PremiumsUsed(withCertificateTotals24(old.ownedCertificates)));expect(next.trophies).toEqual(old.trophies);
-  expect(next.looseCharms).toEqual(old.looseCharms);expect(next.settings).toEqual(old.settings);expect(next.rollLog.slice(0,1)).toEqual(old.rollLog);expect(next.rollLog.slice(1).map(r=>r.id)).toEqual(DECEMBER20_ROLL_IDS);
+  expect(next.ownedCertificates).toEqual(withDecember20PremiumsUsed(withCertificateTotals24(old.ownedCertificates)));expect(next.trophies).toEqual(reconcileCurrentGavels(old.trophies)); // schema 27: the gavels of 21 Dec 2026, keeping matched identities
+  expect(next.looseCharms).toEqual(currentLooseCharms());expect(next.settings).toEqual(old.settings);expect(next.rollLog.slice(0,1)).toEqual(old.rollLog);expect(next.rollLog.slice(1).map(r=>r.id)).toEqual(DECEMBER20_ROLL_IDS);
   const edited={...next,gear:next.gear.slice(2)};
   edited.gear[0]={...edited.gear[0],stats:{...edited.gear[0].stats,luck:999}};
   const reloaded=normalizeData(JSON.parse(exportJson(edited))).gear;
@@ -86,7 +87,7 @@ describe('80-copy snapshot plus five reviewed additions',()=>{
   expect(restored.gear).toEqual(initial.gear);
   const own={...initial,schemaVersion:21,gear:makeNovember21Gear().filter(g=>g.needsReview)};
   const imported=importJson(JSON.stringify(own));
-  expect(imported.schemaVersion).toBe(26);expect(imported.gear).toHaveLength(2);
+  expect(imported.schemaVersion).toBe(27);expect(imported.gear).toHaveLength(2);
   expect(normalizeData(JSON.parse(exportJson(imported))).gear).toEqual(own.gear);
   expect(normalizeData(importJson(JSON.stringify({...own,gear:[]}))).gear).toEqual([]);
  });

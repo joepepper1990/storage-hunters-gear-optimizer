@@ -1,7 +1,10 @@
 import type { GavelCharm, GavelTrophy, TrophyCombinationResult, TrophyOptimiserSettings } from '../types';
 
-/** Maximum with the Extra Gavel Trophy gamepass; standard capacity is three. */
-export const TROPHY_ACTIVE_LIMIT = 4;
+/** Gavels that can be placed at once: five (owner, 21 Dec 2026). Settings may lower it to 3 or 4. */
+export const TROPHY_ACTIVE_LIMIT = 5;
+export function activeLimit(settings: TrophyOptimiserSettings): number {
+  return [3, 4, 5].includes(settings.maxActive) ? settings.maxActive : TROPHY_ACTIVE_LIMIT;
+}
 
 function weightMap(settings: TrophyOptimiserSettings): Map<string, number> {
   return new Map(settings.mutationWeights.filter(w => w.enabled).map(w => [w.mutation, w.multiplier]));
@@ -36,7 +39,7 @@ export function evaluateTrophySet(trophies: GavelTrophy[], settings: TrophyOptim
  */
 export function optimiseTrophies(trophies: GavelTrophy[], settings: TrophyOptimiserSettings): TrophyCombinationResult[] {
   if (!trophies.length) return [];
-  const capacity=Math.min(settings.maxActive===3?3:TROPHY_ACTIVE_LIMIT,trophies.length);
+  const capacity=Math.min(activeLimit(settings),trophies.length);
   if(!trophies.some(t=>t.charm?.type==='Mosaic'))return [evaluateTrophySet([...trophies].sort((a,b)=>trophyScore(b,settings)-trophyScore(a,settings)||a.id.localeCompare(b.id)).slice(0,capacity),settings)];
   let best:GavelTrophy[]=[];
   const visit=(start:number,picked:GavelTrophy[])=>{
@@ -75,7 +78,7 @@ export function specialistTrophyLoadout(
       trophyScore(b, settings) - trophyScore(a, settings) ||
       a.id.localeCompare(b.id)
     )
-    .slice(0, settings.maxActive===3?3:TROPHY_ACTIVE_LIMIT);
+    .slice(0, activeLimit(settings));
   return contributors.length ? evaluateTrophySet(contributors, settings) : undefined;
 }
 
@@ -110,7 +113,7 @@ function trophyDominator(item: GavelTrophy, trophies: GavelTrophy[], settings: T
 
 /**
  * Strict retention rule requested for inventory clean-up:
- * - EQUIP when in the best overall four.
+ * - EQUIP when in the best overall set (five by default).
  * - KEEP when manually locked/favourited, tied for the last slot or required by at least
  *   one enabled maximum mutation-specific set.
  * - SAFE TO DISCARD only when another Gavel beats it boost by boost; KEEP otherwise.
@@ -122,7 +125,7 @@ export function analyseTrophyRetention(
   const best = optimiseTrophies(trophies, settings)[0];
   const equipped = new Set(best?.trophies.map(trophy => trophy.id) ?? []);
   const specialistMembership = new Map<string, string[]>();
-  const capacity=settings.maxActive===3?3:4;
+  const capacity=activeLimit(settings);
   // Tied fourth-place trophies can participate in some equally optimal overall loadout.
   // Keep all tied eligible alternatives rather than incorrectly label them as discardable.
   const ranked=[...trophies].sort((a,b)=>trophyScore(b,settings)-trophyScore(a,settings));

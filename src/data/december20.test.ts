@@ -16,7 +16,7 @@ describe('20 December complete gear inventory', () => {
   const gear = makeInitialData().gear;
 
   it('seeds all 230 pieces: 97 Head, 84 Back, 49 Wrist', () => {
-    expect(makeInitialData().schemaVersion).toBe(26);
+    expect(makeInitialData().schemaVersion).toBe(27);
     expect(gear).toHaveLength(230);
     expect(new Set(gear.map(g => g.id)).size).toBe(230);
     expect(['Head', 'Back', 'Wrist'].map(s => gear.filter(g => g.slot === s).length)).toEqual([97, 84, 49]);
@@ -69,7 +69,7 @@ describe('schema 25 replaces stored gear with the complete inventory once', () =
   it('keeps matched identities, favourites and details, and removes pieces no longer owned', () => {
     const old = schema24();
     const next = normalizeData(old as never);
-    expect(next.schemaVersion).toBe(26);
+    expect(next.schemaVersion).toBe(27);
     expect(next.gear).toHaveLength(230);
     const luxury = next.gear.find(g => g.id === 'my-luxury')!;
     expect(luxury).toMatchObject({ favourite: true, createdAt: '2020-01-01', location: 'storage', authentication: { effect: 'Bid Arrow Speed', value: -21 } });
