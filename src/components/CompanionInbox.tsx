@@ -5,6 +5,7 @@ import { applyDraft } from '../data/screenshotImport';
 import { useGearAnalysis, useTargetCertificate } from '../hooks/useAnalysis';
 import { chanceText } from '../screens/Certificates';
 import { gradePotential, perStarValue } from '../engine/potential';
+import { chanceOfAtLeast } from '../engine/regrade';
 import { approvedPerStar } from '../engine/approvals';
 import type { AppData } from '../types';
 import { itemTitle, type SetData } from '../ui';
@@ -59,7 +60,7 @@ function Verdict({ data, id, it }: { data: AppData; id: string; it: { verdict: s
   }, [data, id, it.verdict]);
   // Authenticate: only when neither wearing nor grading it puts it into the Best Set.
   const auth = useTargetCertificate(data, id, it.verdict !== 'EQUIP' && !grade);
-  if (grade) return <p className="note verdict">Grade: at {grade.stars}★ it would go into your best set{grade.from === 'game help' ? ' (if 3★ adds 50%, as the game says)' : ''}.</p>;
+  if (grade) return <p className="note verdict">Grade: at {grade.stars}★ it would go into your best set ({Math.round(chanceOfAtLeast(grade.stars) * 100)}% chance each grade){grade.from === 'game help' ? ' (if 3★ adds 50%, as the game says)' : ''}.</p>;
   if (it.verdict === 'EQUIP') return <p className="note verdict">{verdictLine(it)}</p>;
   if (auth.computing) return <p className="note verdict">{verdictLine(it)} <small className="muted">Checking certificates…</small></p>;
   if (auth.result) {

@@ -19,7 +19,8 @@ describe('what to grade', () => {
     const root = await render(<GradeAdvice data={d} loadouts={buildGearLoadouts(d.gear, d.settings, 'low')} />);
     const lines = [...root.querySelectorAll('li strong')].map(s => s.textContent);
     expect(lines[0]).toBe('Grade: Cap');
-    expect(lines[1]).toBe('Maybe grade: Pack');
+    expect(lines).toHaveLength(1); // 2★ is kept: a regrade loses a star (36%) more often than it gains one (10%)
+    expect(root.textContent).toContain('grading gives 1★ 36% · 2★ 54% · 3★ 10%');
     expect(root.textContent).toContain('1 item in your Best Set has no star grade recorded (Band)');
     expect(root.textContent).toContain('only known to change an item\'s sale value');
   });

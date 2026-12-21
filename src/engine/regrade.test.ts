@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { makeInitialData, LOCKED_DEFAULT_SETTINGS } from '../test/legacyDefaults';
 import { buildGearLoadouts } from './gearLoadouts';
-import { estimateStarValue, expectedRegradeChange, regradeSuggestions } from './regrade';
+import { chanceOfAtLeast, estimateStarValue, expectedRegradeChange, regradeSuggestions } from './regrade';
 import { normalizeData, exportJson, importJson } from '../data/storage';
 import { applyDraft, knownSlots, matchDraft } from '../data/screenshotImport';
 import { parsePanel } from '../scanner/panel';
@@ -15,11 +15,16 @@ describe('star value', () => {
     expect(estimateStarValue([])).toBeUndefined();
     expect(estimateStarValue([{ id: 'a', date: '', itemName: 'X', fromStars: 2, toStars: 2, ratio: 1 }])).toBeUndefined();
   });
-  it('a regrade gains on average from 1★, nothing from 2★ and loses from 3★', () => {
+  it('uses the owner\'s odds: a regrade gains on average from 1★ and loses from 2★ and 3★', () => {
     expect(expectedRegradeChange(1, 0.1)).toBeGreaterThan(0);
-    expect(expectedRegradeChange(2, 0.1)).toBeCloseTo(0, 9);
+    for (const k of [0.01, 0.1, 0.5]) expect(expectedRegradeChange(2, k)).toBeLessThan(0);
     expect(expectedRegradeChange(3, 0.1)).toBeLessThan(0);
-    expect(expectedRegradeChange(0, 0.1)).toBeCloseTo(0.2, 9);
+    expect(expectedRegradeChange(0, 0.1)).toBeCloseTo(0.174, 9); // 1.74 stars on average
+  });
+  it('gives the chance of reaching at least a grade', () => {
+    expect(chanceOfAtLeast(1)).toBeCloseTo(1, 9);
+    expect(chanceOfAtLeast(2)).toBeCloseTo(0.64, 9);
+    expect(chanceOfAtLeast(3)).toBeCloseTo(0.10, 9);
   });
 });
 
@@ -30,14 +35,12 @@ describe('regrade suggestions on the verified inventory', () => {
   const loadouts = buildGearLoadouts(data.gear, spec, 'low');
   const result = regradeSuggestions(loadouts, spec, []);
   it('suggests 1★ pieces of the best sets first, Main Auction before specialists', () => {
-    const safe = result.suggestions.filter(s => s.advice !== 'gamble');
-    expect(safe.map(s => [s.item.baseName, s.stars, s.sets[0]])).toEqual([
+    expect(result.suggestions.map(s => [s.item.baseName, s.stars, s.sets[0]])).toEqual([
       ['Elegant Business Backpack', 1, 'Auction'],
       ['Elegant Business Backpack', 1, 'Drink Prep'],
       ['Fox Backpack', 1, 'Shop / Idle']
     ]);
-    expect(result.suggestions.filter(s => s.advice === 'gamble').every(s => s.stars === 2)).toBe(true);
-    expect(result.suggestions.some(s => s.stars === 3)).toBe(false);
+    expect(result.suggestions.some(s => s.stars >= 2)).toBe(false); // 2★ and 3★ are kept
     expect(result.unrecorded).toEqual([]);
     expect(result.starValue).toBeUndefined();
   });
