@@ -22,7 +22,7 @@ export const ZERO_STATS: GearStats = {
 
 
 export const DEFAULT_TROPHY_SETTINGS: TrophyOptimiserSettings = {
-  maxActive: 4,
+  maxActive: 5,
   mutationWeights: [
     { mutation: 'Dirty', multiplier: 0.8, enabled: false, confidence: 'Community' },
     { mutation: 'Pure', multiplier: 1.5, enabled: false, confidence: 'Community' },
@@ -140,7 +140,7 @@ export function makeDefaultAuthModel(): AuthModelEntry[] {
 
 export function makeEmptyData():AppData{
   return {
-    schemaVersion:26,
+    schemaVersion:27,
     gear:[],
     settings:{...LOCKED_DEFAULT_SETTINGS},
     authModel:makeDefaultAuthModel(),
@@ -156,7 +156,7 @@ export function makeEmptyData():AppData{
 export function makeInitialData(): AppData {
   // The owner's Premium rolls of 20 Dec 2026 are recorded as if made in the app.
   return applyDecember20Rolls({
-    schemaVersion: 26,
+    schemaVersion: 27,
     gear: makeDecember20Gear(),
     settings: { ...LOCKED_DEFAULT_SETTINGS },
     authModel: makeDefaultAuthModel(),

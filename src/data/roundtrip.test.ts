@@ -3,6 +3,7 @@ import { makeEmptyData, makeInitialData } from '../test/legacyDefaults';
 import { csvToGear, gearToCsv } from './csv';
 import { exportJson, importJson, normalizeData, selectNewestStoredSnapshot, withCertificateTotals24 } from './storage';
 import type { GearItem } from '../types';
+import { currentGavels } from './currentGavels';
 
 const now='2026-08-28T00:00:00Z';
 const gear:GearItem={id:'abc',baseName:'Duplicate, "quoted"',name:'Duplicate, "quoted" — Luck +41% / Walk -1% / NPC +7.7% / Auth Arrow -24%',slot:'Back',stats:{luck:41,energy:0,tip:0,walk:-1,vehicle:0,recovery:0,zone:0,arrowReduction:0,npc:7.7},authenticated:true,authentication:{kind:'Normal',effect:'Bid Arrow Speed',value:-24},favourite:true,createdAt:now,updatedAt:now};
@@ -63,7 +64,7 @@ describe('backup round trips',()=>{
     const restored=importJson(exportJson(d));
     expect(restored.trophies[0].modifiers[0].boostPct).toBe(42);
     expect(restored.trophies[0].name).toBe('legacy label');
-    expect(restored.trophySettings.maxActive).toBe(4);
+    expect(restored.trophySettings.maxActive).toBe(5);
     expect(restored.trophySettings.mutationWeights.find(w=>w.mutation==='Rainbow')?.multiplier).toBe(90);
   });
 
@@ -126,16 +127,16 @@ describe('backup round trips',()=>{
     d.gear=[gear];
     delete d.vehicleProfile; delete d.vehicleSettings; delete d.vehicleParts; delete d.trailers; delete d.trophies; delete d.trophySettings;
     const restored=normalizeData(d);
-    expect(restored.schemaVersion).toBe(26);
+    expect(restored.schemaVersion).toBe(27);
     expect(restored.gear).toHaveLength(230);
     expect(restored.gear.some((g:any)=>g.id==='abc')).toBe(false);
     expect(restored.ownedCertificates).toEqual(withCertificateTotals24(makeInitialData().ownedCertificates)); // the seeded 9, set to the schema-24 totals
-    expect(restored.trophies).toEqual([]);
-    expect(restored.trophySettings.maxActive).toBe(4);
+    expect(restored.trophies).toEqual(currentGavels()); // the schema-27 gavels of 21 Dec 2026
+    expect(restored.trophySettings.maxActive).toBe(5);
   });
   it('creates a genuinely empty workspace for destructive reset/start-empty actions',()=>{
     const empty=makeEmptyData();
-    expect(empty.schemaVersion).toBe(26);
+    expect(empty.schemaVersion).toBe(27);
     expect(empty.gear).toEqual([]);
     expect(empty.ownedCertificates).toEqual([]);
     expect(empty.trophies).toEqual([]);
@@ -181,7 +182,7 @@ describe('backup round trips',()=>{
     woodenSunny.assumedLikelihoodClass='MEDIUM';
     woodenNocturnal.assumedLikelihoodClass='HIGH';
     const restored=importJson(JSON.stringify(d));
-    expect(restored.schemaVersion).toBe(26);
+    expect(restored.schemaVersion).toBe(27);
     expect(restored.authModel.find(m=>m.id===woodenSunny.id)?.assumedLikelihoodClass).toBe('LOW');
     expect(restored.authModel.find(m=>m.id===woodenNocturnal.id)?.assumedLikelihoodClass).toBe('HIGH');
   });
@@ -195,7 +196,7 @@ describe('backup round trips',()=>{
     row.observedValues=Array(10).fill(50);
     const restored=importJson(JSON.stringify(d));
     const next=restored.authModel.find(m=>m.id===row.id)!;
-    expect(restored.schemaVersion).toBe(26);
+    expect(restored.schemaVersion).toBe(27);
     expect(next.confidence).toBe('Medium');
     expect(next.empiricalConfidence).toBe('Empirical');
     expect(next.observedValues).toHaveLength(10);

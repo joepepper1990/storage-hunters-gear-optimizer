@@ -11,7 +11,7 @@ const MEDIC = 'verified-20261220-g183', HAT = 'verified-20261220-g046';
 const beforeRolls = (): AppData => {
   const data = makeInitialData();
   const clean = (id: string) => { const g = data.gear.find(x => x.id === id)!; return { ...g, authenticated: false, authentication: { kind: 'Normal' as const, effect: '', value: 0 } }; };
-  return { ...data, schemaVersion: 25 as unknown as 26, rollLog: [], gear: data.gear.map(g => g.id === MEDIC || g.id === HAT ? clean(g.id) : g),
+  return { ...data, schemaVersion: 25 as unknown as 27, rollLog: [], gear: data.gear.map(g => g.id === MEDIC || g.id === HAT ? clean(g.id) : g),
     ownedCertificates: data.ownedCertificates.map(c => c.id === 'cert-totals-24-premium' ? { ...c, quantity: 8 } : c) };
 };
 
@@ -26,7 +26,7 @@ describe('the Premium rolls of 20 Dec 2026 (schema 26)', () => {
   });
   it('are recorded once when older data loads, and not again', () => {
     const migrated = normalizeData(beforeRolls());
-    expect(migrated.schemaVersion).toBe(26);
+    expect(migrated.schemaVersion).toBe(27);
     expect(premiums(migrated)).toBe(6);
     expect(migrated.rollLog).toHaveLength(2);
     expect(migrated.gear.find(g => g.id === MEDIC)?.authentication.effect).toBe('Golden Hour');
@@ -35,7 +35,7 @@ describe('the Premium rolls of 20 Dec 2026 (schema 26)', () => {
   });
   it('leave a piece that already has the effect, and backups, alone', () => {
     const already = makeInitialData();
-    const old = { ...already, schemaVersion: 25 as unknown as 26, rollLog: [] };
+    const old = { ...already, schemaVersion: 25 as unknown as 27, rollLog: [] };
     expect(normalizeData(old).ownedCertificates).toEqual(already.ownedCertificates); // nothing recorded, so nothing changed
     expect(normalizeData(old).rollLog).toHaveLength(0);
     const restored = normalizeData(beforeRolls(), { preserveInventory: true });
