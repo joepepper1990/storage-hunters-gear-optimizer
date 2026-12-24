@@ -33,11 +33,11 @@ describe('seven-accessory owner review', () => {
   expect(next.gear[0].stats.luck).toBe(777);
   // At startup the complete 20 December inventory now supersedes this step.
   const migrated=normalizeData(old as never);
-  expect(migrated.gear).toHaveLength(230);
+  expect(migrated.gear).toHaveLength(232);
   expect(migrated.ownedCertificates).toEqual(withCertificateTotals24(old.ownedCertificates)); // only the schema-24 totals change them
   expect(migrated.rollLog).toEqual(old.rollLog);
   const removed={...migrated,gear:migrated.gear.filter(g=>g.displayedValue!==13250.16)};
-  expect(normalizeData(removed).gear).toHaveLength(229);
+  expect(normalizeData(removed).gear).toHaveLength(231);
   expect(importJson(JSON.stringify({...old,gear:[]})).gear).toEqual([]);
  });
  it('preserves the best set, the recorded discard decision and both uncertain Vest display candidates', () => {

@@ -6,8 +6,8 @@ import type { GearItem } from '../types';
 import { makeCurrentGear } from '../data/currentCollection';
 const item=(id:string,slot:GearItem['slot'],stats:Partial<GearItem['stats']>):GearItem=>({id,baseName:id,name:id,slot,stats:{...ZERO_STATS,...stats},authenticated:false,authentication:{kind:'None',effect:'',value:0},favourite:false,createdAt:'',updatedAt:''});
 describe('November auction requirements',()=>{
- it('loads all 85 current accessories and the 14 gavels of 21 Dec 2026',()=>{
- const d={...makeInitialData(),gear:makeCurrentGear()};expect(d.gear).toHaveLength(85);expect(d.trophies).toHaveLength(14);
+ it('loads all 85 current accessories, the 14 gavels of 21 Dec 2026 and the Rainbow 153 of 24 Dec',()=>{
+ const d={...makeInitialData(),gear:makeCurrentGear()};expect(d.gear).toHaveLength(85);expect(d.trophies).toHaveLength(15);
  expect(d.gear.find(g=>g.baseName==='Fireman Hat')?.stats.zone).toBe(31);
  expect(d.gear.find(g=>g.baseName==='Tactical Vest'&&g.stats.arrowReduction>0)?.stats.arrowReduction).toBe(44);
  });
@@ -49,7 +49,7 @@ it('prioritises a satisfied minimum over more Luck below the minimum',()=>{
 it('suggests a stronger gavel through a single charm move without reducing Mosaic Luck',async()=>{
  const {gavelMoveOpportunity}=await import('./trophies');const d=makeInitialData();
  const move=gavelMoveOpportunity(d.trophies,d.trophySettings,d.looseCharms)!;
- expect(move.charm).toEqual({type:'Stopwatch',value:25});expect(move.to.modifiers).toContainEqual({mutation:'Secret',boostPct:173});expect(move.luck).toBe(125);expect(move.cost).toBe(50);
+ expect(move.charm).toEqual({type:'Stopwatch',value:25});expect(move.to.modifiers).toContainEqual({mutation:'Rainbow',boostPct:153});expect(move.luck).toBe(125);expect(move.cost).toBe(50);
 });
 it('preserves charm and name on a backup round trip',async()=>{
  const {exportJson,importJson}=await import('../data/storage');const d=makeInitialData();

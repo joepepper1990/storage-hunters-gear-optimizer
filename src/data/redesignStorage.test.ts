@@ -4,6 +4,7 @@ import { exportJson, importJson, normalizeData, withCertificateTotals24 } from '
 import type { AppData } from '../types';
 import { DECEMBER20_ROLL_IDS, withDecember20PremiumsUsed } from './december20Rolls.testing';
 import { currentGavels } from './currentGavels';
+import { december24Gavel } from './december24Items';
 
 function roll(overrides:Record<string,unknown>={}) {
   return {id:'r1',date:'2026-10-20T10:00:00.000Z',certificateType:'Normal Certificate of Authenticity',itemId:'x',itemName:'Old Cap',slot:'Head',
@@ -122,15 +123,15 @@ describe('schema 23 accessory migration',()=>{
     Object.assign(d,{vehicleParts:[{id:'p'}],trailers:[{id:'t'}],vehicleProfile:{name:'Truck'},vehicleSettings:{speedWeight:1}});
 
     const migrated=normalizeData(d);
-    expect(migrated.schemaVersion).toBe(27);
-    expect(migrated.gear).toHaveLength(230);
+    expect(migrated.schemaVersion).toBe(28);
+    expect(migrated.gear).toHaveLength(232);
     const cow=migrated.gear.find(g=>g.baseName==='Reactor Fedora')!;
     expect(cow).toMatchObject({id:'my-cow',favourite:true,createdAt:'2026-10-01T00:00:00.000Z'});
     expect(migrated.gear.some(g=>g.id==='sold')).toBe(false);
     expect(migrated.ownedCertificates).toEqual(withDecember20PremiumsUsed(withCertificateTotals24(d.ownedCertificates))); // only the schema-24 totals and schema-26 rolls change them
     expect(migrated.ownedCertificates.some(c=>c.id==='my-cert')).toBe(true);
     expect(migrated.ownedCertificates.some(c=>c.id==='used-cert')).toBe(true);
-    expect(migrated.trophies).toEqual(currentGavels()); // schema 27: the owner's complete gavels of 21 Dec 2026 replace older lists
+    expect(migrated.trophies).toEqual([...currentGavels(),december24Gavel()]); // schema 27: the owner's complete gavels of 21 Dec 2026 replace older lists; schema 28 adds the Rainbow 153
     expect(migrated.settings).toEqual(LOCKED_DEFAULT_SETTINGS);
     expect(migrated.rollLog.slice(0,d.rollLog.length)).toEqual(d.rollLog);
     expect(migrated.rollLog.slice(d.rollLog.length).map(r=>r.id)).toEqual(DECEMBER20_ROLL_IDS);
@@ -139,8 +140,8 @@ describe('schema 23 accessory migration',()=>{
     // Saved as schema 23: later edits are kept, never re-seeded.
     const edited={...migrated,gear:migrated.gear.slice(1),trophies:migrated.trophies.slice(1),ownedCertificates:[]};
     const reloaded=normalizeData(JSON.parse(exportJson(edited)));
-    expect(reloaded.gear).toHaveLength(229);
-    expect(reloaded.trophies).toHaveLength(13);
+    expect(reloaded.gear).toHaveLength(231);
+    expect(reloaded.trophies).toHaveLength(14);
     expect(reloaded.ownedCertificates).toEqual([]);
   });
   it('takes the screenshot authentication but keeps stored detail for the same one',()=>{
