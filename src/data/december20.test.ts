@@ -15,11 +15,11 @@ const byPhoto = (gear: GearItem[], source: string) => {
 describe('20 December complete gear inventory', () => {
   const gear = makeInitialData().gear;
 
-  it('seeds all 230 pieces: 97 Head, 84 Back, 49 Wrist', () => {
-    expect(makeInitialData().schemaVersion).toBe(27);
-    expect(gear).toHaveLength(230);
-    expect(new Set(gear.map(g => g.id)).size).toBe(230);
-    expect(['Head', 'Back', 'Wrist'].map(s => gear.filter(g => g.slot === s).length)).toEqual([97, 84, 49]);
+  it('seeds all 230 pieces of 20 Dec (97 Head, 84 Back, 49 Wrist) and the 2 Head pieces of 24 Dec', () => {
+    expect(makeInitialData().schemaVersion).toBe(28);
+    expect(gear).toHaveLength(232);
+    expect(new Set(gear.map(g => g.id)).size).toBe(232);
+    expect(['Head', 'Back', 'Wrist'].map(s => gear.filter(g => g.slot === s).length)).toEqual([99, 84, 49]);
     expect(gear.some(g => g.needsReview)).toBe(false);
   });
 
@@ -69,8 +69,8 @@ describe('schema 25 replaces stored gear with the complete inventory once', () =
   it('keeps matched identities, favourites and details, and removes pieces no longer owned', () => {
     const old = schema24();
     const next = normalizeData(old as never);
-    expect(next.schemaVersion).toBe(27);
-    expect(next.gear).toHaveLength(230);
+    expect(next.schemaVersion).toBe(28);
+    expect(next.gear).toHaveLength(232); // and the 2 pieces of 24 Dec
     const luxury = next.gear.find(g => g.id === 'my-luxury')!;
     expect(luxury).toMatchObject({ favourite: true, createdAt: '2020-01-01', location: 'storage', authentication: { effect: 'Bid Arrow Speed', value: -21 } });
     for (const gone of ['Motorbike Helmet', 'Red Beret', 'Rider Helmet', 'Snorkeling Goggles']) expect(next.gear.some(g => g.baseName === gone)).toBe(false);
@@ -78,7 +78,7 @@ describe('schema 25 replaces stored gear with the complete inventory once', () =
     expect(next.trophies).toEqual(old.trophies);
     expect(next.settings).toEqual(old.settings);
     // Matched pieces keep stored stars and condition the photos could not show.
-    const matched = next.gear.filter(g => !g.id.startsWith('verified-20261220-'));
+    const matched = next.gear.filter(g => !g.id.startsWith('verified-20261220-') && !g.id.startsWith('owner-20261224-'));
     expect(matched.length).toBeGreaterThan(40);
     for (const item of matched) {
       const before = old.gear.find(g => g.id === item.id)!;

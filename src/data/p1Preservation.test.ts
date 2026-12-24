@@ -4,6 +4,7 @@ import { csvToGear, gearToCsv } from './csv';
 import { exportJson, importJson, normalizeData, withCertificateTotals24 } from './storage';
 import { withDecember20PremiumsUsed } from './december20Rolls.testing';
 import { reconcileCurrentGavels } from './currentGavels';
+import { december24Gavel } from './december24Items';
 
 function oldBackup(schemaVersion: number) {
   const data = makeEmptyData();
@@ -36,10 +37,10 @@ describe('P1 backup preservation', () => {
 
   it('retains the deliberate startup inventory migrations', () => {
     const migrated = normalizeData(oldBackup(1));
-    expect(migrated.gear).toHaveLength(230);
+    expect(migrated.gear).toHaveLength(232);
     expect(migrated.gear.some(item => item.id === 'custom-gear')).toBe(false);
     expect(migrated.ownedCertificates).toEqual(withDecember20PremiumsUsed(withCertificateTotals24([]))); // the owner's schema-24 totals, less the schema-26 rolls
-    expect(migrated.trophies.map(item=>item.id)).toEqual(reconcileCurrentGavels(oldBackup(1).trophies).map(item=>item.id)); // schema 27: the gavels of 21 Dec 2026
+    expect(migrated.trophies.map(item=>item.id)).toEqual([...reconcileCurrentGavels(oldBackup(1).trophies).map(item=>item.id),december24Gavel().id]); // schema 27: the gavels of 21 Dec 2026; schema 28: the Rainbow 153
     expect('vehicleParts' in migrated).toBe(false);
   });
 
@@ -61,7 +62,7 @@ describe('P1 backup preservation', () => {
   it('applies the inventory update to a record without a schema version', () => {
     const data = oldBackup(1) as unknown as Record<string, unknown>;
     delete data.schemaVersion;
-    expect(normalizeData(data as never).gear).toHaveLength(230);
+    expect(normalizeData(data as never).gear).toHaveLength(232);
   });
 
   it('accepts legacy CSV without a stat delta column', () => {

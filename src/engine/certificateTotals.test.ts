@@ -32,7 +32,7 @@ describe('the owner\'s totals of 20 Dec 2026 (schema 24)', () => {
   const older = (certs: OwnedCertificate[]) => ({ ...makeEmptyData(), schemaVersion: 23, ownedCertificates: certs }) as unknown as AppData;
   it('are applied once to older data', () => {
     const data = normalizeData(older([cert('w1', W, 30, { gradeStars: 0 }), cert('r1', R, 1), cert('l1', L, 9)]));
-    expect(data.schemaVersion).toBe(27);
+    expect(data.schemaVersion).toBe(28);
     for (const [type, n] of Object.entries(CERTIFICATE_TOTALS_24)) expect(total(data.ownedCertificates, type as OwnedCertificate['type']), type).toBe(type === P ? 6 : n); // Premium rolls (schema 26)
     expect(data.ownedCertificates.find(c => c.id === 'w1')).toMatchObject({ gradeStars: 0, quantity: 21 });
     expect(data.ownedCertificates.find(c => c.type === T)).toMatchObject({ id: 'cert-totals-24-thanksgiving', quantity: 3 });
