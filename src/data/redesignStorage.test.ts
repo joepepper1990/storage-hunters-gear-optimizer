@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { LOCKED_DEFAULT_SETTINGS, makeInitialData } from '../defaults';
 import { exportJson, importJson, normalizeData, withCertificateTotals24 } from './storage';
 import type { AppData } from '../types';
-import { DECEMBER20_ROLL_IDS, withDecember20PremiumsUsed } from './december20Rolls.testing';
+import { DECEMBER20_ROLL_IDS, DECEMBER24_ROLL_IDS, withRecordedPremiumsUsed } from './december20Rolls.testing';
 import { currentGavels } from './currentGavels';
 import { december24Gavel } from './december24Items';
 
@@ -123,18 +123,18 @@ describe('schema 23 accessory migration',()=>{
     Object.assign(d,{vehicleParts:[{id:'p'}],trailers:[{id:'t'}],vehicleProfile:{name:'Truck'},vehicleSettings:{speedWeight:1}});
 
     const migrated=normalizeData(d);
-    expect(migrated.schemaVersion).toBe(28);
+    expect(migrated.schemaVersion).toBe(29);
     expect(migrated.gear).toHaveLength(232);
     const cow=migrated.gear.find(g=>g.baseName==='Reactor Fedora')!;
     expect(cow).toMatchObject({id:'my-cow',favourite:true,createdAt:'2026-10-01T00:00:00.000Z'});
     expect(migrated.gear.some(g=>g.id==='sold')).toBe(false);
-    expect(migrated.ownedCertificates).toEqual(withDecember20PremiumsUsed(withCertificateTotals24(d.ownedCertificates))); // only the schema-24 totals and schema-26 rolls change them
+    expect(migrated.ownedCertificates).toEqual(withRecordedPremiumsUsed(withCertificateTotals24(d.ownedCertificates))); // only the schema-24 totals and the schema-26/29 rolls change them
     expect(migrated.ownedCertificates.some(c=>c.id==='my-cert')).toBe(true);
     expect(migrated.ownedCertificates.some(c=>c.id==='used-cert')).toBe(true);
     expect(migrated.trophies).toEqual([...currentGavels(),december24Gavel()]); // schema 27: the owner's complete gavels of 21 Dec 2026 replace older lists; schema 28 adds the Rainbow 153
     expect(migrated.settings).toEqual(LOCKED_DEFAULT_SETTINGS);
     expect(migrated.rollLog.slice(0,d.rollLog.length)).toEqual(d.rollLog);
-    expect(migrated.rollLog.slice(d.rollLog.length).map(r=>r.id)).toEqual(DECEMBER20_ROLL_IDS);
+    expect(migrated.rollLog.slice(d.rollLog.length).map(r=>r.id)).toEqual([...DECEMBER20_ROLL_IDS,...DECEMBER24_ROLL_IDS]);
     for(const key of ['vehicleParts','trailers','vehicleProfile','vehicleSettings'])expect(key in migrated).toBe(false);
 
     // Saved as schema 23: later edits are kept, never re-seeded.

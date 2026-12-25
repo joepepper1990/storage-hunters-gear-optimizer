@@ -4,6 +4,7 @@ import { validateStatDeltas } from './statDeltas';
 import { DEFAULT_TROPHY_SETTINGS, makeDefaultAuthModel, makeInitialData, LOCKED_DEFAULT_SETTINGS } from '../defaults';
 import { applyDecember20Rolls } from './december20Rolls';
 import { appendDecember24Items } from './december24Items';
+import { applyDecember24Rolls } from './december24Rolls';
 import { canonicalEffect, currentPool } from '../authentication';
 import { withCertificateTotals24 } from './certificateTotals';
 import { RESOLVED_LIMIT } from '../companion/historyChanges';
@@ -311,7 +312,7 @@ export function normalizeData(raw: AppData, options: { preserveInventory?: boole
   // their identity, stars, condition and place. Pieces not in it are no longer owned (owner confirmed).
   const gavels27 = !preserveInventory && !(Number(raw?.schemaVersion) >= 27);
   const data: AppData = {
-    schemaVersion: 28,
+    schemaVersion: 29,
     gear: !preserveInventory && !(Number(raw?.schemaVersion) >= 25) ? makeDecember20Gear(gear24) : gear24,
     settings: normalizeSettings(raw?.settings,Number(raw?.schemaVersion)>=21),
     authModel: canonicaliseAuthModel(normalizeAuthModel(raw?.authModel, initialAuthModel, Number(raw?.schemaVersion ?? 0)), initialAuthModel),
@@ -329,7 +330,9 @@ export function normalizeData(raw: AppData, options: { preserveInventory?: boole
   // Schema 26: the owner's two Premium certificate rolls of 20 Dec 2026, recorded once.
   const rolled = !preserveInventory && !(Number(raw?.schemaVersion) >= 26) ? applyDecember20Rolls(data) : data;
   // Schema 28: the owner's new Crypto Necklace, Gingerbread Dominus and Rainbow 153 gavel of 24 Dec 2026, once.
-  return !preserveInventory && !(Number(raw?.schemaVersion) >= 28) ? appendDecember24Items(rolled) : rolled;
+  const added = !preserveInventory && !(Number(raw?.schemaVersion) >= 28) ? appendDecember24Items(rolled) : rolled;
+  // Schema 29: the owner's Premium roll of 24 Dec 2026 (Mutated Luck on the Gingerbread Dominus), once.
+  return !preserveInventory && !(Number(raw?.schemaVersion) >= 29) ? applyDecember24Rolls(added) : added;
 }
 
 /** Keeps only well-formed approvals; absent until the owner uses a finding. */

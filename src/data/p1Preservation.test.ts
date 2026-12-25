@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { makeEmptyData, makeInitialData } from '../test/legacyDefaults';
 import { csvToGear, gearToCsv } from './csv';
 import { exportJson, importJson, normalizeData, withCertificateTotals24 } from './storage';
-import { withDecember20PremiumsUsed } from './december20Rolls.testing';
+import { withRecordedPremiumsUsed } from './december20Rolls.testing';
 import { reconcileCurrentGavels } from './currentGavels';
 import { december24Gavel } from './december24Items';
 
@@ -39,7 +39,7 @@ describe('P1 backup preservation', () => {
     const migrated = normalizeData(oldBackup(1));
     expect(migrated.gear).toHaveLength(232);
     expect(migrated.gear.some(item => item.id === 'custom-gear')).toBe(false);
-    expect(migrated.ownedCertificates).toEqual(withDecember20PremiumsUsed(withCertificateTotals24([]))); // the owner's schema-24 totals, less the schema-26 rolls
+    expect(migrated.ownedCertificates).toEqual(withRecordedPremiumsUsed(withCertificateTotals24([]))); // the owner's schema-24 totals, less the schema-26 and schema-29 rolls
     expect(migrated.trophies.map(item=>item.id)).toEqual([...reconcileCurrentGavels(oldBackup(1).trophies).map(item=>item.id),december24Gavel().id]); // schema 27: the gavels of 21 Dec 2026; schema 28: the Rainbow 153
     expect('vehicleParts' in migrated).toBe(false);
   });

@@ -98,6 +98,7 @@ The reviewed order is Tactical Mask$2,948.82; Green Ghillie Vest$3,601.80; Tacti
 - Confirm a certificate record before deducting one owned unit, updating its item and recording history. Editing history alone must be clearly distinguished from correcting current gear.
 - **21 December 2026 (schema 27): five gavels can be placed.** The owner's complete gavels are 14 (4 placed, 10 in the inventory) and the spare charms are Mosaic 15, 15, 13 and Clover 25, 19; earlier gavel/charm lists are replaced (owner confirmed). The placed Mosaic is 25%. A placed tooltip's "Rainbow +67% (Clover +27%)" is Rainbow 40 plus the Clover's 27.
 - **24 December 2026 (schema 28): new items, added once.** Crypto Necklace (Head, Secret; Gold; Pure, 3★, +190% Luck, $2,168,496, 72%), Gingerbread Dominus (Head, Gold; Limited, 3★, +166% Luck, −82% Bid Arrow Speed, $233,856, 53%) and a Rainbow +153% gavel (3★, no charm, $8,120, 53%). Stats are the totals the tooltip shows; its "+N% from Secret/Gold" part is already included.
+- **24 December 2026 (schema 29): Premium roll.** The Gingerbread Dominus (Luck 166, Arrow 82) rolled Mutated Luck; 5 Premium certificates are left.
 - Recommend five owned gavels with their actual attached charms. Keep proposed rearrangements separate until the owner records making them in game.
 - Clover adds percentage points on top of the gavel's mutation percentage:101+28=129.
 - Mosaic counts itself; only the best placed Mosaic counts, granting its percentage for each different placed charm type. Previously recorded13 ×4=52 general Luck.
