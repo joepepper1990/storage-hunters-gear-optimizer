@@ -6,7 +6,7 @@ import { appendDecember24Items, december24Gavel, december24Gear } from './decemb
 const NEW_IDS = ['owner-20261224-crypto-necklace', 'owner-20261224-gingerbread-dominus'];
 const schema27 = () => {
   const d = makeInitialData();
-  return { ...d, schemaVersion: 27 as unknown as 28, gear: d.gear.filter(g => !NEW_IDS.includes(g.id)),
+  return { ...d, schemaVersion: 27 as unknown as 29, gear: d.gear.filter(g => !NEW_IDS.includes(g.id)),
     trophies: d.trophies.filter(t => t.id !== december24Gavel().id) };
 };
 
@@ -27,7 +27,7 @@ describe('24 December new items (schema 28)', () => {
   it('adds the three items to a schema-27 save once, keeping everything else', () => {
     const old = schema27();
     const next = normalizeData(old as never);
-    expect(next.schemaVersion).toBe(28);
+    expect(next.schemaVersion).toBe(29);
     expect(next.gear.map(g => g.id)).toEqual([...old.gear.map(g => g.id), ...NEW_IDS]);
     expect(next.trophies.map(t => t.id)).toEqual([...old.trophies.map(t => t.id), december24Gavel().id]);
     expect(next.ownedCertificates).toEqual(old.ownedCertificates);
